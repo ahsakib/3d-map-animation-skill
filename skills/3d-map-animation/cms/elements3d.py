@@ -27,7 +27,7 @@ class World:
     def __init__(self, spec, view):
         c, layers = countries(), spec.layers
         self.globe, self.width, self.portrait = view.globe, view.width, view.H > view.W
-        self.ground = min(0.008, 0.012 * view.width)  # thickness of a country without a tower, in Earth radii
+        self.ground = view.low
         self.height = np.full(c.n, self.ground)
         self.flag = np.full(c.n, 1.0 if layers.get("flags", True) else 0.0)
         self.alpha = np.ones(c.n)

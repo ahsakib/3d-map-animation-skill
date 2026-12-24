@@ -62,6 +62,11 @@ class Countries:
         self.tri = tri + np.repeat(vfirst[:-1], np.diff(tfirst))[:, None]
         self.uv = self._flag_uv()
         self._outline(rings, np.unpackbits(z["keep"])[: rings[:, 1].sum()].astype(bool))
+        # small islands far from the main land (Hawaii, the Andamans, Réunion) stay on the ground: no needles in the sea
+        self.islet = np.isin(np.arange(len(rings)), [r for m in self.meta for r in m.get("islets", ())])
+        outer = np.flatnonzero(rings[:, 3] == 0)
+        parts = np.diff(np.append(rings[outer, 0], len(self.ll)))
+        self.owner = self.country + 0.25 * np.repeat(self.islet[outer], parts)  # number of the country, + 0.25 on an islet
 
     def _flag_uv(self):
         """Flag coordinates: each flag covers the main part of its country, seen from straight above."""
@@ -108,11 +113,12 @@ class Countries:
         return points[:: max(1, len(points) // 400)]
 
     def covers(self, i, points, outline):
-        """Which of the points lie in country i. outline: self.flat for points on the flat map, self.ll for degrees."""
+        """Which of the points lie in country i, its islets left out.
+        outline: self.flat for points on the flat map, self.ll for degrees."""
         hits = np.zeros(len(points), int)
         x, y = points[:, :1], points[:, 1:]
-        for s, c, k in self.rings:
-            if k != i:
+        for (s, c, k), islet in zip(self.rings, self.islet):
+            if k != i or islet:
                 continue
             a = outline[s:s + c]
             if (a.max(0) < points.min(0)).any() or (a.min(0) > points.max(0)).any():
@@ -126,7 +132,7 @@ class Countries:
 
     @functools.lru_cache(maxsize=512)
     def at(self, lon, lat):
-        """Index of the country under a point, or None at sea."""
+        """Index of the country under a point (None at sea), and whether the point is on one of its islets."""
         p = np.array([lon, lat])
         inside = {}
         for r in np.flatnonzero(((self.ring_min <= p) & (self.ring_max >= p)).all(1)):
@@ -135,8 +141,10 @@ class Countries:
             x2, y2 = np.roll(x, -1), np.roll(y, -1)
             cross = (y > lat) != (y2 > lat)
             hits = np.count_nonzero(lon < (x2[cross] - x[cross]) * (lat - y[cross]) / (y2[cross] - y[cross]) + x[cross])
+            if hits % 2 and self.islet[r]:
+                return k, True
             inside[k] = inside.get(k, 0) + hits
-        return next((k for k, hits in inside.items() if hits % 2), None)
+        return next((k for k, hits in inside.items() if hits % 2), None), False
 
 
 @functools.lru_cache(maxsize=1)
@@ -214,6 +222,7 @@ class View3D:
         self.globe = st["surface"] == "globe"
         self.heights = heights
         self.width = st["w"] / EARTH_KM
+        self.low = min(0.008, 0.012 * self.width)  # thickness of a country without a tower, in Earth radii
         d = self.width / (2 * FOV_TAN * W / H)
         tilt, turn = st["tilt"] * DEG, st["turn"] * DEG
         if self.globe:
@@ -253,9 +262,12 @@ class View3D:
 
     def ground(self, lon, lat):
         """-> (position on the sphere or the map plane, height of the country at that place)."""
-        k = countries().at(round(float(lon), 4), round(float(lat), 4)) if self.heights is not None else None
+        k, islet = None, False
+        if self.heights is not None:
+            k, islet = countries().at(round(float(lon), 4), round(float(lat), 4))
         p = geo.ll2xyz(lon, lat) if self.globe else np.array([*equal_earth(lon, lat), 0.0])
-        return p, 0.0 if k is None else float(self.heights[k])
+        high = 0.0 if k is None else float(self.heights[k])
+        return p, min(high, self.low) if islet else high
 
     def between(self, a, b, u, rise):
         """Points at the fractions u of the way from a to b (results of ground()), lifted by rise."""
@@ -296,8 +308,9 @@ class View3D:
 
 # ---------------------------------------------------------------- shaders
 PLACE = """
-uniform mat4 uVP; uniform float uGlobe; uniform sampler2D uState;
+uniform mat4 uVP; uniform float uGlobe, uLow; uniform sampler2D uState;
 vec4 state(int country, int row) { return texelFetch(uState, ivec2(country, row), 0); }
+float top(float owner) { float h = state(int(owner + 0.5), 0).x; return fract(owner) > 0.1 ? min(h, uLow) : h; }
 vec3 place(vec3 dir, vec2 flatPos, float height, out vec3 up) {
   up = uGlobe > 0.5 ? dir : vec3(0, 0, 1);
   return uGlobe > 0.5 ? dir * (1.0 + height) : vec3(flatPos, height);
@@ -316,11 +329,11 @@ float sun(vec3 p) {
 """
 TOP_V = PLACE + """
 layout(location=0) in vec3 aDir; layout(location=1) in vec2 aFlat; layout(location=2) in vec2 aUV;
-layout(location=3) in float aCountry;
+layout(location=3) in float aOwner;
 out vec3 vPos, vUp; out vec2 vUV; flat out int vCountry;
 void main() {
-  vCountry = int(aCountry + 0.5); vUV = aUV;
-  vPos = place(aDir, aFlat, state(vCountry, 0).x, vUp);
+  vCountry = int(aOwner + 0.5); vUV = aUV;
+  vPos = place(aDir, aFlat, top(aOwner), vUp);
   gl_Position = uVP * vec4(vPos, 1);
 }"""
 TOP_F = LIGHT + """
@@ -343,7 +356,7 @@ layout(location=0) in vec4 aDir; layout(location=1) in vec4 aNormal; layout(loca
 out vec3 vPos, vNormal; out float vLevel; flat out int vCountry;
 void main() {
   vCountry = int(aNormal.w + 0.5); vLevel = aDir.w;
-  vec3 up; vPos = place(aDir.xyz, aFlat, state(vCountry, 0).x * aDir.w, up);
+  vec3 up; vPos = place(aDir.xyz, aFlat, top(aNormal.w) * aDir.w, up);
   vec3 east = normalize(vec3(-aDir.y, aDir.x, 1e-5)), north = cross(aDir.xyz, east);
   vNormal = uGlobe > 0.5 ? aNormal.xyz : normalize(vec3(dot(aNormal.xyz, east), dot(aNormal.xyz, north), 0));
   gl_Position = uVP * vec4(vPos, 1);
@@ -396,11 +409,11 @@ void main() {
 }"""
 LINE_V = PLACE + """
 layout(location=0) in vec3 aDir; layout(location=1) in vec3 bDir; layout(location=2) in vec2 aFlat;
-layout(location=3) in vec2 bFlat; layout(location=4) in float aCountry;
+layout(location=3) in vec2 bFlat; layout(location=4) in float aOwner;
 uniform vec3 uEye; uniform vec2 uSize; uniform float uWidth; uniform vec4 uLine; out vec4 vColor; out float vSide;
 void main() {
-  int k = int(aCountry + 0.5); vec4 s = state(k, 0); vec3 na, nb;
-  vec3 a = place(aDir, aFlat, s.x + 0.0016, na), b = place(bDir, bFlat, s.x + 0.0016, nb);
+  vec4 s = state(int(aOwner + 0.5), 0); vec3 na, nb; float h = top(aOwner) + 0.0016;
+  vec3 a = place(aDir, aFlat, h, na), b = place(bDir, bFlat, h, nb);
   gl_Position = vec4(0, 0, -5, 1); vColor = vec4(0); vSide = 0.0;
   if (s.z < 0.5 || abs(aFlat.x - bFlat.x) > 1.0 || (uGlobe > 0.5 && dot(na, uEye - a) < 0.0)) return;
   vec4 A = uVP * vec4(a, 1), B = uVP * vec4(b, 1);
@@ -465,15 +478,14 @@ class WorldRenderer:
         init()
         self.w, self.h = w, h
         c = self.data = countries()
-        k = c.country[:, None]
-        self.tops = Mesh([c.dir, c.flat, c.uv, k], c.tri)
+        self.tops = Mesh([c.dir, c.flat, c.uv, c.owner], c.tri)
         a, b, m = c.wall_a, c.wall_b, len(c.wall_a)
         corner = np.stack([a, b, b, a], 1).ravel()
         level = np.tile([0.0, 0.0, 1.0, 1.0], m)[:, None]
-        self.walls = Mesh([np.c_[c.dir[corner], level], np.c_[np.repeat(c.wall_n, 4, 0), c.country[corner]], c.flat[corner]],
+        self.walls = Mesh([np.c_[c.dir[corner], level], np.c_[np.repeat(c.wall_n, 4, 0), c.owner[corner]], c.flat[corner]],
                           (4 * np.arange(m)[:, None] + [[0, 1, 2, 0, 2, 3]]).reshape(-1, 3))
         a, b = c.line_a, c.line_b
-        self.lines = Mesh(instances=[c.dir[a], c.dir[b], c.flat[a], c.flat[b], c.country[a][:, None]])
+        self.lines = Mesh(instances=[c.dir[a], c.dir[b], c.flat[a], c.flat[b], c.owner[a]])
         self.ball, self.quad = Mesh([_sphere()[0]], _sphere()[1]), Mesh()
         self.programs = {name: Program(name, v, f) for name, v, f in (
             ("tops", TOP_V, TOP_F), ("walls", WALL_V, WALL_F), ("sea", QUAD_V, SEA_F), ("ball", BALL_V, BALL_F),
@@ -512,7 +524,7 @@ class WorldRenderer:
         self.state.bind(0)
         self.flags.bind(1)
         self.shadow.bind(2)
-        common = dict(uVP=view.VP, uGlobe=float(view.globe), uState=0, uFlags=1, uShadow=2, uLight=view.light,
+        common = dict(uVP=view.VP, uGlobe=float(view.globe), uLow=view.low, uState=0, uFlags=1, uShadow=2, uLight=view.light,
                       uEye=view.eye, uAmbient=0.86 if view.globe else 0.8, uLightVP=light_vp,
                       uShadowOn=0.0 if view.globe else 0.85, uLand=look["land"], uRim=(0, 0, 0))
         gl.BindFramebuffer(FRAMEBUFFER, self.main_fb)
@@ -571,7 +583,7 @@ class WorldRenderer:
         gl.Enable(OFFSET_FILL)
         gl.PolygonOffset(1.6, 3.0)
         for name, mesh in (("tops", self.tops), ("walls", self.walls)):
-            self.programs[name].use(uVP=vp, uGlobe=0.0, uState=0, uFlags=1, uShadow=2, uShadowOn=0.0)
+            self.programs[name].use(uVP=vp, uGlobe=0.0, uLow=view.low, uState=0, uFlags=1, uShadow=2, uShadowOn=0.0)
             mesh.draw()
         gl.Disable(OFFSET_FILL)
         return vp

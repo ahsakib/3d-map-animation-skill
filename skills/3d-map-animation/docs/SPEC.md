@@ -37,7 +37,7 @@ Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"`. 
 
 **Every element:** `start`, `end` (seconds), `fade_in`, `fade_out`.
 
-**towers:** `data`*, `column`, `where` (`{"Sex": "Female"}`), `year` (`2026`, or pairs that move through time: `[[0, 1960], [6, 2026]]`), `height` (of the tallest tower in Earth radii; 1.6 in portrait, 0.9 in landscape), `scale` linear|sqrt, `max`, `only` (list of countries), `grow` 1.6 (seconds), `stagger` 0, `format` short|words|plain (`1.48B`, `1.48 billion`, `1,476,625,576`), `prefix`, `suffix`, `decimals`.
+**towers:** `data`*, `column`, `where` (`{"Sex": "Female"}`), `year` (`2026`, or pairs that move through time: `[[0, 1960], [6, 2026]]`), `height` (of the tallest tower in Earth radii; 1.6 in portrait, 0.9 in landscape), `scale` linear|sqrt, `max`, `only` (list of countries), `grow` 1.6 (seconds), `stagger` 0, `format` short|words|plain (`1.48B`, `1.48 billion`, `1,476,625,576`), `prefix`, `suffix`, `decimals`. Small islands far from the main land (Hawaii, the Galápagos, Réunion) stay on the ground.
 
 **tag:** a name card with the flag on a pole. `country`* (one or a list), `text` `"{name}"`, `sub` (`"{value} people"`), `size` 46, `dx` 0, `dy` −110.
 

@@ -117,6 +117,22 @@ def main():
     found = warnings("texts", {"width_km": 24000}, {"type": "headline", "text": "Two texts", "y": 300}, {"type": "counter", "text": "{year}", "y": 420})
     check("check: two texts lie on top of each other", len(found) == 1 and "on top of each other" in found[0])
 
+    # the main land rises, its far islands stay on the ground: no needles in the sea around Hawaii
+    pacific = {"style": "vivid", "size": [1280, 720], "scenes": [
+        {"duration": 3, "camera": {"projection": "3d", "center": [-150, 25], "width_km": 9000, "tilt": 55, "map_y": 0.75},
+         "elements": [{"type": "towers", "data": str(examples / "population.csv"), "year": 2026, "only": ["United States"], "grow": 0.5}]}]}
+    (mine / "pacific.json").write_text(json.dumps(pacific), encoding="utf-8")
+    film = Renderer(Spec.load(mine / "pacific.json"), 1)
+    picture = film.render(2, 0).astype(int)
+    view = film.spec.make_view(film.spec.camera_at(2)[-1][0])
+    view.heights = film.world.height
+    height = {name: view.ground(*place)[1] for name, place in (("Kansas", (-98.4, 38.5)), ("Honolulu", (-157.9, 21.45)), ("Hilo", (-155.3, 19.6)))}
+    check(f"heights of three places: {', '.join(f'{k} {v:.3f}' for k, v in height.items())}",
+          height["Kansas"] > 0.5 and max(height["Honolulu"], height["Hilo"]) < 0.01)
+    x, y, _ = view.point(-155.5, 19.6)
+    red = (picture[: int(y) - 40, int(x) - 120: int(x) + 120, 0] > picture[: int(y) - 40, int(x) - 120: int(x) + 120, 2]).mean()
+    check(f"nothing stands in the sea above Hawaii ({red:.2%} of the pixels are red)", red < 0.01)
+
     # mistakes end with a clear message, not with a Python traceback
     for name, change in (("wrong-style", {"style": "neon"}), ("paid-style", {"style": "night"}), ("no-scenes", {"scenes": []})):
         (mine / f"{name}.json").write_text(json.dumps({**video, **change}), encoding="utf-8")
