@@ -66,7 +66,13 @@ You may publish and monetise the videos of both versions. A JSON file from the f
 
 ## Where it is tested
 
-Not filled in yet.
+| System | Where | 3D graphics |
+|---|---|---|
+| Linux | our laptop, and Ubuntu test machines | Intel graphics, Mesa software renderer |
+| Windows | test machines | Mesa software renderer |
+| macOS (Apple silicon) | test machines | Apple software renderer |
+
+Every change runs on all three systems, and the pictures are compared with a reference ([see the test](tests/run.py)). The test machines have no graphics card, so your own graphics driver is the one thing nobody can test for you in advance. `python mapstudio.py doctor` checks it in a second.
 
 ## Questions
 

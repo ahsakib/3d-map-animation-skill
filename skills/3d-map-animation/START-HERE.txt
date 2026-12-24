@@ -44,8 +44,12 @@ Please check your numbers and name your source in the video.
 
 WHAT IS TESTED
 
-Linux with Intel graphics. Windows and macOS code is included but not tested by us yet. If something
-fails, please send what "doctor" prints: reply to your Gumroad receipt. That helps the next user.
+Every release runs on Linux, Windows and macOS (Apple silicon) test machines, and the pictures are
+compared. Those machines have no graphics card, so your graphics driver is the one thing we cannot
+test before you do. That is what "doctor" is for. If something fails, please send us what it prints:
+reply to your Gumroad receipt or open an issue on GitHub.
+
+    https://github.com/ahsakib/3d-map-animation-skill
 
 
 FREE VERSION AND FULL VERSION

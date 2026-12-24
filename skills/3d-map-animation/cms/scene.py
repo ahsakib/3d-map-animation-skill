@@ -9,7 +9,7 @@ import numpy as np
 from . import geo
 from .gfx import ease_in_out, smooth
 from .styles import get_style
-from .lite import Narration, SAY, VoiceError, folder_of, full
+from .lite import Narration, SAY, VoiceError, folder_of, full, limit
 
 
 class SpecError(Exception):
@@ -413,7 +413,8 @@ class Spec:
 
     # checks ----------------------------------------------------------
     def report(self):
-        lines = [f"{self.title}: {len(self.scenes)} scenes, {self.duration:.1f} s, {self.W}x{self.H} @ {self.fps:g} fps, style {self.style['name']}"]
+        w, h = (int(round(v * limit(self, 1))) // 2 * 2 for v in (self.W, self.H))
+        lines = [f"{self.title}: {len(self.scenes)} scenes, {self.duration:.1f} s, {self.W}x{self.H} canvas, {w}x{h} MP4 @ {self.fps:g} fps, style {self.style['name']}"]
         for sc in self.scenes:
             lines.append(f"  scene {sc.index}: {sc.start:5.1f}-{sc.end:5.1f} s  {sc.cam['kind']:5s} "
                          f"centre {sc.cam['lon']:.2f},{sc.cam['lat']:.2f} width {sc.cam['w']:.0f} km  "
