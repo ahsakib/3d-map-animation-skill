@@ -2,7 +2,7 @@
 
 **Turn a CSV file into a 3D map video, free.** Every country rises as tall as its number, with its flag on top, and the numbers can move through the years. Your own computer renders the MP4. No After Effects, no account, no API key, no upload.
 
-![World population from 1960 to 2050 as a 3D map: every country is as tall as its number](media/demo.gif)
+![World population from 1960 to 2050 as a 3D map: every country is as tall as its number](media/demo.webp)
 
 You write one sentence:
 
@@ -11,6 +11,22 @@ You write one sentence:
 Claude writes a small JSON file, checks your table, looks at proof pictures and renders the video. Every border comes from real map data and every number from your file, so nothing is an AI picture.
 
 [![test](https://github.com/ahsakib/3d-map-animation-skill/actions/workflows/test.yml/badge.svg)](https://github.com/ahsakib/3d-map-animation-skill/actions/workflows/test.yml)
+
+## One sentence in, one video out
+
+Claude Code got a table from Our World in Data and this one sentence:
+
+> Make a vertical 3D map video from coffee.csv: who grows the world's coffee, from 1961 to today.
+
+<img src="media/coffee.webp" width="300" height="534" alt="The finished video: Brazil's coffee harvest from 1961, then Vietnam rises to second place">
+
+It worked alone for 2 minutes and 12 seconds (Sonnet 5.6, one run on our laptop, with the Python packages already there):
+
+- The table lists Ethiopia under two names. Claude saw it and joined them.
+- In its first version Brazil's tower hid Colombia. The built-in `check` command found that and named the camera turn that shows both. Claude corrected it before the render.
+- The 22-second video then took 22 seconds to render.
+
+What it did not do is check the numbers. It said so in its answer: they come from your table, so look at the source before you publish.
 
 ## Install
 
