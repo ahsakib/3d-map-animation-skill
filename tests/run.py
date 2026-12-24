@@ -62,7 +62,8 @@ def main():
     examples = SKILL / "examples"
     for name, spec, extra in (("portrait", "population-towers.json", ("-n", 8, "--cols", 8)),
                               ("landscape", "world-1960-2050.json", ("-n", 6, "--cols", 3))):
-        check(f"{spec}: all 194 countries read", "194 countries" in studio("check", examples / spec))
+        text = studio("check", examples / spec)
+        check(f"{spec}: all 194 countries read, no warnings", "194 countries" in text and text.strip().endswith("OK"))
         studio("sheet", examples / spec, "-o", OUT / f"{name}.jpg", "--scale", 0.25, *extra)
         same_picture(OUT / f"{name}.jpg", HERE / "reference" / f"{name}.jpg")
 
@@ -102,6 +103,19 @@ def main():
         if said != world.source.write(world.source.table.at(int(year))[nigeria]):
             wrong.append(f"{year}: {said}")
     check("moving years: every number on screen belongs to the year on screen" + "".join(f", not {x}" for x in wrong[:3]), not wrong)
+
+    # the check sees what a viewer would see: a country behind a tower, text on text
+    def warnings(name, camera, *elements):
+        film = {"style": "vivid", "scenes": [{"duration": 3, "camera": {"projection": "3d", "center": [85, 24], "tilt": 60, "map_y": 0.75, **camera},
+                                              "elements": [{"type": "towers", "data": str(examples / "population.csv"), "year": 2026}, *elements]}]}
+        (mine / f"{name}.json").write_text(json.dumps(film), encoding="utf-8")
+        return [line for line in studio("check", mine / f"{name}.json").splitlines() if line.startswith("warning:")]
+
+    nepal = {"type": "tag", "country": "Nepal", "sub": "{value}"}
+    found = warnings("hidden", {"width_km": 9000, "center": [84, 27]}, nepal)
+    check("check: India's tower hides Nepal", any("the tower of India hides Nepal" in x for x in found))
+    found = warnings("texts", {"width_km": 24000}, {"type": "headline", "text": "Two texts", "y": 300}, {"type": "counter", "text": "{year}", "y": 420})
+    check("check: two texts lie on top of each other", len(found) == 1 and "on top of each other" in found[0])
 
     # mistakes end with a clear message, not with a Python traceback
     for name, change in (("wrong-style", {"style": "neon"}), ("paid-style", {"style": "night"}), ("no-scenes", {"scenes": []})):

@@ -8,7 +8,7 @@ description: Make 3D map videos (vertical Shorts, Reels, TikTok, or 16:9) from a
 You turn one table of country numbers into a silent 3D map video. Write a JSON file, look at proof frames, then render. Everything runs on the user's computer. `SKILL_DIR` stands for the folder that contains this file.
 
 ```bash
-python SKILL_DIR/mapstudio.py check  video.json    # validate, timeline, data report, reading speed
+python SKILL_DIR/mapstudio.py check  video.json    # validate, timeline, data report, warnings about what a viewer would see
 python SKILL_DIR/mapstudio.py sheet  video.json    # page of frames -> video_sheet.jpg
 python SKILL_DIR/mapstudio.py still  video.json -t 6.5
 python SKILL_DIR/mapstudio.py render video.json    # final MP4, 720p, no sound
@@ -23,7 +23,7 @@ If `python` is missing, use `python3`. If an import fails, install once: `python
 1. **Data.** Use the user's CSV or save the numbers as a CSV next to the JSON file. World Bank and Our World in Data downloads work as they are; rows for groups such as World, Africa or income levels are left out by themselves. Run `check` and read the data report: missing countries, unknown rows (a state that has changed its name, such as "Ethiopia (former)"), years. Never invent a number to fill a gap.
 2. **Idea.** One question or one surprise, 3–5 scenes, 12–25 seconds. The first frame already shows the headline and the towers.
 3. **JSON.** Copy `examples/population-towers.json` (9:16) or `examples/world-1960-2050.json` (16:9) and edit it. The reference is `SKILL_DIR/docs/SPEC.md`.
-4. **Proof.** Run `sheet` and open the JPG. Text must not touch tower tops, name cards or the counter. In a Short, keep text between y 150 and y 1650. Correct the camera (`width_km`, `tilt`, `map_y`, `turn`) and times until every frame is easy to read on a phone.
+4. **Proof.** Run `sheet`, correct what its warnings say (hidden countries, towers outside the picture, text on text; they often name the value that helps) and open the JPG. Text must not touch tower tops, name cards or the counter. In a Short, keep text between y 150 and y 1650. Correct the camera (`width_km`, `tilt`, `map_y`, `turn`) and times until every frame is easy to read on a phone.
 5. **Render** and tell the user the path, the length and the source of the numbers. Suggest a title.
 
 ## Rules

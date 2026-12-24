@@ -107,6 +107,23 @@ class Countries:
         points = self.ll[s][inside]
         return points[:: max(1, len(points) // 400)]
 
+    def covers(self, i, points, outline):
+        """Which of the points lie in country i. outline: self.flat for points on the flat map, self.ll for degrees."""
+        hits = np.zeros(len(points), int)
+        x, y = points[:, :1], points[:, 1:]
+        for s, c, k in self.rings:
+            if k != i:
+                continue
+            a = outline[s:s + c]
+            if (a.max(0) < points.min(0)).any() or (a.min(0) > points.max(0)).any():
+                continue
+            a = a[np.append(np.any(a[1:] != a[:-1], axis=1), True)]
+            b = np.roll(a, -1, 0)
+            cross = (a[:, 1] > y) != (b[:, 1] > y)
+            slope = (b[:, 0] - a[:, 0]) / np.where(a[:, 1] == b[:, 1], 1, b[:, 1] - a[:, 1])
+            hits += (cross & (x < slope * (y - a[:, 1]) + a[:, 0])).sum(1)
+        return hits % 2 == 1
+
     @functools.lru_cache(maxsize=512)
     def at(self, lon, lat):
         """Index of the country under a point, or None at sea."""
@@ -261,6 +278,20 @@ class View3D:
         p = c.main[i] * (1 + height) if self.globe else np.array([*c.main_flat[i], height])
         xy, ok = self.project(p)
         return float(xy[0, 0]), float(xy[0, 1]), bool(ok[0])
+
+    def hider(self, i, heights, there):
+        """The country whose block stands between the camera and the top of country i, or None."""
+        c, high = countries(), heights[i]
+        p = c.main[i] * (1 + high) if self.globe else np.array([*c.main_flat[i], high])
+        line = self.eye + (p - self.eye) * np.linspace(0, 1, 800, endpoint=False)[:, None]
+        above = np.linalg.norm(line, axis=1) - 1 if self.globe else line[:, 2]
+        where = np.stack(geo.xyz2ll(line), -1) if self.globe else line[:, :2]
+        for j in np.argsort(-heights):
+            if heights[j] <= high:
+                return None
+            under = above < heights[j]
+            if j != i and there[j] and under.any() and c.covers(j, where[under], c.ll if self.globe else c.flat).any():
+                return int(j)
 
 
 # ---------------------------------------------------------------- shaders

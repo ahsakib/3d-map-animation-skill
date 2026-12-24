@@ -36,6 +36,8 @@ def cmd_check(a):
         print("\n".join(table.report()))
     if spec.duration > 180 and spec.H > spec.W:
         warn.append(f"total {spec.duration:.1f}s is longer than 3 minutes, the limit for YouTube Shorts")
+    from .proof import look
+    warn += look(spec)
     for w in warn:
         print("warning:", w)
     print("OK" if not warn else f"OK with {len(warn)} warning(s)")
@@ -58,6 +60,9 @@ def cmd_sheet(a):
     t0 = time.time()
     contact_sheet(spec, out, times, a.n, a.cols, a.scale)
     print(f"wrote {out} in {time.time() - t0:.1f}s")
+    from .proof import look
+    for w in look(spec):
+        print("warning:", w)
 
 
 def cmd_render(a):
