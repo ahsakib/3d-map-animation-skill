@@ -56,11 +56,20 @@ class Names:
 
     def country(self, key, prefer=("50m", "110m", "10m")):
         """-> (lod, feature index) for the first level of detail that has it."""
-        for lod in prefer:
-            i = self.country_index(lod, key)
-            if i is not None:
-                return lod, i
+        for name in (key, self.country_code(key)):
+            for lod in prefer if name else ():
+                i = self.country_index(lod, name)
+                if i is not None:
+                    return lod, i
         return None
+
+    @staticmethod
+    def country_code(key):
+        """'Türkiye', 'UK' or 'Ivory Coast' -> TR, GB or CI: the same spellings that data files may use."""
+        from .data3d import country_index
+        from .world3d import countries
+        i = country_index(key)
+        return None if i is None else countries().meta[i]["code"]
 
     def countries_in(self, continent):
         """ISO ids of every country on a continent (from the 50m layer, which carries the continent field)."""
@@ -118,11 +127,12 @@ class Names:
         return pts[:: max(1, len(pts) // 400)]
 
     def search(self, q, limit=25):
-        q = q.lower()
+        q, code = q.lower(), self.country_code(q)
         out = []
         for lod in ("10m",):
             for m in geo.dataset(f"countries_{lod}").meta:
-                if q in m["name"].lower() or q in (m.get("name_long") or "").lower() or q == m["id"].lower():
+                if q in m["name"].lower() or q in (m.get("name_long") or "").lower() or q == m["id"].lower() \
+                        or code and code == m.get("iso2") and m["id"] == m.get("iso3"):
                     out.append(("country", m["name"], m["id"], m["label"]))
         seen = set()
         for k, v in self._load_places().items():

@@ -6,8 +6,12 @@ You may use this free version on as many computers as you like, make any number 
 images with it, and publish, monetise and sell those videos. The line "Made with Curio Map Studio
 Lite" stays in the picture.
 
-You may not sell or republish the software or parts of its code, offer it as a hosted service, or
-include it in another product. Please share the download page instead of the files.
+You may change the code for your own use, install it with a skill or plugin manager, and fork the
+public GitHub repository to suggest improvements.
+
+You may not sell the software or parts of its code, publish it under another name, offer it as a
+hosted service, or include it in another product. If you want to share it, please share the link:
+https://github.com/ahsakib/3d-map-animation-skill
 
 Your rendered videos belong to you. The included map data, flags and fonts keep their own open
 terms, listed in THIRD-PARTY-NOTICES.md. Those terms are more permissive than this license and

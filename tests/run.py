@@ -17,15 +17,16 @@ HERE = Path(__file__).resolve().parent
 SKILL = HERE.parent / "skills" / "3d-map-animation"
 OUT = HERE / "out"
 failed = []
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 def studio(*args, ok=True):
     """Run mapstudio.py like a user does and return what it prints."""
     t = time.time()
     p = subprocess.run([sys.executable, str(SKILL / "mapstudio.py"), *map(str, args)], capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", cwd=OUT)
+                       encoding="utf-8", errors="replace", cwd=OUT, timeout=300)
     text = p.stdout + p.stderr
-    print(f"\n$ mapstudio.py {' '.join(map(str, args))}   [{time.time() - t:.1f}s, exit {p.returncode}]\n{text.strip()}")
+    print(f"\n$ mapstudio.py {' '.join(map(str, args))}   [{time.time() - t:.1f}s, exit {p.returncode}]\n{text.strip()}", flush=True)
     check(f"{args[0]} ends with {'success' if ok else 'an error message'}", (p.returncode == 0) == ok and "Traceback" not in text)
     return text
 
@@ -40,15 +41,16 @@ def pixels(path):
     return skia.Image.open(str(path)).toarray(colorType=skia.kRGBA_8888_ColorType)[:, :, :3].astype(int)
 
 
-def same_picture(path, reference, limit=4.0):
+def same_picture(path, reference, limit=3.0, parts=1.5):
     if not path.exists():
         return check(f"{path.name} exists", False)
     a, b = pixels(path), pixels(reference)
     if a.shape != b.shape:
         return check(f"{path.name} has the size {b.shape}, not {a.shape}", False)
     d = np.abs(a - b)
-    check(f"{path.name} looks like the reference: mean difference {d.mean():.2f} of 255, "
-          f"{(d.max(axis=2) > 48).mean() * 100:.2f}% of the pixels clearly different", d.mean() < limit)
+    mean, other = d.mean(), (d.max(axis=2) > 48).mean() * 100
+    check(f"{path.name} looks like {reference.name}: mean difference {mean:.2f} of 255, {other:.2f}% of the pixels clearly "
+          "different", mean < limit and other < parts)
 
 
 def main():
@@ -68,17 +70,18 @@ def main():
     mine = OUT / "My vidéo project"
     mine.mkdir()
     (mine / "medals.csv").write_text("Country;Medals\r\nTürkiye;8\r\nUnited States;126\r\nIndia;6\r\nAtlantis;3\r\n", encoding="utf-8-sig")
-    video = {"title": "Medals", "style": "vivid", "scenes": [
+    video = {"title": "Medals", "style": "vivid", "fps": 10, "scenes": [
         {"duration": 2, "camera": {"projection": "3d", "center": [20, 25], "width_km": 21500, "tilt": 50, "map_y": 0.63},
          "elements": [{"type": "tag", "country": "Türkiye", "sub": "{value} medals"}]}],
         "overlays": [{"type": "towers", "data": "medals.csv"}, {"type": "headline", "text": "Türkiye and *São Tomé*", "y": 150}]}
     (mine / "medals.json").write_text(json.dumps(video, ensure_ascii=False), encoding="utf-8-sig")
     text = studio("check", mine / "medals.json")
     check("own table: three countries found, Atlantis reported", "3 countries" in text and "Atlantis" in text)
+    check("accents arrive unbroken", "São Tomé" in studio("find", "são tomé"))
     studio("still", mine / "medals.json", "-t", 1.5, "-o", OUT / "own-table.png")
     text = studio("render", mine / "medals.json", "--workers", 2)
     mp4 = mine / "medals.mp4"
-    check("the MP4 is there", mp4.exists() and mp4.stat().st_size > 50_000)
+    check("the MP4 is there", mp4.exists() and mp4.stat().st_size > 30_000)
 
     # the film shows the same picture as the still
     sys.path.insert(0, str(SKILL))

@@ -328,21 +328,20 @@ void main() {
   float d = (0.42 + 0.62 * (dot(n, uLight) * 0.5 + 0.5)) * mix(0.55, 1.06, vLevel) * mix(0.72, 1.0, sun(vPos + n * 0.004));
   color = vec4(c * d * 1.05 + c * s.w, s.z);
 }"""
-PLANE_V = """
-uniform mat4 uVP; out vec3 vPos;
+SEA_F = LIGHT + """
+in vec2 uv; out vec4 color; uniform vec3 uSea, uDeep, uFog, uRay, uRayX, uRayY; uniform float uGrid; uniform mat4 uVP;
 void main() {
-  vPos = vec3((vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0) * 16.0, 0.0);
-  gl_Position = uVP * vec4(vPos, 1);
-}"""
-PLANE_F = LIGHT + """
-in vec3 vPos; out vec4 color; uniform vec3 uSea, uDeep, uFog; uniform float uGrid;
-void main() {
-  float r = length(vPos.xy / vec2(4.6, 2.6));
+  vec3 ray = uRay + (uv.x * 2.0 - 1.0) * uRayX + (uv.y * 2.0 - 1.0) * uRayY;
+  vec3 p = vec3(uEye.xy - ray.xy * uEye.z / min(ray.z, -1e-5), 0.0);
+  float r = length(p.xy / vec2(4.6, 2.6));
   vec3 c = mix(uSea, uDeep, smoothstep(0.0, 1.0, r));
-  vec2 u = vPos.xy * 2.5, g = abs(fract(u - 0.5) - 0.5) / fwidth(u);
-  c += (1.0 - min(min(g.x, g.y), 1.0)) * uGrid * exp(-length(uEye - vPos) * 0.12);
-  c *= mix(0.62, 1.0, sun(vPos + vec3(0, 0, 0.003)));
-  color = vec4(mix(c, uFog, smoothstep(1.0, 2.6, r)), 1);
+  vec2 u = p.xy * 2.5, g = abs(fract(u - 0.5) - 0.5) / max(fwidth(u), 1e-6);
+  c += (1.0 - min(min(g.x, g.y), 1.0)) * uGrid * exp(-length(uEye - p) * 0.12);
+  c *= mix(0.62, 1.0, sun(p + vec3(0, 0, 0.003)));
+  bool inside = ray.z < -1e-5 && max(abs(p.x), abs(p.y)) < 16.0;
+  vec4 q = uVP * vec4(p, 1); float depth = q.z / q.w;  // half a pixel deeper, so that coasts keep smooth edges
+  gl_FragDepth = inside ? clamp((depth + 0.5 * fwidth(depth)) * 0.5 + 0.5, 0.0, 1.0) : 1.0;
+  color = vec4(mix(c, uFog, smoothstep(1.0, 2.6, r)), inside ? 1.0 : 0.0);
 }"""
 BALL_V = """
 layout(location=0) in vec3 aDir; uniform mat4 uVP; uniform float uRadius; out vec3 vPos, vDir;
@@ -446,7 +445,7 @@ class WorldRenderer:
         self.lines = Mesh(instances=[c.dir[a], c.dir[b], c.flat[a], c.flat[b], c.country[a][:, None]])
         self.ball, self.quad = Mesh([_sphere()[0]], _sphere()[1]), Mesh()
         self.programs = {name: Program(name, v, f) for name, v, f in (
-            ("tops", TOP_V, TOP_F), ("walls", WALL_V, WALL_F), ("plane", PLANE_V, PLANE_F), ("ball", BALL_V, BALL_F),
+            ("tops", TOP_V, TOP_F), ("walls", WALL_V, WALL_F), ("sea", QUAD_V, SEA_F), ("ball", BALL_V, BALL_F),
             ("air", BALL_V, AIR_F), ("lines", LINE_V, LINE_F), ("sky", QUAD_V, SKY_F), ("blur", QUAD_V, BLUR_F),
             ("post", QUAD_V, POST_F))}
         codes = [m["code"] for m in c.meta if has_flag(m["code"])]
@@ -493,6 +492,11 @@ class WorldRenderer:
                                  uStars=float(look["stars"]) if view.globe else 0.0)
         self.quad.draw(STRIP)
         gl.Enable(DEPTH_TEST)
+        if not view.globe:  # one ray per pixel: macOS lost parts of a sea made of triangles
+            x, y, middle = np.linalg.inv(view.VP[[0, 1, 3], :3]).T
+            self.programs["sea"].use(**common, uRay=middle, uRayX=x, uRayY=y, uSea=look["sea"], uDeep=look["deep"],
+                                     uFog=look["sky"][1], uGrid=float(look["grid"]))
+            self.quad.draw(STRIP)
         rim = np.array(look["air"]) * 0.5
         if view.globe:
             common["uRim"] = rim * 0.8
@@ -503,10 +507,6 @@ class WorldRenderer:
                                       uGrid=float(look["grid"]))
             self.ball.draw()
             gl.Disable(CULL)
-        else:
-            self.programs["plane"].use(**common, uSea=look["sea"], uDeep=look["deep"], uFog=look["sky"][1],
-                                       uGrid=float(look["grid"]))
-            self.quad.draw(STRIP)
         self.programs["tops"].use(**common)
         self.tops.draw()
         self.programs["walls"].use(**common)

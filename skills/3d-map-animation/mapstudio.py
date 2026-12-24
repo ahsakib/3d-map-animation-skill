@@ -13,9 +13,9 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB
     os.environ.setdefault(_v, "1")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-for _stream in (sys.stdout, sys.stderr):  # never crash on a place name the console cannot print
+for _stream in (sys.stdout, sys.stderr):  # Windows would send "Türkiye" to an agent in an old code page
     try:
-        _stream.reconfigure(errors="replace")
+        _stream.reconfigure(encoding="utf-8", errors="replace")
     except (AttributeError, ValueError):
         pass
 
