@@ -1,0 +1,7 @@
+# Third-party notices
+
+- **Natural Earth** vector data (countries, populated places) at 1:10m, 1:50m and 1:110m, public domain. https://www.naturalearthdata.com/about/terms-of-use/ `data/world3d.*` holds the countries cut into triangles for the 3D map.
+- **Flags**: Twemoji artwork, Copyright 2020 Twitter, Inc and other contributors, licensed under CC BY 4.0. https://github.com/twitter/twemoji https://creativecommons.org/licenses/by/4.0/ We took the shapes from the font build "Twemoji Mozilla", packed them into `data/flags.json.xz` and crop them to rectangles when they are drawn. Credit them when flags are visible: "Flags: Twemoji (CC BY 4.0)".
+- **World Bank population data** in `examples/population.csv`: Population estimates and projections, The World Bank, licensed under CC BY 4.0. https://datacatalog.worldbank.org/search/dataset/0037655 It holds selected years with shortened country names. Values after 2024 are projections. Credit: "Data: World Bank (CC BY 4.0)".
+- **Lato**, Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic, with Reserved Font Name "Lato", and **IBM Plex Mono**, Copyright © 2017 IBM Corp., with Reserved Font Name "Plex", both under the SIL Open Font License 1.1. The license texts sit next to the font files.
+- Python libraries, installed by pip and not included: skia-python (BSD-3-Clause), NumPy (BSD-3-Clause), uharfbuzz (Apache-2.0), imageio-ffmpeg (BSD-2-Clause; it installs an FFmpeg program with its own LGPL/GPL license, which the studio runs as a separate program).

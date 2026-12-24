@@ -1,0 +1,87 @@
+# 3D Map Animation Skill for Claude Code and Codex
+
+**Turn a CSV file into a 3D map video, free.** Every country rises as tall as its number, with its flag on top, and the numbers can move through the years. Your own computer renders the MP4. No After Effects, no account, no API key, no upload.
+
+![World population from 1960 to 2050 as a 3D map: every country is as tall as its number](media/demo.gif)
+
+You write one sentence:
+
+> Make a 3D map Short from medals.csv: every country as tall as its number.
+
+Claude writes a small JSON file, checks your table, looks at proof pictures and renders the video. Every border comes from real map data and every number from your file, so nothing is an AI picture.
+
+[![test](https://github.com/ahsakib/3d-map-animation-skill/actions/workflows/test.yml/badge.svg)](https://github.com/ahsakib/3d-map-animation-skill/actions/workflows/test.yml)
+
+## Install
+
+**Claude Code, Codex, Cursor and other agents**
+
+```bash
+npx skills add ahsakib/3d-map-animation-skill
+```
+
+**As a Claude Code plugin**
+
+```
+/plugin marketplace add ahsakib/3d-map-animation-skill
+/plugin install 3d-map-animation@curio-map-studio
+```
+
+**As a ZIP, or without an agent**
+
+Download the [ZIP](https://shakibster40.gumroad.com/l/curio-map-studio-lite?utm_source=github&utm_medium=readme) (type 0 as the price) or clone this repository, then:
+
+```bash
+cd skills/3d-map-animation
+python -m pip install -r requirements.txt
+python mapstudio.py doctor
+python mapstudio.py render examples/population-towers.json
+```
+
+You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most computers since about 2012). `doctor` tells you whether your computer is ready. On macOS and Linux the command is often `python3`.
+
+## Try these prompts
+
+- *Make a 3D map Short from examples/population.csv: the five largest countries, then the world in 2050.*
+- *Use this World Bank download. Show GDP per person in 16:9, start with Europe, then fly to Asia.*
+- *Every country as tall as its Olympic medals. Data is in medals.csv. Name cards for the top three.*
+
+World Bank and Our World in Data downloads work as they are. Your own table needs two columns: country and number.
+
+## What you can make
+
+| | Free version (this repository) | [Full version, $19 once](https://shakibster40.gumroad.com/l/curio-map-studio?utm_source=github&utm_medium=readme) |
+|---|---|---|
+| 3D towers from a CSV, also through the years | yes | yes |
+| Name cards with flags, live counters, titles | yes | yes |
+| 9:16 and 16:9 | yes | yes |
+| Size | 720p | Full HD |
+| "Made with" line in the picture | yes | no |
+| Free AI voice on your computer, word-by-word subtitles | | yes |
+| Bar chart race, countries that disappear one by one, colour maps | | yes |
+| 3D globe with flight arcs, true-size maps, NASA satellite styles | | yes |
+| Finished examples | 2 | 9, and 20 prompts |
+
+You may publish and monetise the videos of both versions. A JSON file from the free version also opens in the full version.
+
+## Where it is tested
+
+Not filled in yet.
+
+## Questions
+
+**Does it need After Effects or a graphics card?** No. A small Python program draws every picture. Graphics built into the processor are enough.
+
+**How long does a video take?** On our laptop (Intel Core i5, built-in graphics) the 18-second population example takes about 35 seconds.
+
+**Which borders does it show?** Natural Earth's de facto boundaries. Check sensitive borders for your audience.
+
+**Something does not work.** Open an [issue](https://github.com/ahsakib/3d-map-animation-skill/issues) and paste what `python mapstudio.py doctor` prints.
+
+## Licence and credits
+
+Free to use, also for paid videos. Please do not sell the software or publish it under another name. See [LICENSE.txt](LICENSE.txt).
+
+Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Flags: [Twemoji](https://github.com/twitter/twemoji) (CC BY 4.0). Example data: World Bank (CC BY 4.0). Fonts: Lato and IBM Plex Mono (SIL Open Font License). Details are in [THIRD-PARTY-NOTICES.md](skills/3d-map-animation/THIRD-PARTY-NOTICES.md).
+
+Made by Anowar Hossen. Claude Code and Codex are products of Anthropic and OpenAI. This project is not affiliated with either company.

@@ -1,0 +1,12 @@
+{
+  "name": "3d-map-animation",
+  "version": "2.0.1",
+  "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top. Renders an MP4 on your own computer.",
+  "author": {
+    "name": "Anowar Hossen",
+    "url": "https://github.com/ahsakib"
+  },
+  "homepage": "https://github.com/ahsakib/3d-map-animation-skill",
+  "repository": "https://github.com/ahsakib/3d-map-animation-skill",
+  "keywords": ["map animation", "3d map", "map video", "data visualization", "csv", "youtube shorts", "geography"]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Every country as tall as its population",
+  "style": "vivid",
+  "scenes": [
+    {"duration": 3.6, "camera": {"projection": "3d", "center": [70, 20], "width_km": 21500, "tilt": 50, "map_y": 0.63, "orbit": -3}},
+    {"duration": 4.2, "camera": {"center": [-78, 12], "width_km": 14500, "tilt": 54, "map_y": 0.60},
+     "elements": [
+       {"type": "tag", "country": "United States", "sub": "{value} people", "size": 54, "dx": -40, "start": 1.2},
+       {"type": "tag", "country": "Brazil", "sub": "{value} people", "size": 54, "dx": 40, "dy": -170, "start": 2.0}]},
+    {"duration": 4.0, "camera": {"center": [93, 30], "width_km": 15000, "tilt": 62, "map_y": 0.76, "turn": 8},
+     "elements": [
+       {"type": "tag", "country": "India", "sub": "{value}", "size": 54, "dx": -190, "dy": -90, "start": 1.3},
+       {"type": "tag", "country": "China", "sub": "{value}", "size": 54, "dx": 190, "dy": -120, "start": 1.8}]},
+    {"duration": 6.2, "camera": {"center": [96, 20], "width_km": 26000, "tilt": 57, "map_y": 0.76, "turn": 0},
+     "elements": [
+       {"type": "counter", "text": "{year}", "sub": "{total} people", "y": 470, "size": 230, "change": 2026, "change_sub": "{total} (forecast)", "end": 30}]}
+  ],
+  "overlays": [
+    {"type": "towers", "data": "population.csv", "format": "words", "year": [[0, 2026], [12.2, 2026], [13.6, 1960], [17.0, 2050]]},
+    {"type": "headline", "text": "Every country as tall\nas its *population*", "y": 150, "size": 92, "fade_in": 0, "stagger": 0, "end": 11.8},
+    {"type": "credit", "text": "Data: World Bank (CC BY 4.0). Map: Natural Earth. Flags: Twemoji (CC BY 4.0)", "y": 1640}
+  ]
+}

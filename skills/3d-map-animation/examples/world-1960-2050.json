@@ -1,0 +1,18 @@
+{
+  "title": "World population from 1960 to 2050",
+  "style": "vivid",
+  "size": [1920, 1080],
+  "scenes": [
+    {"duration": 9.0, "camera": {"projection": "3d", "center": [78, 22], "width_km": 25500, "tilt": 57, "map_y": 0.77, "offset": [0.12, 0], "orbit": -2},
+     "elements": [
+       {"type": "counter", "text": "{year}", "sub": "{total} people", "align": "left", "x": 90, "y": 250, "size": 190, "change": 2026, "change_sub": "{total} (forecast)", "fade_in": 0}]},
+    {"duration": 4.8, "camera": {"center": [6, 6], "width_km": 9800, "tilt": 55, "map_y": 0.68, "offset": [0, 0]},
+     "elements": [
+       {"type": "headline", "text": "Nigeria: 45 million in 1960,\n*359 million* in 2050", "y": 80, "size": 78, "width": 1300, "start": 0.4, "end": 30},
+       {"type": "tag", "country": "Nigeria", "sub": "{value} (forecast)", "size": 42, "start": 1.2, "end": 30}]}
+  ],
+  "overlays": [
+    {"type": "towers", "data": "population.csv", "format": "words", "year": [[0.8, 1960], [8.2, 2050]]},
+    {"type": "credit", "text": "Data: World Bank (CC BY 4.0), forecast after 2024. Map: Natural Earth. Flags: Twemoji (CC BY 4.0)", "y": 1050, "size": 20}
+  ]
+}

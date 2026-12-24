@@ -1,0 +1,4 @@
+skia-python>=144.0.post1
+numpy>=1.26
+uharfbuzz>=0.39
+imageio-ffmpeg>=0.5

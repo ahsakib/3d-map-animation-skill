@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Curio Map Studio Lite launcher. Run from any folder:
+
+    python /path/to/curio-map-studio-lite/mapstudio.py check  my-video.json
+    python /path/to/curio-map-studio-lite/mapstudio.py sheet  my-video.json
+    python /path/to/curio-map-studio-lite/mapstudio.py render my-video.json
+"""
+import os
+import sys
+
+# One maths thread per process; frames are rendered in parallel processes instead.
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _stream in (sys.stdout, sys.stderr):  # never crash on a place name the console cannot print
+    try:
+        _stream.reconfigure(errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
+try:
+    from cms.cli import main
+except ImportError as e:  # pragma: no cover - friendly message for a missing install
+    sys.exit(f"Missing Python package ({e.name}). Install the requirements first:\n"
+             f"  python -m pip install -r \"{os.path.join(os.path.dirname(os.path.abspath(__file__)), 'requirements.txt')}\"")
+
+if __name__ == "__main__":
+    main()

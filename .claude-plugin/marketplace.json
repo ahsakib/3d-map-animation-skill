@@ -1,0 +1,15 @@
+{
+  "name": "curio-map-studio",
+  "description": "3D map videos from a CSV file, made with Claude Code",
+  "owner": {
+    "name": "Anowar Hossen"
+  },
+  "plugins": [
+    {
+      "name": "3d-map-animation",
+      "source": "./",
+      "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top.",
+      "category": "media"
+    }
+  ]
+}
