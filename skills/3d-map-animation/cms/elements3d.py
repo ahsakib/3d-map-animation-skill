@@ -42,6 +42,11 @@ class World:
         self.values = np.full(c.n, np.nan)
         self.left = int(c.un.sum())
 
+    @property
+    def shown(self):
+        """The year on screen. The numbers on screen belong to it, so that each of them is in the table."""
+        return None if self.year is None else math.floor(self.year + 0.5)
+
     def paint(self, amount, color):
         """Lay a colour over the countries; amount is 0..1 per country."""
         old = self.tint[:, 3] * (1 - amount)
@@ -56,8 +61,8 @@ class World:
             return template
         c, write = countries(), self.source.write if self.source else write_number
         fields = {"left": self.left, "removed": int(c.un.sum()) - self.left,
-                  "year": "" if self.year is None else f"{math.floor(self.year + 0.5):d}",
-                  "total": write(self.source.table.total(self.year)) if self.source else ""}
+                  "year": "" if self.year is None else f"{self.shown:d}",
+                  "total": write(self.source.table.total(self.shown)) if self.source else ""}
         if country is not None:
             v = self.values[country]
             fields.update(name=c.meta[country]["name"], value=write(v),
@@ -203,7 +208,7 @@ class Towers(WorldElement):
             cur = pairs[-1][0]
             world.towers = world.source = cur
             world.year = cur.clock.at(t)
-            world.values = np.where(cur.mask > 0, cur.table.at(world.year), np.nan)
+            world.values = np.where(cur.mask > 0, cur.table.at(world.shown), np.nan)
 
 
 # ---------------------------------------------------------------- on top of the picture

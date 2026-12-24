@@ -10,4 +10,4 @@ python mapstudio.py find   "place name"
 python mapstudio.py doctor                 # does 3D work on this computer?
 ```
 
-If an import fails, run `python -m pip install -r requirements.txt` first. Do not edit `cms/`. Write new JSON, CSV and MP4 files in the user's project folder.
+If an import fails, run `python -m pip install -r requirements.txt` first (`python3` where `python` is missing; if pip refuses with "externally-managed-environment", make a virtual environment with `python3 -m venv .venv` and use `.venv/bin/python`). Do not edit `cms/`. Write new JSON, CSV and MP4 files in the user's project folder.

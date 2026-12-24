@@ -90,6 +90,19 @@ def main():
     studio("still", mine / "medals.json", "-t", 1.5, "-o", OUT / "still-720p.png")
     same_picture(OUT / "frame.png", OUT / "still-720p.png")
 
+    # stop a video with moving years anywhere: the number on screen is the one that the table has for the year on screen
+    from cms.render import Renderer
+    from cms.scene import Spec
+    from cms.world3d import countries
+    film, nigeria, wrong = Renderer(Spec.load(examples / "world-1960-2050.json"), 0.1), countries().index["NG"], []
+    for t in np.linspace(1.0, 8.0, 29):
+        film.render(t, 0)
+        world = film.world
+        year, said = world.text("{year}"), world.text("{value}", nigeria)
+        if said != world.source.write(world.source.table.at(int(year))[nigeria]):
+            wrong.append(f"{year}: {said}")
+    check("moving years: every number on screen belongs to the year on screen" + "".join(f", not {x}" for x in wrong[:3]), not wrong)
+
     # mistakes end with a clear message, not with a Python traceback
     for name, change in (("wrong-style", {"style": "neon"}), ("paid-style", {"style": "night"}), ("no-scenes", {"scenes": []})):
         (mine / f"{name}.json").write_text(json.dumps({**video, **change}), encoding="utf-8")

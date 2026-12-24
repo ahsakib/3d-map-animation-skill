@@ -81,6 +81,21 @@ class Element:
 
 
 # ---------------------------------------------------------------- text helpers
+def wrap_lines(text, key, size, max_w):
+    """Plain text -> lines. "\\n" starts a new line, and words that do not fit move to the next one."""
+    lines = []
+    for part in str(text).split("\n"):
+        cur = part if text_width(part, key, size) <= max_w else ""
+        for word in [] if cur else part.split():
+            if cur and text_width(f"{cur} {word}", key, size) > max_w:
+                lines.append(cur)
+                cur = word
+            else:
+                cur = f"{cur} {word}".strip()
+        lines.append(cur)
+    return lines
+
+
 def rich_layout(text, key, em_key, size, max_w, max_lines, em_scale=1.0, tracking=0.0, min_size=22):
     s = float(size)
     while True:
@@ -228,9 +243,14 @@ class Credit(Element):
     fade_in = 0.0
 
     def draw(self, ctx, t, a):
-        x = ctx.W / 2 if self.d["align"] == "center" else 70.0
-        draw_text(ctx.c, self.d["text"], x, float(self.d["y"]), "bold", float(self.d["size"]), ctx.st["text"],
-                  a * float(self.d["opacity"]), align=self.d["align"], halo=ctx.st["halo"], halo_w=4)
+        d, size, y = self.d, float(self.d["size"]), float(self.d["y"])
+        x, room = (ctx.W / 2, ctx.W - 100) if d["align"] == "center" else (70.0, ctx.W - 140)
+        lines = wrap_lines(d["text"], "bold", size, room)
+        if len(lines) > 1:  # more lines go below the first one, but stay in the picture
+            y = min(y, ctx.H - 14 - 1.4 * size * (len(lines) - 1))
+        for i, line in enumerate(lines):
+            draw_text(ctx.c, line, x, y + 1.4 * size * i, "bold", size, ctx.st["text"], a * float(d["opacity"]),
+                      align=d["align"], halo=ctx.st["halo"], halo_w=4)
 
 
 @register("made_with", "top")

@@ -43,9 +43,9 @@ Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"`. 
 
 **counter:** big live text. `text`* (`"{year}"`, `"{total}"`), `sub`, `x`, `y` 420, `size` 200, `align` center|left, `color`; `change` (a year after which `change_color` and `change_sub` apply, for example to mark forecasts).
 
-**headline, caption:** `text`* with `*emphasis*` and `\n`, `y`, `size`, `width`, `align`. **credit:** small source line, `text`*, `y`, `size`.
+**headline, caption:** `text`* with `*emphasis*` and `\n`, `y`, `size`, `width`, `align`. **credit:** small source line, `text`*, `y`, `size`; long texts wrap and `\n` starts a new line.
 
-Live fields: `{year}` and `{total}` everywhere, plus `{name}`, `{value}` and `{rank}` in tags. Colours: `gold`, `coral`, `teal`, `lime`, `sky`, `rose`, `violet`, `white`, `red`, `blue`, `green`, `orange` or `"#rrggbb"`.
+Live fields: `{year}` and `{total}` everywhere, plus `{name}`, `{value}` and `{rank}` in tags. The numbers on screen are always those of the year on screen, so every one of them is in your table. Colours: `gold`, `coral`, `teal`, `lime`, `sky`, `rose`, `violet`, `white`, `red`, `blue`, `green`, `orange` or `"#rrggbb"`.
 
 ## Data files
 

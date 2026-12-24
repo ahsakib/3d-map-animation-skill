@@ -16,11 +16,11 @@ python SKILL_DIR/mapstudio.py find   "bangladesh"  # look up countries and place
 python SKILL_DIR/mapstudio.py doctor               # is everything installed, does 3D work?
 ```
 
-If an import fails, install once: `python -m pip install -r SKILL_DIR/requirements.txt`.
+If `python` is missing, use `python3`. If an import fails, install once: `python -m pip install -r SKILL_DIR/requirements.txt`. If pip refuses with "externally-managed-environment", make a virtual environment in the project folder, `python3 -m venv .venv`, and use `.venv/bin/python` for every command (`.venv\Scripts\python` on Windows).
 
 ## Workflow
 
-1. **Data.** Use the user's CSV or save the numbers as a CSV next to the JSON file. World Bank and Our World in Data downloads work as they are. Run `check` and read the data report: missing countries, unknown rows, years. Never invent a number to fill a gap.
+1. **Data.** Use the user's CSV or save the numbers as a CSV next to the JSON file. World Bank and Our World in Data downloads work as they are; rows for groups such as World, Africa or income levels are left out by themselves. Run `check` and read the data report: missing countries, unknown rows (a state that has changed its name, such as "Ethiopia (former)"), years. Never invent a number to fill a gap.
 2. **Idea.** One question or one surprise, 3–5 scenes, 12–25 seconds. The first frame already shows the headline and the towers.
 3. **JSON.** Copy `examples/population-towers.json` (9:16) or `examples/world-1960-2050.json` (16:9) and edit it. The reference is `SKILL_DIR/docs/SPEC.md`.
 4. **Proof.** Run `sheet` and open the JPG. Text must not touch tower tops, name cards or the counter. In a Short, keep text between y 150 and y 1650. Correct the camera (`width_km`, `tilt`, `map_y`, `turn`) and times until every frame is easy to read on a phone.
