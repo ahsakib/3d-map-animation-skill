@@ -66,7 +66,7 @@ You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most com
 
 ## Try these prompts
 
-They work right after the install, with the example data or the numbers in the prompt:
+They work right after the install, with the example data or the numbers in the prompt. In our test on 25 December 2026 each took 2 to 5 minutes from the sentence to the finished video (Sonnet 5.6 on our laptop, one run each):
 
 - *Make a vertical 3D map video from the population example of the map skill: first the five largest countries in 2026, then the whole world in 2050.*
 - *Make a 16:9 3D map video, 10 seconds, with every country as tall as its coffee harvest in 2024. Tonnes: Brazil 3,387,724; Vietnam 2,015,289; Colombia 839,847; Indonesia 807,578; Ethiopia 575,696. Source: FAO via Our World in Data.*
