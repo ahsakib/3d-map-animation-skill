@@ -4,6 +4,7 @@ Runs the commands that a user runs, then compares the pictures with the ones in 
 Intel graphics chip). Everything it writes goes to tests/out.
 """
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -114,8 +115,24 @@ def main():
     nepal = {"type": "tag", "country": "Nepal", "sub": "{value}"}
     found = warnings("hidden", {"width_km": 9000, "center": [84, 27]}, nepal)
     check("check: India's tower hides Nepal", any("the tower of India hides Nepal" in x for x in found))
+    south, cards = {"width_km": 14000, "center": [-60, -5]}, [{"type": "tag", "country": x} for x in ("Venezuela", "Argentina")]
+    better = re.search(r"tower of Brazil hides Venezuela.+With (.+) in the camera of scene 0", " ".join(warnings("behind", south, *cards)))
+    better = json.loads("{" + better.group(1) + "}") if better else {}
+    check(f"with the camera that check names ({better}) Venezuela is visible", better and not warnings("shown", {**south, **better}, *cards))
+    found = warnings("edge", {"width_km": 24000}, {"type": "counter", "text": "{total} people on Earth", "y": 300, "size": 110})
+    check("check: a text reaches the edge", len(found) == 1 and "reaches the edge" in found[0])
     found = warnings("texts", {"width_km": 24000}, {"type": "headline", "text": "Two texts", "y": 300}, {"type": "counter", "text": "{year}", "y": 420})
     check("check: two texts lie on top of each other", len(found) == 1 and "on top of each other" in found[0])
+
+    # towers for one continent: the total on screen is the sum of its countries; without growing they stand at once
+    from cms.data3d import country_set
+    towers = {"type": "towers", "data": str(examples / "population.csv"), "year": 2026, "only": "continent:Africa", "grow": 0}
+    film = Renderer(Spec({"style": "vivid", "scenes": [{"duration": 2, "camera": {"projection": "3d", "fit": "continent:Africa"}, "elements": [towers]}]}, mine), 0.1)
+    film.render(0, 0)
+    world, africa = film.world, country_set("continent:Africa")
+    people = np.nansum(world.source.table.at(2026)[africa])
+    check(f"Africa alone: {world.text('{total}')} people", world.text("{total}") == world.source.write(people) and 1.5e9 < people < 1.7e9)
+    check("the towers stand in the first frame", world.height[countries().index["NG"]] == world.height.max() > 0.5)
 
     # two-letter codes: IS and ST are Iceland and São Tomé, not short for "Islands" and "Saint"
     from cms.data3d import country_index

@@ -1,16 +1,45 @@
 """Looks through the whole video for mistakes that are easy to miss in proof frames: a name card that points at a country
-behind a tower, a tower that runs out of the picture or behind the headline, and text on top of other text."""
+behind a tower, a tower that runs out of the picture or behind the headline, text on top of other text or at the edge."""
+import functools
+import itertools
+
 import numpy as np
 import skia
 
 from .elements3d import world_at
 from .render import Ctx
-from .world3d import View3D, countries
+from .world3d import View3D, countries, equal_earth
 
 STEP = 0.5    # seconds between the moments that are looked at
 SMALL = 6     # texts are compared at a sixth of the size
+EDGE = 3      # of these small pixels: a text this close to the left or right edge looks cut off
 TEXT = {"tag": "name card", "headline": "headline", "caption": "caption", "counter": "counter",
         "credit": "source line", "made_with": "line 'Made with Curio Map Studio Lite'"}
+
+
+@functools.lru_cache(maxsize=None)
+def outline(j):
+    """The border of country j on the flat map as edges, from a to b, without its far islands."""
+    c = countries()
+    rings = [c.flat[s:s + n] for (s, n, k), islet in zip(c.rings, c.islet) if k == j and not islet]
+    return np.concatenate(rings), np.concatenate([np.roll(r, -1, 0) for r in rings])
+
+
+def cross(p, q):
+    return p[..., 0] * q[..., 1] - p[..., 1] * q[..., 0]
+
+
+def in_the_way(view, i, heights, there):
+    """Does a taller country hide the top of country i? A fast test for the flat map: from the top of country i to the
+    camera, the line of sight must not cross the border of country j before it is higher than country j."""
+    p, high = countries().main_flat[i], heights[i]
+    to_eye, rise = view.eye[:2] - p, max(view.eye[2] - high, 1e-6)
+    for j in np.flatnonzero((heights > high) & there):
+        way = to_eye * min((heights[j] - high) / rise, 1.0)
+        a, b = outline(int(j))
+        if j != i and ((cross(way, a - p) * cross(way, b - p) < 0) & (cross(b - a, p - a) * cross(b - a, p + way - a) < 0)).any():
+            return True
+    return False
 
 
 class Looker:
@@ -21,6 +50,7 @@ class Looker:
         self.seen = {}      # (kind of note, who, who else) -> moments
         self.shown = {}     # who -> moments
         self.frames = {}    # moment -> (camera state, world)
+        self.fixed = {}     # moment -> where the texts are that do not move with the map
 
     def scan(self):
         for t in np.arange(STEP / 2, self.spec.duration, STEP):
@@ -31,10 +61,13 @@ class Looker:
                 view.heights = world.height
             self.frames[t] = state, world
             texts = [(who, self.mask(who, Ctx(self.surface.getCanvas(), view, self.spec, t, world), t)) for who in self.texts(view, t)]
+            self.fixed[t] = np.any([mask for who, mask in texts if who[0].layer != "marker"] or [np.zeros((1, 1), bool)], 0)
             for k, (who, mask) in enumerate(texts):
                 self.shown.setdefault(who, []).append(t)
                 if not mask.any():
                     self.note("out", who, None, t)
+                elif who[1] is None and (mask[:, :EDGE].any() or mask[:, -EDGE:].any()):
+                    self.note("edge", who, None, t)
                 for other, mask2 in texts[:k]:
                     both = np.count_nonzero(mask & mask2)
                     if both > 25 and both > 0.06 * min(np.count_nonzero(mask), np.count_nonzero(mask2)):
@@ -99,25 +132,45 @@ class Looker:
         return countries().meta[i]["name"]
 
     def camera(self, country, times):
-        """The smallest turn, or the smallest step towards a look from above, that shows a hidden country."""
+        """The smallest move of the camera that shows a hidden country, while the other name cards stay visible."""
         scene = self.spec.scene_at(times[-1])
+        cam, globe = scene.cam, scene.cam["surface"] == "globe"
         still = [t for t in times if scene.start + scene.td <= t] or times[-1:]
-        together = {i for t in still for (_, i), when in self.shown.items() if i is not None and t in when} | {country}
-        turns = [s * a for a in range(6, 73, 6) for s in (1, -1)]
-        for key, steps in (("turn", turns), ("tilt", range(-6, -43, -6))):
-            for step in steps:
-                ok = scene.cam[key] + step >= 0 or key == "turn"
-                for t in {still[0], still[-1]} if ok else ():
-                    state, world = self.frames[t]
-                    view = View3D({**state, key: state[key] + step}, self.spec.W, self.spec.H)
-                    for i in together:
-                        x, y, seen = view.country_top(i, float(world.height[i]))
-                        ok = ok and seen and 0.05 < x / view.W < 0.95 and 0.05 < y / view.H < 0.9 \
-                            and view.hider(i, world.height, world.alpha > 0.5) is None
-                if ok:
-                    value = scene.cam[key] + step
-                    return f"With \"{key}\": {(value + 180) % 360 - 180 if key == 'turn' else value:g} in the camera of scene {scene.index} it is visible."
-        return "Show it from another side (\"turn\"), more from above (a smaller \"tilt\"), or leave this name card out."
+        cards = {i: el for (el, i), when in self.shown.items() if i is not None and set(still) & set(when)}
+
+        def visible(i, east, north, turn, down):
+            for t in {still[0], still[-1]}:
+                state, world = self.frames[t]
+                state = {**state, "turn": state["turn"] + turn, "tilt": state["tilt"] + down}
+                if east or north:
+                    state["x"], state["y"] = equal_earth(state["lon"] + east, state["lat"] + north)
+                view, there = View3D(state, self.spec.W, self.spec.H), world.alpha > 0.5
+                x, y, seen = view.country_top(i, float(world.height[i]))
+                if not (seen and 0.05 < x / view.W < 0.95 and 0.05 < y / view.H < 0.9) or (
+                        view.hider(i, world.height, there) is not None if globe else in_the_way(view, i, world.height, there)):
+                    return False
+                size, x, y = (float(v) / SMALL for v in (cards[i].d["size"], x + cards[i].d["dx"], y + cards[i].d["dy"]))
+                if self.fixed[t][max(int(y - 1.2 * size), 0):max(int(y + 1.2 * size), 0),
+                                 max(int(x - 2.5 * size), 0):max(int(x + 2.5 * size), 0)].any():   # the headline is there
+                    return False
+            return True
+
+        others = [i for i in cards if i != country and visible(i, 0, 0, 0, 0)]
+        turns = [s * a for a in (0, 10, 20, 30, 45, 60, 80, 120, 180) for s in (1, -1)][1:-1]
+        tries = [x for x in itertools.product([0] if globe else range(-45, 46, 15), [0] if globe else (-10, 0, 10), turns,
+                                              range(0, -41, -10)) if any(x) and cam["tilt"] + x[3] >= 0]
+        for east, north, turn, down in sorted(tries, key=lambda x: abs(x[0]) + abs(x[1]) + abs(x[2]) + abs(x[3])):
+            if all(visible(i, east, north, turn, down) for i in (country, *others)):
+                say = []
+                if east or north:
+                    state = self.frames[still[-1]][0]
+                    say.append(f'"center": [{state["lon"] + east:.0f}, {state["lat"] + north:.0f}]')
+                if turn:
+                    say.append(f'"turn": {(cam["turn"] + turn + 180) % 360 - 180:g}')
+                if down:
+                    say.append(f'"tilt": {cam["tilt"] + down:g}')
+                return f"With {', '.join(say)} in the camera of scene {scene.index} it is visible."
+        return "No camera shows it together with the others. Give it a scene of its own, make the towers lower (\"height\") or leave this name card out."
 
     def notes(self):
         out = []
@@ -130,6 +183,8 @@ class Looker:
                                       + self.camera(who[1], times)))
             elif what == "out" and len(times) == total:
                 out.append((times[0], f"{when}: {self.name(who)} is outside the picture"))
+            elif what == "edge":
+                out.append((times[0], f"{when}: {self.name(who)} reaches the edge of the picture. Make it smaller (\"size\") or break the line (\\n)"))
             elif what == "clash":
                 out.append((times[0], f"{when}: {self.name(who)} and {self.name(other)} lie on top of each other. Move one of them "
                                       "or show them at different times"))

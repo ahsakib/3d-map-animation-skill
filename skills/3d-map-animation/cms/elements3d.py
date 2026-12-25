@@ -62,7 +62,7 @@ class World:
         c, write = countries(), self.source.write if self.source else write_number
         fields = {"left": self.left, "removed": int(c.un.sum()) - self.left,
                   "year": "" if self.year is None else f"{self.shown:d}",
-                  "total": write(self.source.table.total(self.shown)) if self.source else ""}
+                  "total": write(self.source.table.total(self.shown, self.source.mask)) if self.source else ""}
         if country is not None:
             v = self.values[country]
             fields.update(name=c.meta[country]["name"], value=write(v),
@@ -191,8 +191,9 @@ class Towers(WorldElement):
         return text if text == "no data" else f"{self.d['prefix']}{text}{self.d['suffix']}"
 
     def entrance(self, t):
-        """Rises with a small overshoot, like a spring."""
-        p = np.clip((t - self.t0 - self.delay) / max(float(self.d["grow"]), 1e-3), 0, 1)
+        """Rises with a small overshoot, like a spring. Without growing the towers stand from the first frame on."""
+        since, grow = t - self.t0 - self.delay, float(self.d["grow"])
+        p = np.clip(since / grow, 0, 1) if grow > 0 else np.where(since >= 0, 1.0, 0.0)
         return 1 - (1 - p) ** 3.4 * np.cos(7 * p)
 
     def heights(self, t, tallest):

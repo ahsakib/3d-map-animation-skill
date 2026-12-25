@@ -265,10 +265,10 @@ class Table:
         i, j, f = self._row(year)
         return self.data[i] if f == 0 else self.data[j] if f == 1 else self.data[i] + (self.data[j] - self.data[i]) * f
 
-    def total(self, year=None):
-        """The table's own World row, or the sum of its countries."""
-        if self.world is None:
-            return float(np.nansum(self.at(year)))
+    def total(self, year=None, only=None):
+        """The table's own World row, or the sum of its countries. The sum of some countries when only these are shown."""
+        if self.world is None or only is not None and not np.all(only):
+            return float(np.nansum(self.at(year) if only is None else self.at(year)[np.asarray(only) > 0]))
         i, j, f = self._row(year)
         return float(self.world[i] + (self.world[j] - self.world[i]) * f if f else self.world[i])
 

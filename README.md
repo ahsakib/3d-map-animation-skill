@@ -92,7 +92,7 @@ You may publish and monetise the videos of both versions. A JSON file from the f
 
 ## What it does on your computer
 
-- **It runs** the Python files in this repository, and FFmpeg to write the MP4. Nothing here is compiled or packed, so you can read all of it.
+- **It runs** the Python files in this repository, which draw with your graphics driver (OpenGL), and FFmpeg to write the MP4. No file here is a compiled program, so you can read all of the code.
 - **It downloads**, once and only if they are missing, four Python packages from PyPI: skia-python (drawing), NumPy (numbers), uharfbuzz (text) and imageio-ffmpeg (FFmpeg). A Linux machine without graphics libraries also needs `libegl1 libgl1 libgl1-mesa-dri` from its own package manager. After that it works without internet.
 - **It reads** the table and the JSON file that you name, and **writes** JSON, JPG, PNG and MP4 files into your project.
 - **It sends nothing.** The studio opens no network connection and collects no data.
@@ -105,8 +105,9 @@ You may publish and monetise the videos of both versions. A JSON file from the f
 | Linux | our laptop, Ubuntu test machines, and a new Ubuntu 24.04 container with nothing installed | Intel graphics, Mesa software renderer |
 | Windows | test machines | Mesa software renderer |
 | macOS (Apple silicon) | test machines | Apple software renderer |
+| Claude Code in the browser | one run from the sentence to the video, 25 December 2026 | Mesa software renderer |
 
-Every change runs on all three systems, and the pictures are compared with a reference ([see the test](tests/run.py)). The test machines have no graphics card, so your own graphics driver is the one thing nobody can test for you in advance. `python mapstudio.py doctor` checks it in a second.
+Every change runs on Linux, Windows and macOS, and the pictures are compared with a reference ([see the test](tests/run.py)). The test machines have no graphics card, so your own graphics driver is the one thing nobody can test for you in advance. `python mapstudio.py doctor` checks it in a second. We have not tried the skill in Claude's chat or in Cowork yet.
 
 ## Questions
 

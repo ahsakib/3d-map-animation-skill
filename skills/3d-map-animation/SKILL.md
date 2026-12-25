@@ -22,16 +22,16 @@ If `python` is missing, use `python3`. If an import fails, install once: `python
 
 It works there too: the processor draws the pictures. `doctor` says which one it uses.
 
-- If a command reports missing graphics libraries (Claude Code in the cloud, a server, a container), run the `apt-get` line that it prints.
+- If a command reports missing graphics libraries (Claude Code in the cloud, a server, a container), install them once: `sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libgl1-mesa-dri` on Ubuntu or Debian, without `sudo` if you are root.
 - Rendering takes longer: about 80 seconds for the 18-second example with 4 processor cores. Run `render` in the background, one at a time, and tell the user how long it will take.
 - Hand over the finished MP4. A cloud machine does not keep it.
 
 ## Workflow
 
 1. **Data.** Use the user's CSV or save the numbers as a CSV next to the JSON file. World Bank and Our World in Data downloads work as they are; rows for groups such as World, Africa or income levels are left out by themselves. Run `check` and read the data report: missing countries, unknown rows (a state that has changed its name, such as "Ethiopia (former)"), years. Never invent a number to fill a gap.
-2. **Idea.** One question or one surprise, 3–5 scenes, 12–25 seconds. The first frame already shows the headline and the towers.
+2. **Idea.** One question or one surprise, 3–5 scenes, 12–25 seconds. The first frame already shows the headline and the towers (`"grow": 0`, else they rise during the first 1.6 seconds).
 3. **JSON.** Copy `examples/population-towers.json` (9:16) or `examples/world-1960-2050.json` (16:9) into a folder of the user's project, not into this one, and edit it. The reference is `SKILL_DIR/docs/SPEC.md`.
-4. **Proof.** Run `sheet`, correct what its warnings say (hidden countries, towers outside the picture, text on text; they often name the value that helps) and open the JPG. Text must not touch tower tops, name cards or the counter. In a Short, keep text between y 150 and y 1650. Correct the camera (`width_km`, `tilt`, `map_y`, `turn`) and times until every frame is easy to read on a phone.
+4. **Proof.** Run `sheet`, correct what its warnings say (hidden countries, towers outside the picture, text on text or at the edge; they often name the values that help) and open the JPG. Text must not touch tower tops, name cards or the counter. In a Short, keep text between y 150 and y 1650. Correct the camera (`width_km`, `tilt`, `map_y`, `turn`) and times until every frame is easy to read on a phone.
 5. **Render** and tell the user the path, the length and the source of the numbers. Suggest a title.
 
 ## Rules
