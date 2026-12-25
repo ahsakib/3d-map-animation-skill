@@ -84,7 +84,9 @@ def _names():
 @functools.lru_cache(maxsize=8192)
 def country_index(name):
     """Country name, ISO2 or ISO3 code in any common spelling -> index in the 3D world, or None."""
-    return _names().get(simplify(name)) if str(name).strip() else None
+    text = str(name).strip()
+    code = _names().get(text.lower()) if len(text) == 2 else None  # IS and ST are Iceland and São Tomé, not "Islands", "Saint"
+    return code if code is not None else _names().get(simplify(text)) if text else None
 
 
 @functools.lru_cache(maxsize=1)

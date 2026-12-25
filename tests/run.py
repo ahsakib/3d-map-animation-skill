@@ -117,6 +117,12 @@ def main():
     found = warnings("texts", {"width_km": 24000}, {"type": "headline", "text": "Two texts", "y": 300}, {"type": "counter", "text": "{year}", "y": 420})
     check("check: two texts lie on top of each other", len(found) == 1 and "on top of each other" in found[0])
 
+    # two-letter codes: IS and ST are Iceland and São Tomé, not short for "Islands" and "Saint"
+    from cms.data3d import country_index
+    from cms.world3d import countries
+    wrong = [m["code"] for i, m in enumerate(countries().meta) if country_index(m["code"]) != i]
+    check("every two-letter code finds its own country" + "".join(f", not {x}" for x in wrong[:5]), not wrong)
+
     # the main land rises, its far islands stay on the ground: no needles in the sea around Hawaii
     pacific = {"style": "vivid", "size": [1280, 720], "scenes": [
         {"duration": 3, "camera": {"projection": "3d", "center": [-150, 25], "width_km": 9000, "tilt": 55, "map_y": 0.75},

@@ -28,6 +28,14 @@ It worked alone for 2 minutes and 12 seconds (Sonnet 5.6, one run on our laptop,
 
 What it did not do is check the numbers. It said so in its answer: they come from your table, so look at the source before you publish.
 
+## Try it in the browser, without installing anything
+
+Claude Code also runs in the cloud. Open [claude.ai/code](https://claude.ai/code) (it needs a paid Claude plan), attach a CSV file with countries and numbers, and write:
+
+> Use the free skill from https://github.com/ahsakib/3d-map-animation-skill to make a vertical 3D map video from the attached coffee.csv. Every country as tall as the coffee it produced, moving from 1961 to the latest year, about 15 seconds.
+
+We tried this on 25 December 2026 with the standard settings and without connecting GitHub. Claude fetched the skill, installed the graphics libraries that the cloud machine did not have, and sent back the MP4 about 3 minutes after the sentence (Sonnet 5.6, one run).
+
 ## Install
 
 **Claude Code, Codex, Cursor and other agents**

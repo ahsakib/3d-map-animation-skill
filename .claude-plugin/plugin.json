@@ -1,6 +1,6 @@
 {
   "name": "3d-map-animation",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top. Renders an MP4 on your own computer.",
   "author": {
     "name": "Anowar Hossen",
