@@ -19,11 +19,20 @@ for _stream in (sys.stdout, sys.stderr):  # Windows would send "Türkiye" to an 
     except (AttributeError, ValueError):
         pass
 
-try:
-    from cms.cli import main
-except ImportError as e:  # pragma: no cover - friendly message for a missing install
-    sys.exit(f"Missing Python package ({e.name}). Install the requirements first:\n"
-             f"  python -m pip install -r \"{os.path.join(os.path.dirname(os.path.abspath(__file__)), 'requirements.txt')}\"")
+
+def main():
+    from cms.cli import main as run
+    try:
+        run()
+    except ImportError as e:  # a new computer: say what to install
+        if (e.name or "").startswith("cms"):
+            raise
+        if ".so" in str(e):  # Linux without a desktop, such as a server or a cloud machine
+            sys.exit(f"{e}\nThis computer has no graphics libraries. On Ubuntu or Debian install them once (without sudo if you are root):\n"
+                     "  sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libgl1-mesa-dri")
+        sys.exit(f"Missing Python package ({e.name}). Install the requirements first:\n"
+                 f"  python -m pip install -r \"{os.path.join(os.path.dirname(os.path.abspath(__file__)), 'requirements.txt')}\"")
+
 
 if __name__ == "__main__":
     main()

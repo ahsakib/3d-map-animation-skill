@@ -54,7 +54,7 @@ python mapstudio.py doctor
 python mapstudio.py render examples/population-towers.json
 ```
 
-You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most computers since about 2012). `doctor` tells you whether your computer is ready. On macOS and Linux the command is often `python3`.
+You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most computers since about 2012). `doctor` tells you whether your computer is ready. On macOS and Linux the command is often `python3`. It also runs without any graphics, for example on a cloud machine (see the questions below).
 
 ## Try these prompts
 
@@ -84,7 +84,7 @@ You may publish and monetise the videos of both versions. A JSON file from the f
 
 | System | Where | 3D graphics |
 |---|---|---|
-| Linux | our laptop, and Ubuntu test machines | Intel graphics, Mesa software renderer |
+| Linux | our laptop, Ubuntu test machines, and a new Ubuntu 24.04 container with nothing installed | Intel graphics, Mesa software renderer |
 | Windows | test machines | Mesa software renderer |
 | macOS (Apple silicon) | test machines | Apple software renderer |
 
@@ -95,6 +95,8 @@ Every change runs on all three systems, and the pictures are compared with a ref
 **Does it need After Effects or a graphics card?** No. A small Python program draws every picture. Graphics built into the processor are enough.
 
 **How long does a video take?** On our laptop (Intel Core i5, built-in graphics) the 18-second population example takes about 35 seconds.
+
+**And in the cloud, without any graphics?** The processor then draws the pictures. We test this on new Ubuntu 24.04 machines with 4 processor cores and 16 GB, the size of a Claude Code cloud machine: the same example takes about 80 seconds. If graphics libraries are missing, the studio prints the one command that installs them.
 
 **Which borders does it show?** Natural Earth's de facto boundaries. Check sensitive borders for your audience.
 

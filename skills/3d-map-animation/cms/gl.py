@@ -47,6 +47,10 @@ FORMATS = {  # name: (internal format, format, type)
 }
 
 
+# names of renderers that draw with the processor instead of a graphics card
+SOFTWARE = ("llvmpipe", "softpipe", "swrast", "gdi generic", "microsoft basic render", "apple software")
+
+
 class GLError(RuntimeError):
     """OpenGL is missing or too old. The message tells the user what to do."""
 
@@ -65,7 +69,7 @@ def _linux():
     try:
         egl = C.CDLL("libEGL.so.1")
     except OSError:
-        raise GLError("3D scenes need EGL. On Debian or Ubuntu run: sudo apt install libegl1 libgl1-mesa-dri")
+        raise GLError("3D scenes need EGL. On Ubuntu or Debian run: sudo apt-get install -y libegl1 libgl1 libgl1-mesa-dri")
     P, ip = C.c_void_p, C.POINTER(C.c_int)
     egl.eglGetProcAddress.restype, egl.eglGetProcAddress.argtypes = P, [C.c_char_p]
     egl.eglGetDisplay.restype, egl.eglGetDisplay.argtypes = P, [P]
@@ -108,7 +112,7 @@ def _linux():
             _keep.extend([egl, dpy, ctx])
             return "EGL", C.CFUNCTYPE, lambda name: egl.eglGetProcAddress(name.encode())
     raise GLError("no usable OpenGL 4.1 device found through EGL. Update the graphics driver, or install Mesa "
-                  "(Debian/Ubuntu: sudo apt install libgl1-mesa-dri) for software rendering")
+                  "(Ubuntu/Debian: sudo apt-get install -y libegl1 libgl1 libgl1-mesa-dri), which draws with the processor")
 
 
 def _windows():
@@ -198,7 +202,9 @@ def init():
         raise GLError(f"3D scenes need OpenGL 4.1, this computer offers {text(0x1F02)}. Update the graphics driver")
     gl.PixelStorei(0x0CF5, 1)
     gl.PixelStorei(0x0D05, 1)
-    info.update(backend=backend, version=text(0x1F02), renderer=text(0x1F01))
+    renderer = text(0x1F01)
+    info.update(backend=backend, version=text(0x1F02), renderer=renderer,
+                software=any(x in renderer.lower() for x in SOFTWARE))
     return info
 
 
@@ -216,12 +222,12 @@ def _ptr(a):
 class Program:
     """A vertex + fragment shader. use(name=value, ...) sets uniforms by type."""
 
-    def __init__(self, name, vertex, fragment):
+    def __init__(self, name, vertex, fragment, define=""):
         self.id = gl.CreateProgram()
         self.loc = {}
         for kind, src in ((0x8B31, vertex), (0x8B30, fragment)):
             sh = gl.CreateShader(kind)
-            text = (C.c_char_p * 1)(("#version 410 core\n" + src).encode())
+            text = (C.c_char_p * 1)(("#version 410 core\n" + define + src).encode())
             gl.ShaderSource(sh, 1, C.cast(text, C.c_void_p), None)
             gl.CompileShader(sh)
             self._check(gl.GetShaderiv, gl.GetShaderInfoLog, sh, 0x8B81, name)
@@ -279,20 +285,28 @@ class Mesh:
             if per_instance:
                 gl.VertexAttribDivisor(loc, 1)
             self.buffers.append(b)
-        self.indices = 0
+        self.indices, self.elements = 0, None
         if index is not None:
-            index = np.ascontiguousarray(index, np.uint32)
-            self.indices = index.size
-            gl.BindBuffer(ELEMENT_BUFFER, _gen(gl.GenBuffers))
-            gl.BufferData(ELEMENT_BUFFER, index.nbytes, _ptr(index), STATIC)
+            self.elements = _gen(gl.GenBuffers)
+            self.reindex(index, STATIC)
+        gl.BindVertexArray(0)
+
+    def reindex(self, index, usage=DYNAMIC):
+        """Replace the triangles."""
+        index = np.ascontiguousarray(index, np.uint32)
+        self.indices = index.size
+        gl.BindVertexArray(self.vao)
+        gl.BindBuffer(ELEMENT_BUFFER, self.elements)
+        gl.BufferData(ELEMENT_BUFFER, index.nbytes, _ptr(index), usage)
         gl.BindVertexArray(0)
 
     def draw(self, mode=TRIANGLES, first=0, count=None):
         gl.BindVertexArray(self.vao)
         if self.instances:
             gl.DrawArraysInstanced(mode, 0, 4, self.instances)
-        elif self.indices:
-            gl.DrawElements(mode, self.indices if count is None else count, 0x1405, C.c_void_p(first * 4))
+        elif self.elements:
+            if self.indices:
+                gl.DrawElements(mode, self.indices if count is None else count, 0x1405, C.c_void_p(first * 4))
         else:
             gl.DrawArrays(mode, first, self.count if count is None else count)
 

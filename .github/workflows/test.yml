@@ -1,7 +1,7 @@
 name: test
 on:
   push:
-    branches: [main]
+    branches: [main, "test/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Mesa software renderer (this test machine has no graphics card)
         if: runner.os == 'Linux'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri
       - name: Mesa software renderer (this test machine has no graphics card)
         if: runner.os == 'Windows'
         shell: bash
@@ -41,3 +41,29 @@ jobs:
           name: pictures-${{ matrix.os }}-${{ matrix.python }}
           path: tests/out
           if-no-files-found: ignore
+  cloud:
+    name: new Ubuntu 24.04 without a desktop, as in the cloud
+    runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: apt-get update -qq && apt-get install -y -qq python3 python3-venv > /dev/null
+      - name: Without the Python packages the studio says what to install
+        run: |
+          python3 skills/3d-map-animation/mapstudio.py doctor > doctor.txt 2>&1 || true
+          cat doctor.txt
+          grep -q "pip install -r" doctor.txt
+          if grep -q Traceback doctor.txt; then exit 1; fi
+      - run: python3 -m venv /venv && /venv/bin/pip install -q -r skills/3d-map-animation/requirements.txt
+      - name: Without the graphics libraries too
+        run: |
+          /venv/bin/python skills/3d-map-animation/mapstudio.py doctor > doctor.txt 2>&1 || true
+          cat doctor.txt
+          grep -q "apt-get install -y libegl1 libgl1 libgl1-mesa-dri" doctor.txt
+          if grep -q Traceback doctor.txt; then exit 1; fi
+      - run: apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri > /dev/null
+      - run: /venv/bin/python tests/run.py
+      - name: A whole video
+        run: time /venv/bin/python skills/3d-map-animation/mapstudio.py render skills/3d-map-animation/examples/population-towers.json -o /tmp/video.mp4
+        shell: bash

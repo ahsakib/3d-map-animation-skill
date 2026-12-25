@@ -18,6 +18,14 @@ python SKILL_DIR/mapstudio.py doctor               # is everything installed, do
 
 If `python` is missing, use `python3`. If an import fails, install once: `python -m pip install -r SKILL_DIR/requirements.txt`. If pip refuses with "externally-managed-environment", make a virtual environment in the project folder, `python3 -m venv .venv`, and use `.venv/bin/python` for every command (`.venv\Scripts\python` on Windows).
 
+## In the cloud, or without a graphics card
+
+It works there too: the processor draws the pictures. `doctor` says which one it uses.
+
+- If a command reports missing graphics libraries (Claude Code in the cloud, a server, a container), run the `apt-get` line that it prints.
+- Rendering takes longer: about 80 seconds for the 18-second example with 4 processor cores. Run `render` in the background, one at a time, and tell the user how long it will take.
+- Hand over the finished MP4. A cloud machine does not keep it.
+
 ## Workflow
 
 1. **Data.** Use the user's CSV or save the numbers as a CSV next to the JSON file. World Bank and Our World in Data downloads work as they are; rows for groups such as World, Africa or income levels are left out by themselves. Run `check` and read the data report: missing countries, unknown rows (a state that has changed its name, such as "Ethiopia (former)"), years. Never invent a number to fill a gap.

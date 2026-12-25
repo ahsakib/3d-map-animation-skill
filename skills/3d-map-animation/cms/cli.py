@@ -104,9 +104,8 @@ def cmd_doctor(a):
         print(f"ffmpeg   PROBLEM: {e}")
     try:
         g = gl.init()
-        slow = any(x in g["renderer"].lower() for x in ("llvmpipe", "softpipe", "swrast", "gdi generic"))
-        print(f"3D       OpenGL {g['version']} on {g['renderer']} ({g['backend']})"
-              + ("  works, but without a graphics driver it is slow" if slow else "  ready"))
+        print(f"3D       OpenGL {g['version']} on {g['renderer']} ({g['backend']})  ready"
+              + (". No graphics card: the processor draws 3D scenes, which takes several times longer" if g["software"] else ""))
     except (gl.GLError, OSError, AttributeError) as e:
         problems += 1
         print(f"3D       PROBLEM: {e}")

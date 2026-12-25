@@ -13,7 +13,10 @@ You need Python 3.10 or newer. Extract the ZIP, open a terminal in this folder a
     python mapstudio.py doctor
 
 On macOS and Linux the command is often python3 instead of python. "doctor" checks your computer.
-The studio needs OpenGL 4.1, which most computers from the last ten years have.
+The studio uses OpenGL 4.1, which most computers from the last ten years have. It also works without
+any graphics (a server, Claude Code in the cloud). Ubuntu or Debian then needs these once:
+
+    sudo apt-get install -y libegl1 libgl1 libgl1-mesa-dri
 
 
 2) MAKE YOUR FIRST VIDEO

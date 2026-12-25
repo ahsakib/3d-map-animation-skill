@@ -14,10 +14,10 @@ import re
 import numpy as np
 import skia
 
-from . import geo
+from . import geo, lean
 from .gl import (BACK, BLEND, CLAMP, COLOR_BIT, CULL, CW, DEPTH_BIT, DEPTH_TEST, DRAW_FB, FRAMEBUFFER, FRONT,
-                 MULTISAMPLE, OFFSET_FILL, READ_FB, STRIP, Mesh, Program, Texture, framebuffer, gl, init, look_at,
-                 multisampled, normalize, orthographic, perspective, read_pixels)
+                 MULTISAMPLE, OFFSET_FILL, READ_FB, STRIP, TRIANGLES, Mesh, Program, Texture, framebuffer, gl, info,
+                 init, look_at, multisampled, normalize, orthographic, perspective, read_pixels)
 
 DEG = math.pi / 180
 EARTH_KM = 6371.0
@@ -42,8 +42,8 @@ def equal_earth(lon, lat):
 class Countries:
     """240 countries and territories from Natural Earth, already cut into triangles, with their flags."""
 
-    def __init__(self):
-        z = np.load(io.BytesIO(lzma.decompress((geo.DATA / "world3d.npz.xz").read_bytes())))
+    def __init__(self, file="world3d"):
+        z = np.load(io.BytesIO(lzma.decompress((geo.DATA / (file + ".npz.xz")).read_bytes())))
         self.meta = json.load(open(geo.DATA / "world3d.json", encoding="utf-8"))
         self.n = n = len(self.meta)
         self.index = {m["code"]: i for i, m in enumerate(self.meta)}
@@ -221,7 +221,7 @@ class View3D:
         self.W, self.H, self.st = W, H, st
         self.globe = st["surface"] == "globe"
         self.heights = heights
-        self.width = st["w"] / EARTH_KM
+        self.width, self.tan = st["w"] / EARTH_KM, FOV_TAN
         self.low = min(0.008, 0.012 * self.width)  # thickness of a country without a tower, in Earth radii
         d = self.width / (2 * FOV_TAN * W / H)
         tilt, turn = st["tilt"] * DEG, st["turn"] * DEG
@@ -320,11 +320,20 @@ LIGHT = """
 uniform vec3 uLight, uEye; uniform float uAmbient, uShadowOn; uniform mat4 uLightVP; uniform sampler2DShadow uShadow;
 float diffuse(vec3 n) { return uAmbient + (1.05 - uAmbient) * max(dot(n, uLight), 0.0); }
 float sun(vec3 p) {
+#ifdef GLOBE
+  return 1.0;
+#endif
   if (uShadowOn <= 0.0) return 1.0;
   vec3 c = (uLightVP * vec4(p, 1)).xyz * 0.5 + 0.5; c.z -= 0.0016;
   float s = 0.0, k = 1.3 / float(textureSize(uShadow, 0).x);
+#ifdef LEAN
+  s = texture(uShadow, c) * 2.0;
+  for (int i = 0; i < 4; i++) s += texture(uShadow, vec3(c.xy + (vec2(i & 1, i >> 1) - 0.5) * 3.6 * k, c.z)) * 1.5;
+  return mix(1.0, s / 8.0, uShadowOn);
+#else
   for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) s += texture(uShadow, vec3(c.xy + vec2(i, j) * k, c.z));
   return mix(1.0, s / 25.0, uShadowOn);
+#endif
 }
 """
 TOP_V = PLACE + """
@@ -342,13 +351,17 @@ uniform sampler2D uState; uniform sampler2DArray uFlags; uniform vec3 uLand, uRi
 void main() {
   vec4 s = texelFetch(uState, ivec2(vCountry, 0), 0), tint = texelFetch(uState, ivec2(vCountry, 1), 0);
   float layer = texelFetch(uState, ivec2(vCountry, 2), 0).a;
+#ifndef LEAN
   if (s.z < 0.01) discard;
+#endif
   vec3 flag = texture(uFlags, vec3(vUV, max(layer, 0.0))).rgb;
   vec3 c = layer < -0.5 ? uLand : mix(uLand, flag * 1.03, s.y);
   c = mix(c, tint.rgb, tint.a);
   vec3 n = normalize(vUp);
   c = c * diffuse(n) * mix(0.42, 1.0, sun(vPos + n * 0.004)) + c * s.w;
+#ifndef FLAT
   c += uRim * pow(1.0 - max(dot(n, normalize(uEye - vPos)), 0.0), 3.0);
+#endif
   color = vec4(c, s.z);
 }"""
 WALL_V = PLACE + """
@@ -366,14 +379,16 @@ in vec3 vPos, vNormal; in float vLevel; flat in int vCountry; out vec4 color; un
 uniform vec3 uLand;
 void main() {
   vec4 s = texelFetch(uState, ivec2(vCountry, 0), 0), tint = texelFetch(uState, ivec2(vCountry, 1), 0);
+#ifndef LEAN
   if (s.z < 0.01) discard;
+#endif
   vec3 n = normalize(vNormal), c = mix(uLand * 0.8, texelFetch(uState, ivec2(vCountry, 2), 0).rgb, s.y);
   c = mix(c, tint.rgb, tint.a);
   float d = (0.42 + 0.62 * (dot(n, uLight) * 0.5 + 0.5)) * mix(0.55, 1.06, vLevel) * mix(0.72, 1.0, sun(vPos + n * 0.004));
   color = vec4(c * d * 1.05 + c * s.w, s.z);
 }"""
 SEA_F = LIGHT + """
-in vec2 uv; out vec4 color; uniform vec3 uSea, uDeep, uFog, uRay, uRayX, uRayY; uniform float uGrid; uniform mat4 uVP;
+in vec2 uv; out vec4 color; uniform vec3 uSea, uDeep, uFog, uTop, uRay, uRayX, uRayY; uniform float uGrid; uniform mat4 uVP;
 void main() {
   vec3 ray = uRay + (uv.x * 2.0 - 1.0) * uRayX + (uv.y * 2.0 - 1.0) * uRayY;
   vec3 p = vec3(uEye.xy - ray.xy * uEye.z / min(ray.z, -1e-5), 0.0);
@@ -384,8 +399,12 @@ void main() {
   c *= mix(0.62, 1.0, sun(p + vec3(0, 0, 0.003)));
   bool inside = ray.z < -1e-5 && max(abs(p.x), abs(p.y)) < 16.0;
   vec4 q = uVP * vec4(p, 1); float depth = q.z / q.w;  // half a pixel deeper, so that coasts keep smooth edges
-  gl_FragDepth = inside ? clamp((depth + 0.5 * fwidth(depth)) * 0.5 + 0.5, 0.0, 1.0) : 1.0;
-  color = vec4(mix(c, uFog, smoothstep(1.0, 2.6, r)), inside ? 1.0 : 0.0);
+  depth = clamp((depth + 0.5 * fwidth(depth)) * 0.5 + 0.5, 0.0, 1.0); c = mix(c, uFog, smoothstep(1.0, 2.6, r));
+#ifdef LEAN  // the sky in the same step
+  gl_FragDepth = inside ? depth : 0.99999; color = vec4(inside ? c : mix(uTop, uFog, uv.y), 1.0);
+#else
+  gl_FragDepth = inside ? depth : 1.0; color = vec4(c, inside ? 1.0 : 0.0);
+#endif
 }"""
 BALL_V = """
 layout(location=0) in vec3 aDir; uniform mat4 uVP; uniform float uRadius; out vec3 vPos, vDir;
@@ -419,8 +438,8 @@ void main() {
   vec4 A = uVP * vec4(a, 1), B = uVP * vec4(b, 1);
   if (A.w < 0.01 || B.w < 0.01) return;
   vec2 d = (B.xy / B.w - A.xy / A.w) * uSize; float len = length(d); d = len > 1e-4 ? d / len : vec2(1, 0);
-  vSide = float(gl_VertexID & 1) * 2.0 - 1.0; float end = gl_VertexID > 1 ? 1.0 : -1.0;
-  vec4 P = gl_VertexID > 1 ? B : A;
+  vSide = float(gl_VertexID & 1) * 2.0 - 1.0; float end = (gl_VertexID & 2) > 0 ? 1.0 : -1.0;
+  vec4 P = (gl_VertexID & 2) > 0 ? B : A;
   P.xy += (vec2(-d.y, d.x) * vSide * uWidth + d * end * uWidth * 0.35) / uSize * P.w;
   gl_Position = P; vColor = uLine;
 }"""
@@ -461,6 +480,12 @@ void main() {
 }"""
 
 
+NOTHING = "void main() {}"
+SHADERS = {"tops": (TOP_V, TOP_F), "walls": (WALL_V, WALL_F), "sea": (QUAD_V, SEA_F), "ball": (BALL_V, BALL_F),
+           "air": (BALL_V, AIR_F), "lines": (LINE_V, LINE_F), "sky": (QUAD_V, SKY_F), "blur": (QUAD_V, BLUR_F),
+           "post": (QUAD_V, POST_F), "tops depth": (TOP_V, NOTHING), "walls depth": (WALL_V, NOTHING)}
+
+
 def _sphere(n=96):
     theta, phi = np.linspace(0, math.pi, n + 1), np.linspace(-math.pi, math.pi, 2 * n + 1)
     t, p = np.meshgrid(theta, phi, indexing="ij")
@@ -478,19 +503,11 @@ class WorldRenderer:
         init()
         self.w, self.h = w, h
         c = self.data = countries()
-        self.tops = Mesh([c.dir, c.flat, c.uv, c.owner], c.tri)
-        a, b, m = c.wall_a, c.wall_b, len(c.wall_a)
-        corner = np.stack([a, b, b, a], 1).ravel()
-        level = np.tile([0.0, 0.0, 1.0, 1.0], m)[:, None]
-        self.walls = Mesh([np.c_[c.dir[corner], level], np.c_[np.repeat(c.wall_n, 4, 0), c.owner[corner]], c.flat[corner]],
-                          (4 * np.arange(m)[:, None] + [[0, 1, 2, 0, 2, 3]]).reshape(-1, 3))
-        a, b = c.line_a, c.line_b
-        self.lines = Mesh(instances=[c.dir[a], c.dir[b], c.flat[a], c.flat[b], c.owner[a]])
+        self.lean = info["software"]  # no graphics card: fewer triangles, simpler shaders
+        if not self.lean:
+            self._meshes(c)
         self.ball, self.quad = Mesh([_sphere()[0]], _sphere()[1]), Mesh()
-        self.programs = {name: Program(name, v, f) for name, v, f in (
-            ("tops", TOP_V, TOP_F), ("walls", WALL_V, WALL_F), ("sea", QUAD_V, SEA_F), ("ball", BALL_V, BALL_F),
-            ("air", BALL_V, AIR_F), ("lines", LINE_V, LINE_F), ("sky", QUAD_V, SKY_F), ("blur", QUAD_V, BLUR_F),
-            ("post", QUAD_V, POST_F))}
+        self.programs = {}
         codes = [m["code"] for m in c.meta if has_flag(m["code"])]
         order = {code: i for i, code in enumerate(codes)}
         self.layer = np.array([order.get(m["code"], -1) for m in c.meta], np.float32)
@@ -510,6 +527,25 @@ class WorldRenderer:
         self.out_fb = framebuffer(self.out)
         gl.Enable(MULTISAMPLE)
 
+    def program(self, name, globe=False):
+        """A shader program, made when it is first used. Without a graphics card the globe and the flat map have their own,
+        with only the steps that each needs."""
+        key = name, globe and self.lean
+        if key not in self.programs:
+            define = "#define LEAN\n#define " + ("GLOBE\n" if globe else "FLAT\n") if self.lean else ""
+            self.programs[key] = Program(name, *SHADERS[name], define)
+        return self.programs[key]
+
+    def _meshes(self, c):
+        self.tops = Mesh([c.dir, c.flat, c.uv, c.owner], c.tri)
+        a, b, m = c.wall_a, c.wall_b, len(c.wall_a)
+        corner = np.stack([a, b, b, a], 1).ravel()
+        level = np.tile([0.0, 0.0, 1.0, 1.0], m)[:, None]
+        self.walls = Mesh([np.c_[c.dir[corner], level], np.c_[np.repeat(c.wall_n, 4, 0), c.owner[corner]], c.flat[corner]],
+                          (4 * np.arange(m)[:, None] + [[0, 1, 2, 0, 2, 3]]).reshape(-1, 3))
+        a, b = c.line_a, c.line_b
+        self.lines = Mesh(instances=[c.dir[a], c.dir[b], c.flat[a], c.flat[b], c.owner[a]])
+
     def render(self, view, world, look):
         """view: View3D, world: elements3d.World (what every country looks like), look: colours from the style."""
         gl.Enable(DEPTH_TEST)
@@ -519,8 +555,13 @@ class WorldRenderer:
         self.state.update(np.stack([np.c_[world.height, world.flag, world.alpha, world.glow], world.tint,
                                     np.c_[self.data.wall, self.layer]]).astype(np.float32))
         light_vp = np.eye(4)
+        if self.lean:
+            level = lean.pick(view, self.h)
+            self.tops, self.walls, self.lines = level.tops, level.walls, level.lines
         if not view.globe:
-            light_vp = self._shadow_map(view)
+            light_vp = self._shadow_map(view, world)
+        if self.lean:
+            level.select(view.VP, world, view.low, view.globe, view.eye)
         self.state.bind(0)
         self.flags.bind(1)
         self.shadow.bind(2)
@@ -530,50 +571,56 @@ class WorldRenderer:
         gl.BindFramebuffer(FRAMEBUFFER, self.main_fb)
         gl.Viewport(0, 0, self.w, self.h)
         gl.Clear(COLOR_BIT | DEPTH_BIT)
-        gl.Disable(DEPTH_TEST)
-        self.programs["sky"].use(uTop=look["sky"][0], uBottom=look["sky"][1], uSize=(self.w, self.h),
-                                 uStars=float(look["stars"]) if view.globe else 0.0)
-        self.quad.draw(STRIP)
-        gl.Enable(DEPTH_TEST)
+        if view.globe or not self.lean:
+            gl.Disable(DEPTH_TEST)
+            self.program("sky", view.globe).use(uTop=look["sky"][0], uBottom=look["sky"][1], uSize=(self.w, self.h),
+                                                uStars=float(look["stars"]) if view.globe else 0.0)
+            self.quad.draw(STRIP)
+            gl.Enable(DEPTH_TEST)
         if not view.globe:  # one ray per pixel: macOS lost parts of a sea made of triangles
             x, y, middle = np.linalg.inv(view.VP[[0, 1, 3], :3]).T
-            self.programs["sea"].use(**common, uRay=middle, uRayX=x, uRayY=y, uSea=look["sea"], uDeep=look["deep"],
-                                     uFog=look["sky"][1], uGrid=float(look["grid"]))
+            if self.lean:
+                gl.Disable(BLEND)
+            self.program("sea").use(**common, uRay=middle, uRayX=x, uRayY=y, uSea=look["sea"], uDeep=look["deep"],
+                                    uTop=look["sky"][0], uFog=look["sky"][1], uGrid=float(look["grid"]))
             self.quad.draw(STRIP)
+            gl.Enable(BLEND)
         rim = np.array(look["air"]) * 0.5
         if view.globe:
             common["uRim"] = rim * 0.8
             gl.Enable(CULL)
             gl.CullFace(FRONT)
             gl.FrontFace(CW)
-            self.programs["ball"].use(**{**common, "uRim": rim}, uRadius=0.9985, uSea=look["sea"], uDeep=look["deep"],
-                                      uGrid=float(look["grid"]))
+            self.program("ball", True).use(**{**common, "uRim": rim}, uRadius=0.9985, uSea=look["sea"], uDeep=look["deep"],
+                                           uGrid=float(look["grid"]))
             self.ball.draw()
             gl.Disable(CULL)
-        self.programs["tops"].use(**common)
+        self.program("tops", view.globe).use(**common)
         self.tops.draw()
-        self.programs["walls"].use(**common)
+        self.program("walls", view.globe).use(**common)
         self.walls.draw()
         gl.DepthMask(0)
         if look["border"][3] > 0:
-            self.programs["lines"].use(**common, uSize=(self.w, self.h), uLine=look["border"],
-                                       uWidth=float(look["border_width"]) * min(self.w, self.h) / 1080)
-            self.lines.draw(STRIP)
+            self.program("lines", view.globe).use(**common, uSize=(self.w, self.h), uLine=look["border"],
+                                                  uWidth=float(look["border_width"]) * min(self.w, self.h) / 1080)
+            self.lines.draw(TRIANGLES if self.lean else STRIP)
         if view.globe:
             gl.BlendFuncSeparate(0x0302, 1, 0, 1)
             gl.Enable(CULL)
             gl.CullFace(BACK)
-            self.programs["air"].use(uVP=view.VP, uEye=view.eye, uRadius=1.09, uAir=look["air"], uAirAlpha=0.9)
+            self.program("air", True).use(uVP=view.VP, uEye=view.eye, uRadius=1.09, uAir=look["air"], uAirAlpha=0.9)
             self.ball.draw()
             gl.Disable(CULL)
         gl.DepthMask(1)
         return self._finish(float(look["bloom"]))
 
-    def _shadow_map(self, view):
+    def _shadow_map(self, view, world):
         """Depth of the scene seen from the light, for the flat map."""
         reach = min(3.3, max(0.5, view.width * 1.6))
         middle = np.array([view.st["x"], view.st["y"], 0.0]) if reach < 3.3 else np.zeros(3)
         vp = orthographic(reach, 1, 30) @ look_at(middle + view.light * 12, middle, (0, 1, 0.001))
+        if self.lean:
+            lean.pick(view, self.h).select(vp, world, view.low, False, None, view.light)
         self.state.bind(0)
         self.flags.bind(1)
         self.no_shadow.bind(2)
@@ -583,7 +630,8 @@ class WorldRenderer:
         gl.Enable(OFFSET_FILL)
         gl.PolygonOffset(1.6, 3.0)
         for name, mesh in (("tops", self.tops), ("walls", self.walls)):
-            self.programs[name].use(uVP=vp, uGlobe=0.0, uLow=view.low, uState=0, uFlags=1, uShadow=2, uShadowOn=0.0)
+            self.program(name + " depth" if self.lean else name).use(
+                uVP=vp, uGlobe=0.0, uLow=view.low, uState=0, uFlags=1, uShadow=2, uShadowOn=0.0)
             mesh.draw()
         gl.Disable(OFFSET_FILL)
         return vp
@@ -602,13 +650,13 @@ class WorldRenderer:
             gl.BindFramebuffer(FRAMEBUFFER, self.blur_fb[i])
             gl.Viewport(0, 0, b[i].w, b[i].h)
             src.bind(0)
-            self.programs["blur"].use(uTex=0, uStep=step, uFrom=float(cut))
+            self.program("blur").use(uTex=0, uStep=step, uFrom=float(cut))
             self.quad.draw(STRIP)
         gl.BindFramebuffer(FRAMEBUFFER, self.out_fb)
         gl.Viewport(0, 0, w, h)
         self.hdr.bind(0)
         b[1].bind(1)
         b[3].bind(2)
-        self.programs["post"].use(uTex=0, uNear=1, uFar=2, uBloom=bloom)
+        self.program("post").use(uTex=0, uNear=1, uFar=2, uBloom=bloom)
         self.quad.draw(STRIP)
         return read_pixels(self.out_fb, w, h)
