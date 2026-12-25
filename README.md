@@ -28,6 +28,8 @@ It worked alone for 2 minutes and 12 seconds (Sonnet 5.6, one run on our laptop,
 
 What it did not do is check the numbers. It said so in its answer: they come from your table, so look at the source before you publish.
 
+**The same sentence with Claude Opus 5.5** took 3 minutes and 30 seconds and gave a video of 24.5 seconds (one run, 25 December 2026). It noticed that the table lets the Central African Republic jump from 9,990 to 324,923 tonnes within seven years, left that country out and said so.
+
 ## Try it in the browser, without installing anything
 
 Claude Code also runs in the cloud. Open [claude.ai/code](https://claude.ai/code) (it needs a paid Claude plan), attach a CSV file with countries and numbers, and write:
