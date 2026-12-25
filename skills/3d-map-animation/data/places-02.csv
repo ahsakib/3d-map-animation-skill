@@ -1,0 +1,2477 @@
+name,ascii,country,country_name,lon,lat,pop
+Maitri Station,,ATA,Antarctica,11.73046,-70.78218,65
+Halley Station,,ATA,Antarctica,-26.47416,-76.09226,70
+Belgrano II Base,,ATA,Antarctica,-34.61668,-77.86632,100
+Sobral Base,,ATA,Antarctica,-40.50153,-81.17909,40
+Aboa Station,,ATA,Antarctica,-13.41671,-75.04959,18
+San Martín Base,San Martin Base,ATA,Antarctica,-67.1,-68.11632,20
+Gen. O'Higgins Base,,ATA,Antarctica,-57.88959,-63.32842,44
+Esperanza Base,Esperanza Station,ATA,Antarctica,-57.0259,-63.37533,250
+Orcadas Station,,ATA,Antarctica,-44.7333,-60.7329,45
+Signy Research Station,,ATA,Antarctica,-45.6007,-60.63131,8
+Kullorsuaq,,GRL,Greenland,-57.22499,74.57806,450
+Tasiusaq,,GRL,Greenland,-56.05981,73.369,250
+Kailua-Kona,,USA,United States of America,-155.98375,19.65236,9870
+Dumont d'Urville Station,,ATA,Antarctica,139.96368,-66.77505,120
+Showa Station,,ATA,Antarctica,39.74608,-69.03039,60
+Changhua,,TWN,Taiwan,120.51341,24.0734,750000
+Chiayi,,TWN,Taiwan,120.43507,23.47545,500000
+Hsinchu,,TWN,Taiwan,120.97674,24.81679,750000
+Miaoli,,TWN,Taiwan,120.82,24.57,150000
+Pingtung,,TWN,Taiwan,120.48168,22.6817,503530
+Upper Hutt,,NZL,New Zealand,175.02904,-41.13548,39200
+Masterton,,NZL,New Zealand,175.64565,-40.94392,20200
+Levin,,NZL,New Zealand,175.27725,-40.61236,19550
+Waitakere,,NZL,New Zealand,174.55428,-36.85245,208100
+North Shore,,NZL,New Zealand,174.77584,-36.79127,205605
+Whakatane,,NZL,New Zealand,176.98276,-37.95739,18700
+Ashburton,,NZL,New Zealand,171.74864,-43.89827,17700
+Kaiapoi,,NZL,New Zealand,172.65104,-43.38131,10200
+New Plymouth,,NZL,New Zealand,174.07481,-39.05564,52500
+Westport,,NZL,New Zealand,171.60279,-41.76384,3900
+Hokitika,,NZL,New Zealand,171.00995,-42.70724,3078
+Oamaru,,NZL,New Zealand,170.99479,-45.1092,13000
+San José de Mayo,San Jose de Mayo,URY,Uruguay,-56.70999,-34.34996,36529
+Rocha,,URY,Uruguay,-54.33302,-34.48297,26874
+Butte,,USA,United States of America,-112.53384,46.0039,34190
+Grand Forks,,USA,United States of America,-97.03249,47.92528,58566
+Pocatello,,USA,United States of America,-112.44472,42.87135,63998
+Tacoma,,USA,United States of America,-122.51501,47.21132,719868
+Yuma,,USA,United States of America,-114.62361,32.68528,92489
+Prescott,,USA,United States of America,-112.44777,34.59002,55038
+Long Beach,,USA,United States of America,-118.15804,33.78697,2036134
+Grand Junction,,USA,United States of America,-108.55,39.09385,104214
+Ely,,USA,United States of America,-114.88768,39.24702,4216
+Carson City,,USA,United States of America,-119.7664,39.16385,57341
+Carlsbad,,USA,United States of America,-104.2283,32.42057,25302
+Alamogordo,,USA,United States of America,-105.95972,32.89948,36058
+Medford,,USA,United States of America,-122.87442,42.32663,108525
+Klamath Falls,,USA,United States of America,-121.78054,42.22501,42978
+St. George,,USA,United States of America,-113.58334,37.10415,98638
+Provo,,USA,United States of America,-111.63777,40.2489,356712
+Laramie,,USA,United States of America,-105.59057,41.31137,26934
+Little Rock,,USA,United States of America,-92.33109,34.73608,270893
+Wichita,,USA,United States of America,-97.32999,37.71998,401843
+Jefferson City,,USA,United States of America,-92.17333,38.57662,55139
+Rapid City,,USA,United States of America,-103.23056,44.08055,73632
+Lafayette,,USA,United States of America,-92.01995,30.19998,158214
+Galveston,,USA,United States of America,-94.79748,29.30114,68612
+Freeport,,USA,United States of America,-95.35688,28.95948,74892
+Victoria,,USA,United States of America,-97.00334,28.805,64209
+Odessa,,USA,United States of America,-102.36723,31.84556,106054
+Wichita Falls,,USA,United States of America,-98.49307,33.91363,101212
+Waco,,USA,United States of America,-97.14638,31.54917,167347
+Lubbock,,USA,United States of America,-101.87997,33.58,213300
+San Fernando de Apure,,VEN,Venezuela,-67.46995,7.89999,122701
+Barquisimeto,,VEN,Venezuela,-69.30191,10.05194,1116000
+Hartford,,USA,United States of America,-72.68191,41.77197,913000
+Providence,,USA,United States of America,-71.41693,41.82305,1277000
+Birmingham,,USA,United States of America,-86.825,33.53001,1128047
+Mobile,,USA,United States of America,-88.04999,30.68003,253466
+Pensacola,,USA,United States of America,-87.21694,30.42113,234384
+St. Petersburg,,USA,United States of America,-82.67938,27.77054,800313
+Biloxi,,USA,United States of America,-88.88531,30.3958,50644
+Springfield,,USA,United States of America,-89.65002,39.82001,134715
+Frankfort,,USA,United States of America,-84.87336,38.20081,36688
+Greensboro,,USA,United States of America,-79.80002,36.07001,388887
+Dayton,,USA,United States of America,-84.20193,39.75232,773000
+Virginia Beach,,USA,United States of America,-75.98027,36.85516,1491000
+Madison,,USA,United States of America,-89.40112,43.07302,327447
+Green Bay,,USA,United States of America,-88.00001,44.52998,198611
+Trenton,,USA,United States of America,-74.74335,40.21696,366513
+Maturín,Maturin,VEN,Venezuela,-63.17003,9.74996,410972
+Cumaná,Cumana,VEN,Venezuela,-64.18002,10.44999,317603
+Lansing,,USA,United States of America,-84.54674,42.73353,279952
+Cádiz,Cadiz,ESP,Spain,-6.22501,36.53499,283157
+Granada‎,Granada,ESP,Spain,-3.58501,37.16498,388290
+Gibraltar,,GIB,Gibraltar,-5.37807,36.13244,187083
+Gambell,,USA,United States of America,-171.73108,63.77971,681
+Palmer,,USA,United States of America,-149.11269,61.59971,13111
+Seward,,USA,United States of America,-149.46998,60.12616,2900
+Jönköping,Jonkoping,SWE,Sweden,14.16502,57.77134,89780
+Örnsköldsvik,Ornskoldsvik,SWE,Sweden,18.71668,63.31801,27749
+Zaporizhzhya,,UKR,Ukraine,35.17486,47.85924,788000
+Muynoq,,UZB,Uzbekistan,59.0214,43.76832,13000
+Termiz,,UZB,Uzbekistan,67.27294,37.23293,177687
+Fargona,,UZB,Uzbekistan,71.78,40.38997,750000
+Namangan,,UZB,Uzbekistan,71.66998,41.00002,750000
+Khorugh,,TJK,Tajikistan,71.54756,37.48752,30000
+Khujand,,TJK,Tajikistan,69.61993,40.28998,437684
+Khon Kaen,,THA,Thailand,102.83004,16.42004,251056
+Thái Nguyên,Thai Nguyen,VNM,Vietnam,105.83002,21.59996,500000
+Thanh Hóa,Thanh Hoa,VNM,Vietnam,105.79999,19.82002,197551
+Nam Định,Nam Dinh,VNM,Vietnam,106.20002,20.42003,243186
+Vinh,,VNM,Vietnam,105.68,18.69998,593645
+Đồng Hới,Dong Hoi,VNM,Vietnam,106.60005,17.48334,189265
+Lobamba,,SWZ,eSwatini,31.2,-26.46667,9782
+La Ceiba,,HND,Honduras,-86.79699,15.76311,145926
+San Pedro Sula,,HND,Honduras,-88.02999,15.50002,680091
+Linden,,GUY,Guyana,-58.26997,5.99001,44690
+Höfn,Hofn,ISL,Iceland,-15.21386,64.27232,1695
+Murcia,,ESP,Spain,-1.12997,37.97999,406807
+Ceuta,,ESP,Spain,-5.307,35.88898,78674
+La Coruña,La Coruna,ESP,Spain,-8.41999,43.32998,370610
+Ourense,,ESP,Spain,-7.87,42.32996,118107
+Cap-Haïtien,Cap-Haitien,HTI,Haiti,-72.21252,19.75922,281487
+Edinburgh,,GBR,United Kingdom,-3.21909,55.94833,504966
+Newcastle,,GBR,United Kingdom,-1.60194,55.00232,882000
+Liverpool,,GBR,United Kingdom,-2.91994,53.41795,811000
+Cardiff,,GBR,United Kingdom,-3.22501,51.49999,861400
+Adapazarı,Adapazari,TUR,Turkey,30.41503,40.79998,260109
+Trabzon,,TUR,Turkey,39.71999,40.97999,764714
+Galle,,LKA,Sri Lanka,80.24,6.03001,99478
+Suwon,,KOR,South Korea,127.00895,37.25973,1078000
+Wick,,GBR,United Kingdom,-3.08336,58.43329,7147
+Leeds,,GBR,United Kingdom,-1.58196,53.83195,1529000
+Şanlıurfa,Sanliurfa,TUR,Turkey,38.79499,37.16999,449549
+Kasese,,UGA,Uganda,29.98829,0.23248,67269
+Pamplona,,ESP,Spain,-1.64999,42.82001,274545
+Svolvær,Svolvaer,NOR,Norway,14.5667,68.23329,4197
+Mo i Rana,,NOR,Norway,14.16667,66.31661,20409
+Narvik,,NOR,Norway,17.28999,68.38315,20000
+Bodø,Bodo,NOR,Norway,14.42929,67.27644,34073
+Chiclayo,,PER,Peru,-79.83658,-6.76291,596792
+Juliaca,,PER,Peru,-70.13997,-15.5,245675
+Cerro de Pasco,,PER,Peru,-76.26998,-10.69001,137232
+Tarapoto,,PER,Peru,-76.47997,-6.50995,936
+Ayacucho,,PER,Peru,-74.21995,-13.17502,166314
+Callao,,PER,Peru,-77.13497,-12.07003,876877
+Concepción,Concepcion,PRY,Paraguay,-57.43441,-23.40639,59118
+Villarrica,,PRY,Paraguay,-56.43331,-25.75002,41157
+Bilwi,Puerto Cabezas,NIC,Nicaragua,-83.38337,14.03334,43001
+León,Leon,NIC,Nicaragua,-86.87944,12.43556,164441
+Setúbal,Setubal,PRT,Portugal,-8.90001,38.52996,117974
+Porto,,PRT,Portugal,-8.62195,41.15195,1337000
+Al Qunfudhah,,SAU,Saudi Arabia,41.07888,19.12636,157
+Longyearbyen,,SJM,Svalbard and Jan Mayen Islands,15.55,78.21668,1232
+Rotterdam,,NLD,Netherlands,4.47803,51.92191,1005000
+Luxembourg,,LUX,Luxembourg,6.13,49.61166,107260
+Haugesund,,NOR,Norway,5.2775,59.41192,40321
+Stavanger,,NOR,Norway,5.68,58.97,173132
+Skien,,NOR,Norway,9.60002,59.19999,73330
+Namsos,,NOR,Norway,11.50001,64.48331,9035
+Liepaga,,LVA,Latvia,21.01002,56.50997,85132
+Alta,,NOR,Norway,23.24167,69.96664,12077
+Vadsø,Vadso,NOR,Norway,29.76575,70.0966,5139
+Hofuf,Al Hufuf,SAU,Saudi Arabia,49.58559,25.34875,637389
+Chaman,,PAK,Pakistan,66.44632,30.92505,88568
+Turbat,,PAK,Pakistan,63.0718,25.99178,147791
+Faisalabad,,PAK,Pakistan,73.10805,31.41193,2617000
+Rawalpindi,,PAK,Pakistan,73.03808,33.60192,1858000
+Bahawalpur,,PAK,Pakistan,71.67499,29.38997,552607
+Mirpur Khas,Mirput Khas,PAK,Pakistan,69.0118,25.53179,356435
+Sukkur,,PAK,Pakistan,68.84855,27.71357,417767
+Karakol,,KGZ,Kyrgyzstan,78.38182,42.49204,70171
+Saidu,,PAK,Pakistan,72.34999,34.75003,1860310
+Johor Bahru,,MYS,Malaysia,103.72809,1.48197,875000
+Kelang,,MYS,Malaysia,101.54807,3.02232,956000
+Benoni,,ZAF,South Africa,28.32799,-26.14764,2986000
+Vereeniging,,ZAF,South Africa,27.95804,-26.64766,1074000
+Colón,Colon,PAN,Panama,-79.87498,9.36502,204000
+Balboa,,PAN,Panama,-79.56665,8.94998,62882
+Kolpashevo,,RUS,Russia,82.99539,58.30041,27876
+Omolon,,RUS,Russia,160.50001,65.24998,1050
+Pevek,,RUS,Russia,170.31331,69.70082,4837
+Umba,,RUS,Russia,34.34554,66.68139,6128
+Kovda,,RUS,Russia,32.87023,66.69028,20
+Velikiy Novgorod,,RUS,Russia,31.33001,58.49998,218717
+Velikiye Luki,,RUS,Russia,30.52004,56.31996,103149
+Belomorsk,,RUS,Russia,34.76583,64.52522,12165
+Kem,,RUS,Russia,34.56837,64.95359,13829
+Krasino,,RUS,Russia,54.4208,70.73145,10
+Matočkin Šar,Matochkin Shar,RUS,Russia,56.4497,73.26999,10
+Severodvinsk,,RUS,Russia,39.83001,64.57002,194292
+Kursk,,RUS,Russia,36.19003,51.73998,409431
+Tula,,RUS,Russia,37.62994,54.19996,489486
+Tambov,,RUS,Russia,41.43002,52.73002,301482
+Sterlitamak,,RUS,Russia,55.96004,53.62999,267231
+Kurgan,,RUS,Russia,65.34499,55.45996,343129
+Indiga,,RUS,Russia,49.0166,67.68975,10
+Shoyna,,RUS,Russia,44.13337,67.86664,300
+Novy Port,,RUS,Russia,72.9283,67.69833,1790
+Salekhard,,RUS,Russia,66.60998,66.53502,38025
+Gyda,,RUS,Russia,78.4661,70.88142,10
+Tazovsky,Tazovskiy,RUS,Russia,78.69999,67.46667,5981
+Novy Urengoy,,RUS,Russia,76.63325,66.08332,94212
+Nadym,,RUS,Russia,72.51479,65.52981,46339
+Noyabrsk,,RUS,Russia,75.61651,63.16654,110572
+Syktyvkar,,RUS,Russia,50.81999,61.66,230910
+Ukhta,,RUS,Russia,53.68999,63.55998,102187
+Serov,,RUS,Russia,60.58497,59.61498,98438
+Cheboksary,,RUS,Russia,47.25003,56.12997,446781
+Orsk,,RUS,Russia,58.62732,51.21001,246836
+Balakovo,,RUS,Russia,47.80002,52.02999,199572
+Igrim,,RUS,Russia,64.41942,63.19331,9545
+Nyagan,,RUS,Russia,65.38142,62.14653,52137
+Khanty Mansiysk,,RUS,Russia,69.00151,61.00153,67800
+Nizhenvartovsk,,RUS,Russia,76.58002,60.93497,244937
+Numto,,RUS,Russia,71.33331,63.66672,10
+Tara,,RUS,Russia,74.37824,56.89824,26986
+Tobolsk,,RUS,Russia,68.26481,58.19979,113800
+Rubtsovsk,,RUS,Russia,81.21002,51.52002,161065
+Gorno Altaysk,,RUS,Russia,85.95769,51.96134,59868
+Prokopyevsk,,RUS,Russia,86.70999,53.89998,275615
+Salalah,,OMN,Oman,54.08521,17.02546,203877
+Makhachkala,,RUS,Russia,47.49998,42.98002,554981
+Suhar,,OMN,Oman,56.73442,24.36197,151349
+Seeb,As Sib,OMN,Oman,58.18254,23.68025,237816
+Pohang,,KOR,South Korea,129.37152,36.02086,435266
+Ulsan,,KOR,South Korea,129.31501,35.54868,1061000
+Daegu,,KOR,South Korea,128.60503,35.86874,2460000
+Legazpi,,PHL,Philippines,123.75001,13.16998,320081
+Tuguegarao,,PHL,Philippines,121.72688,17.6131,115105
+Vigan,,PHL,Philippines,120.3869,17.57473,48545
+Tura,,RUS,Russia,100.25005,64.2833,5444
+Noginsk,,RUS,Russia,91.23333,64.48331,229731
+Yerema,,RUS,Russia,107.77941,60.3808,745
+Tayshet,,RUS,Russia,97.9877,55.92771,52184
+Usolye Sibirskoye,,RUS,Russia,103.64498,52.76498,85900
+Slyudyanka,,RUS,Russia,103.69883,51.65384,18809
+Cheremkhovo,,RUS,Russia,103.07385,53.15881,57395
+Zima,,RUS,Russia,102.03309,53.93305,60239
+Tulun,,RUS,Russia,100.56538,54.56534,51330
+Nizhneudinsk,,RUS,Russia,99.02769,54.89767,43326
+Ust-Kut,Ust Kut,RUS,Russia,105.75999,56.76497,25388
+Bodaybo,,RUS,Russia,114.32898,57.96498,15933
+Komsa,,RUS,Russia,89.25774,61.86804,10
+Kansk,,RUS,Russia,95.71001,56.19002,101502
+Achinsk,,RUS,Russia,90.49999,56.26999,117634
+Yeniseysk,,RUS,Russia,92.15654,58.45151,19920
+Lesosibirsk,,RUS,Russia,92.48328,58.24325,65945
+Turukhansk,,RUS,Russia,87.95498,65.83816,4774
+Vorontsovo,,RUS,Russia,83.56419,71.69832,100
+Starorybnoye,,RUS,Russia,104.8,72.7666,10
+Mikhaylova,,RUS,Russia,86.98243,75.09499,10
+Dudinka,,RUS,Russia,86.22501,69.4182,23619
+Teeli,Teli,RUS,Russia,90.23329,51.0333,3732
+Novyy Uoyin,,RUS,Russia,111.73389,56.13498,4184
+Bagdarin,,RUS,Russia,113.60003,54.4333,4676
+Severobaykalsk,,RUS,Russia,109.31296,55.63401,25800
+Kyakhta,,RUS,Russia,106.45266,50.35267,18431
+Svobodnyy,,RUS,Russia,128.13119,51.40618,63620
+Zeya,,RUS,Russia,127.26659,53.75001,26999
+Magdagachi,,RUS,Russia,125.80001,53.44998,11739
+Shimanovsk,,RUS,Russia,127.69747,52.00245,21466
+Skovorodino,,RUS,Russia,123.91666,53.98331,10007
+Tynda,,RUS,Russia,124.70757,55.17427,37335
+Olovyannaya,,RUS,Russia,115.56663,50.94998,8247
+Mogocha,,RUS,Russia,119.76658,53.73332,12647
+Krasnokamensk,,RUS,Russia,118.02648,50.06649,54316
+Borzya,,RUS,Russia,116.51856,50.38856,30421
+Khilok,,RUS,Russia,110.45004,51.35,10627
+Nakhodka,,RUS,Russia,132.88743,42.83745,159551
+Ussuriysk,,RUS,Russia,132.01999,43.80003,157068
+Lesozavodsk,,RUS,Russia,133.42978,45.47476,41778
+Kazachye,Kavache,RUS,Russia,136.21664,70.73329,-99
+Verkhoyansk,,RUS,Russia,133.38497,67.5447,1388
+Chersky,Cherskiy,RUS,Russia,161.33004,68.75005,3707
+Srednekolymsk,,RUS,Russia,153.71004,67.45,3459
+Zyryanka,,RUS,Russia,150.89,65.73597,3627
+Eldikan,,RUS,Russia,135.18331,60.80002,1516
+Chagda,,RUS,Russia,133.89998,60.10001,10
+Khandyga,,RUS,Russia,135.60003,62.66601,6796
+Ust-Maya,Ust Maya,RUS,Russia,134.5433,60.45658,3062
+Neryungri,,RUS,Russia,124.71036,56.67405,66320
+Chernyshevsky,Chernyshevskiy,RUS,Russia,112.47142,63.01275,5137
+Terbyas,,RUS,Russia,120.5469,64.37608,10
+Vilyuysk,,RUS,Russia,121.62476,63.75527,9948
+Sangar,,RUS,Russia,127.47391,63.92415,4633
+Menkere,,RUS,Russia,123.3505,67.9886,10
+Saskylakh,,RUS,Russia,114.08331,71.91663,1920
+Govorovo,,RUS,Russia,125.99328,70.21136,943
+Sagastyr,,RUS,Russia,126.59235,73.37793,10
+Ust-Olenyok,Ust Olensk,RUS,Russia,119.77293,72.99778,10
+Suntar,,RUS,Russia,117.63193,62.14441,8639
+Olenyok,Olenek,RUS,Russia,112.45002,68.525,10
+Udachny,Udachnyy,RUS,Russia,112.39654,66.42317,15266
+Birobidzhan,,RUS,Russia,132.95079,48.79742,76146
+Khakhar,,RUS,Russia,135.43002,57.6666,10
+De-Kastri,De Kastri,RUS,Russia,140.78333,51.46659,3615
+Chumikan,,RUS,Russia,135.31451,54.7114,1305
+Komsomolsk na Amure,,RUS,Russia,137.02,50.55499,275908
+Ayan,,RUS,Russia,138.16733,56.45424,1286
+Nikolayevsk na Amure,,RUS,Russia,140.73,53.14964,27152
+Sovetskaya Gavan,,RUS,Russia,140.27489,48.96989,29740
+Evensk,,RUS,Russia,159.23332,61.94998,2024
+Palatka,,RUS,Russia,150.89998,60.10001,21452
+Omsukchan,,RUS,Russia,155.80004,62.53328,4201
+Susuman,,RUS,Russia,148.16676,62.78334,7367
+Nogliki,,RUS,Russia,143.1667,51.83328,10098
+Aleksandrovsk Sakhalinskiy,,RUS,Russia,142.15612,50.8975,12024
+Korsakov,,RUS,Russia,142.77748,46.64244,35091
+Ensenada,,MEX,Mexico,-116.62,31.86998,256565
+Saltillo,,MEX,Mexico,-101.00693,25.4219,754000
+Ciudad Juárez,Ciudad Juarez,MEX,Mexico,-106.49199,31.69232,1343000
+Delicias,,MEX,Mexico,-105.49998,28.19997,114783
+Durango,,MEX,Mexico,-104.67003,24.0311,457140
+Los Mochis,,MEX,Mexico,-109.0,25.78999,249047
+Ciudad Victoria,,MEX,Mexico,-99.12998,23.71996,274900
+Aguascalientes,,MEX,Mexico,-102.29236,21.88141,869000
+Manzanillo,,MEX,Mexico,-104.32309,19.04959,110735
+Tehuantepec,,MEX,Mexico,-95.22999,16.33,42776
+Villahermosa,,MEX,Mexico,-92.89997,17.99997,428564
+Cuernavaca,,MEX,Mexico,-99.24,18.92111,834001
+Querétaro,Queretaro,MEX,Mexico,-100.38193,20.63196,961000
+Tapachula,,MEX,Mexico,-92.26999,14.89998,221521
+Chetumal,,MEX,Mexico,-88.3,18.50002,154517
+Progreso,,MEX,Mexico,-89.66658,21.28331,47124
+Savannakhet,,LAO,Laos,104.77297,16.53758,84898
+Buyant-Uhaa,,MNG,Mongolia,110.15001,44.8666,8776
+Nampo,,PRK,North Korea,125.45049,38.76887,1127000
+Chongjin,,PRK,North Korea,129.79,41.78462,672614
+Kimchaek,,PRK,North Korea,129.20275,40.67231,187270
+Hamhung,,PRK,North Korea,127.54349,39.912,773000
+Öndörkhaan,Ondorhaan,MNG,Mongolia,110.65003,47.31668,14723
+Bayankhongor,,MNG,Mongolia,100.98333,46.3,26252
+Uliastay,,MNG,Mongolia,96.81672,47.75002,8056
+Altai,Altay,MNG,Mongolia,95.84504,46.39612,32488
+Mörön,Moron,MNG,Mongolia,100.15444,49.64528,27690
+Ulaangom,,MNG,Mongolia,92.06662,49.98332,35796
+Bulgan,,MNG,Mongolia,103.53171,48.8106,17348
+Mandalgovi,,MNG,Mongolia,106.26601,45.74998,2984
+Darkhan,Darhan,MNG,Mongolia,106.35004,49.6167,74738
+Züünkharaa,Dzuunharaa,MNG,Mongolia,106.46662,48.86659,18830
+Arvaikheer,Arvayheer,MNG,Mongolia,102.76659,46.24998,28053
+Baruun-Urt,Baruun Urt,MNG,Mongolia,113.28331,46.69998,15805
+Manily,,RUS,Russia,165.30003,62.54999,10
+Oktyabrsky,Oktyabrskiy,RUS,Russia,156.23872,52.66359,1534
+Klyuchi,,RUS,Russia,160.85002,56.29996,1089
+Ust-Kamchatsk,Ust Kamchatsk,RUS,Russia,162.43498,56.21351,4939
+Cork,,IRL,Ireland,-8.49577,51.8986,188907
+Sassari,,ITA,Italy,8.57001,40.73001,120729
+Turin,,ITA,Italy,7.66801,45.07233,1652000
+Jyekundo,,CHN,China,96.73331,33.01663,23000
+Liuzhou,,CHN,China,109.24807,24.28195,1497000
+Xingyi,,CHN,China,104.88808,25.09236,816000
+Anshun,,CHN,China,105.92806,26.25234,849000
+Zunyi,,CHN,China,106.91808,27.70197,849000
+Wanzhou,,CHN,China,108.40004,30.81999,1680000
+Huaibei,,CHN,China,116.74808,33.95231,913000
+Wuhu,,CHN,China,118.36803,31.35237,810000
+Luan,,CHN,China,116.47807,31.75229,1690000
+Bengbu,,CHN,China,117.32809,32.95194,894000
+Anqing,,CHN,China,117.05,30.49996,580497
+Foshan,,CHN,China,113.11806,23.032,943000
+Bontang,,IDN,Indonesia,117.5,0.13326,101691
+Denpasar,,IDN,Indonesia,115.21998,-8.65003,732344
+Nouméa,Noumea,NCL,New Caledonia,166.44429,-22.26253,93060
+Portoviejo,,ECU,Ecuador,-80.45998,-1.06,213601
+Bello,,COL,Colombia,-75.57,6.32999,519670
+Montería,Monteria,COL,Colombia,-75.89,8.75754,275198
+Bucaramanga,,COL,Colombia,-73.12783,7.13204,1009000
+Pinar del Rio,,CUB,Cuba,-83.69808,22.41751,186990
+Camagüey,Camaguey,CUB,Cuba,-77.91693,21.38083,347562
+Guantánamo,Guantanamo,CUB,Cuba,-75.20614,20.14529,272801
+Holguín,Holguin,CUB,Cuba,-76.26306,20.88724,319102
+Montego Bay,,JAM,Jamaica,-77.91668,18.46669,126008
+Ibagué,Ibague,COL,Colombia,-75.23221,4.43891,421685
+Popayán,Popayan,COL,Colombia,-76.61001,2.41999,258750
+Santa Marta,,COL,Colombia,-74.20166,11.24721,431781
+Cúcuta,Cucuta,COL,Colombia,-72.51998,7.92002,722146
+Villavicencio,,COL,Colombia,-73.635,4.15332,374763
+Santa Clara,,CUB,Cuba,-79.96665,22.40001,250512
+Tórshavn,Torshavn,FRO,Faroe Islands,-6.82003,62.03002,14398
+Giza,El Giza,EGY,Egypt,31.19002,30.00999,2681863
+Stuttgart,,DEU,Germany,9.2,48.77998,2944700
+Bremen,,DEU,Germany,8.80002,53.08,724909
+Nürnberg,Nurnberg,DEU,Germany,11.07999,49.44999,737304
+Nagchu,,CHN,China,92.05003,31.48,2500
+Nyingchi,,CHN,China,94.41671,29.5333,100
+Chamdo,,CHN,China,97.23328,31.16669,100000
+Korla,,CHN,China,86.15003,41.73,613000
+Kuqa,,CHN,China,82.93637,41.72775,470600
+Tacheng,,CHN,China,82.95002,46.75003,49796
+Shihezi,,CHN,China,86.02993,44.29997,640000
+Karamay,,CHN,China,84.85993,45.58994,261445
+Aksu,,CHN,China,80.25003,41.15001,695000
+Sanya,,CHN,China,109.50403,18.25911,362689
+Haikou,,CHN,China,110.32003,20.05,2046189
+Hanzhong,,CHN,China,107.02999,33.12998,145986
+Baoji,,CHN,China,107.14999,34.38001,800000
+Tongchuan,,CHN,China,109.02997,35.07999,282258
+Linfen,,CHN,China,111.51806,36.08229,834000
+Yuci,,CHN,China,112.72806,37.68234,840000
+Datong,,CHN,China,113.29805,40.08197,1873000
+Jianmen,,CHN,China,113.15806,30.652,1708000
+Yichang,,CHN,China,111.27807,30.70192,875000
+Xiantao,,CHN,China,113.4381,30.37235,1556000
+Macheng,,CHN,China,115.03002,31.18,126366
+Huangshi,,CHN,China,115.09999,30.22,688090
+Zhuzhou,,CHN,China,113.14809,27.83194,1080000
+Yongzhou,,CHN,China,111.61805,26.23232,1000000
+Yiyang,,CHN,China,112.32809,28.60236,1352000
+Changde,,CHN,China,111.6781,29.03194,1469000
+Shaoyang,,CHN,China,111.20007,26.99999,45617
+Leshan,,CHN,China,103.7314,29.56904,1157000
+Panzhihua,,CHN,China,101.73001,26.54999,461513
+Fulin,,CHN,China,102.71672,29.35,1049
+Guangyuan,,CHN,China,105.87001,32.43,437435
+Luzhou,,CHN,China,105.37807,28.88193,1537000
+Yibin,,CHN,China,104.56809,28.77193,902000
+Zhaotang,,CHN,China,103.71807,27.32233,809000
+Lijiang,,CHN,China,100.26658,26.8,18445
+Yuxi,,CHN,China,102.57001,24.38,396325
+Dali,,CHN,China,100.17997,25.70002,156685
+Qinhuangdao,,CHN,China,119.61808,39.93231,1003000
+Langfang,,CHN,China,116.67805,39.52231,810000
+Zhangjiakou,,CHN,China,114.92803,40.83195,1046000
+Tangshan,,CHN,China,118.19243,39.62628,1879000
+Anyang,,CHN,China,114.34807,36.08193,887000
+Jiaozuo,,CHN,China,113.21806,35.25195,857000
+Kaifeng,,CHN,China,114.34807,34.85195,872000
+Shangqiu,,CHN,China,115.64809,34.45236,1753000
+Pingdingshan,,CHN,China,113.29805,33.73235,849000
+Xinyang,,CHN,China,114.06803,32.13232,1541000
+Xinxiang,,CHN,China,113.86804,35.32239,903000
+Luoyang,,CHN,China,112.46813,34.68193,1715000
+Liaoyang,,CHN,China,123.17807,41.28194,794000
+Dandong,,CHN,China,124.39164,40.14555,870000
+Yingkow,,CHN,China,122.27807,40.67229,795000
+Jinzhou,,CHN,China,121.09809,41.12232,956000
+Fuxin,,CHN,China,121.65806,42.01242,770000
+Benxi,,CHN,China,123.74806,41.33233,1012000
+Fushun,,CHN,China,123.86805,41.86733,1470000
+Jining,,CHN,China,116.54809,35.40236,1186000
+Weifang,,CHN,China,119.09816,36.72235,1553000
+Taian,,CHN,China,117.11813,36.20194,1629000
+Heze,,CHN,China,115.4481,35.23193,1338000
+Laiyang,,CHN,China,120.70843,36.9684,250000
+Xinyu,,CHN,China,114.92803,27.80197,913000
+Ganzhou,,CHN,China,114.95003,25.91998,1500000
+Jiujiang,,CHN,China,115.98004,29.72998,545616
+Changzhou,,CHN,China,119.96803,31.78193,1327000
+Zhenjiang,,CHN,China,119.42807,32.22193,854000
+Nantong,,CHN,China,120.82307,32.03233,947000
+Jiaxing,,CHN,China,120.74804,30.77235,988000
+Huzhou,,CHN,China,120.09805,30.87232,1231000
+Shaoxing,,CHN,China,120.5681,30.00232,777000
+Jinhua,,CHN,China,119.65,29.12004,1092852
+Liaoyuan,,CHN,China,125.12997,42.89998,506548
+Tumen,,CHN,China,129.82008,42.97,99721
+Siping,,CHN,China,124.33002,43.17001,555609
+Baicheng,,CHN,China,122.82004,45.62002,386861
+Kagoshima,,JPN,Japan,130.56106,31.58597,555352
+Matsuyama,,JPN,Japan,132.76584,33.84554,533541
+Wuhai,,CHN,China,106.81223,39.6647,218427
+Erenhot,,CHN,China,111.96546,43.66156,22287
+Jining,,CHN,China,113.08001,41.02999,281716
+Arxan,,CHN,China,119.96662,47.18331,32023
+Manzhouli,,CHN,China,117.42998,49.59998,93620
+Xilinhot,,CHN,China,116.04433,43.94433,120965
+Heihe,,CHN,China,127.44601,50.25002,109427
+Qitaihe,,CHN,China,130.85004,45.79998,450617
+Yichun,,CHN,China,128.89803,47.70189,777000
+Hegang,,CHN,China,130.37002,47.40001,743307
+Nenjiang,,CHN,China,125.23002,49.17998,87236
+Nehe,,CHN,China,124.88002,48.49,108253
+Mudangiang,,CHN,China,129.58807,44.57696,1244000
+Kanazawa,,JPN,Japan,136.64002,36.56,551249
+Muroran,,JPN,Japan,140.98002,42.34996,155676
+Asahikawa,,JPN,Japan,142.37998,43.75502,356612
+Kōbe,Kobe,JPN,Japan,135.16998,34.67999,1528478
+Yokohama,,JPN,Japan,139.60202,35.43066,3697894
+Akita,,JPN,Japan,140.08999,39.70999,320069
+Aomori,,JPN,Japan,140.71,40.82504,298394
+Hirosaki,,JPN,Japan,140.47002,40.56999,174972
+Hachinohe,,JPN,Japan,141.54003,40.50999,239046
+Fukushima,,JPN,Japan,140.47002,37.74001,294237
+Morioka,,JPN,Japan,141.13003,39.72002,295172
+Niigata,,JPN,Japan,139.04003,37.92,569797
+Sorong,,IDN,Indonesia,131.285,-0.85541,125535
+Puerto Barrios,,GTM,Guatemala,-88.59265,15.71749,56605
+Kakinada,,IND,India,82.2375,16.96748,292923
+Warangal,,IND,India,79.57999,18.01,1203853
+Brahmapur,,IND,India,84.79998,19.31999,324726
+Vijayapura,,IND,India,75.70999,16.83542,271064
+Bhiwandi,,IND,India,73.12805,19.35196,795000
+Latur,,IND,India,76.56999,18.40041,374394
+Ahmednagar,,IND,India,74.75,19.11042,391760
+Chandrapur,,IND,India,79.30001,19.96998,595118
+Amravati,,IND,India,77.77002,20.94997,734451
+Dhule,,IND,India,74.77,20.89998,479073
+Dibrugarh,,IND,India,94.89999,27.48332,166366
+Imphal,,IND,India,93.95002,24.79997,264986
+Labasa,,FJI,Fiji,179.3833,-16.41658,24187
+Rennes,,FRA,France,-1.67001,48.10002,209375
+Nice,,FRA,France,7.26308,43.71696,927000
+Toulouse,,FRA,France,1.44798,43.6219,847000
+Limoges,,FRA,France,1.24999,45.82998,152199
+Lille,,FRA,France,3.07806,50.65192,1044000
+Strasbourg,,FRA,France,7.75001,48.57997,439972
+Puerto Aisén,Puerto Aisen,CHL,Chile,-72.70002,-45.39993,8067
+Puerto Natales,,CHL,Chile,-72.51168,-51.7183,20000
+Puerto Williams,,CHL,Chile,-67.61671,-54.9333,2500
+Temuco,,CHL,Chile,-72.58,-38.73,265901
+Kulusuk,,GRL,Greenland,-37.18332,65.56658,286
+Paamiut,,GRL,Greenland,-49.63507,62.0041,1862
+Ittoqqortoormiit,,GRL,Greenland,-21.96665,70.48336,469
+Timmiarmiut,,GRL,Greenland,-42.21671,62.53328,10
+Qaqortoq,,GRL,Greenland,-46.03641,60.72891,3224
+Kangerlussuaq,,GRL,Greenland,-50.70991,67.01412,556
+Nord,,GRL,Greenland,-17.80004,81.71663,10
+Qeqertasuaq,,GRL,Greenland,-53.56524,69.24416,10
+Nuussuaq,,GRL,Greenland,-57.06736,74.12097,204
+Ilulissat,,GRL,Greenland,-51.09997,69.21667,4413
+Patra,,GRC,Greece,21.72998,38.23,163360
+Batumi,,GEO,Georgia,41.63001,41.60001,155542
+Irbil,,IRQ,Iraq,44.00668,36.18099,926000
+Kemijärvi,Kemijarvi,FIN,Finland,27.41666,66.66667,8883
+Kokkola,,FIN,Finland,23.11667,63.8333,46714
+Lahti,,FIN,Finland,25.66493,60.99386,98826
+Joensuu,,FIN,Finland,29.76665,62.59999,53388
+Turku,,FIN,Finland,22.25496,60.45387,175945
+Khromtau,,KAZ,Kazakhstan,58.44996,50.26994,23715
+Arqalyq,,KAZ,Kazakhstan,66.89761,50.2418,55521
+Oostanay,,KAZ,Kazakhstan,63.6283,53.2209,236901
+Baykonur,,KAZ,Kazakhstan,63.24135,45.69136,36175
+Balyqshy,,KAZ,Kazakhstan,51.86659,47.0666,31624
+Atbasar,,KAZ,Kazakhstan,68.3477,51.82189,35819
+Kokshetau,,KAZ,Kazakhstan,69.41999,53.29999,128873
+Temirtau,,KAZ,Kazakhstan,72.96499,50.06502,170600
+Zhezqazghan,,KAZ,Kazakhstan,67.77001,47.77999,104357
+Qarqaraly,,KAZ,Kazakhstan,75.46489,49.4249,8195
+Balqash,,KAZ,Kazakhstan,74.95025,46.85322,81364
+Petropavlovsk,,KAZ,Kazakhstan,69.22,54.88,228238
+Ayakoz,,KAZ,Kazakhstan,80.4297,47.96473,45861
+Taldyqorghan,,KAZ,Kazakhstan,78.40001,45.0,88380
+Kashmar,,IRN,Iran,58.45146,35.18143,157135
+Bam,,IRN,Iran,58.36196,29.10769,99268
+Kerman,,IRN,Iran,57.08002,30.3,577514
+Udaipur,,IND,India,73.73001,24.59998,469737
+Turkistan,,KAZ,Kazakhstan,68.25489,43.30156,97360
+Gorakhpur,,IND,India,83.38002,26.75039,674246
+Barddhaman,,IND,India,87.86496,23.25037,301725
+Krishnanagar,,IND,India,88.53004,23.38034,145926
+Gaya,,IND,India,85.00002,24.79997,423692
+Porbandar,,IND,India,69.67,21.66998,234684
+Paysandú,Paysandu,URY,Uruguay,-58.07998,-32.32998,79016
+Salto,,URY,Uruguay,-57.96869,-31.39035,105690
+Duluth,,USA,United States of America,-92.10638,46.78333,84800
+Bemidji,,USA,United States of America,-94.88019,47.47357,14796
+Havre,,USA,United States of America,-109.67768,48.54524,11154
+Kalispell,,USA,United States of America,-114.31598,48.19777,32062
+Idaho Falls,,USA,United States of America,-112.0333,43.46669,79399
+Lewiston,,USA,United States of America,-117.01659,46.41661,49289
+Yakima,,USA,United States of America,-120.5047,46.60223,99287
+Wenatchee,,USA,United States of America,-120.30902,47.42363,62625
+Douglas,,USA,United States of America,-109.54836,31.35864,30185
+Bakersfield,,USA,United States of America,-119.01998,35.36997,443129
+Oakland,,USA,United States of America,-122.2211,37.76892,1510271
+Lancaster,,USA,United States of America,-118.13582,34.69805,225799
+Chico,,USA,United States of America,-121.8364,39.72862,95888
+Monterey,,USA,United States of America,-121.89358,36.60026,124288
+Salinas,,USA,United States of America,-121.64166,36.68222,156784
+Los Alamos,,USA,United States of America,-106.29771,35.8911,12233
+Eugene,,USA,United States of America,-123.10002,44.05001,245158
+Coos Bay,,USA,United States of America,-124.21659,43.36662,31976
+Bend,,USA,United States of America,-121.31,44.07192,75441
+Cody,,USA,United States of America,-109.0571,44.52321,9161
+Cedar Rapids,,USA,United States of America,-91.66002,41.96998,170621
+Springfield,,USA,United States of America,-93.32,37.18002,210939
+Lincoln,,USA,United States of America,-96.68,40.81997,246220
+Alexandria,,USA,United States of America,-92.44501,31.3111,76565
+Abilene,,USA,United States of America,-99.73279,32.44862,114247
+Brownsville,,USA,United States of America,-97.5,25.91998,181399
+Tyler,,USA,United States of America,-95.30078,32.35109,112245
+Coro,,VEN,Venezuela,-69.68,11.42001,195227
+Punto Fijo,,VEN,Venezuela,-70.21001,11.71999,234736
+Concord,,USA,United States of America,-71.53805,43.20807,44606
+Huntsville,,USA,United States of America,-86.60999,34.71996,212733
+Key West,,USA,United States of America,-81.78275,24.55523,29377
+West Palm Beach,,USA,United States of America,-80.12362,26.74502,1250000
+Sarasota,,USA,United States of America,-82.53079,27.33612,589959
+Daytona Beach,,USA,United States of America,-81.02308,29.21055,216890
+Gainesville,,USA,United States of America,-82.32504,29.65138,191097
+Ft. Myers,,USA,United States of America,-81.86049,26.6403,188606
+Brunswick,,USA,United States of America,-81.49165,31.14969,47085
+Augusta,,USA,United States of America,-81.98498,33.46081,262332
+Vicksburg,,USA,United States of America,-90.87775,32.35248,25701
+Myrtle Beach,,USA,United States of America,-78.88698,33.68891,49357
+Charleston,,USA,United States of America,-79.9921,32.79238,411940
+Peoria,,USA,United States of America,-89.67004,40.69998,172308
+Evansville,,USA,United States of America,-87.55583,37.9747,174102
+Louisville,,USA,United States of America,-85.75065,38.22696,948000
+Lexington,,USA,United States of America,-84.50002,38.05002,264578
+Charlotte,,USA,United States of America,-80.83198,35.20694,995000
+Youngstown,,USA,United States of America,-80.64974,41.0997,311990
+Canton,,USA,United States of America,-81.37864,40.79886,258660
+Toledo,,USA,United States of America,-83.57997,41.67003,469924
+Columbus,,USA,United States of America,-82.99196,39.98192,1270000
+Chattanooga,,USA,United States of America,-85.25,35.06999,257589
+Charlottesville,,USA,United States of America,-78.47693,38.02919,87925
+Lynchburg,,USA,United States of America,-79.14247,37.41362,103893
+Wausau,,USA,United States of America,-89.62999,44.95915,75422
+Albany,,USA,United States of America,-73.81995,42.67002,870716
+Ithaca,,USA,United States of America,-76.49694,42.44057,59930
+Harrisburg,,USA,United States of America,-76.88475,40.2736,528892
+La Esmeralda,,VEN,Venezuela,-65.5466,3.17382,150
+Ciudad Bolívar,Ciudad Bolivar,VEN,Venezuela,-63.60001,8.09998,338000
+El Dorado,,VEN,Venezuela,-61.63333,6.7333,2383
+Maracay,,VEN,Venezuela,-67.59775,10.24883,1007000
+Bangor,,USA,United States of America,-68.77835,44.80115,50213
+Portland,,USA,United States of America,-70.24553,43.67216,135866
+Saginaw,,USA,United States of America,-83.95083,43.41948,121379
+Sfax,,TUN,Tunisia,10.72001,34.75003,453050
+Sadah,,YEM,Yemen,43.84977,16.93978,105542
+Al Hudaydah,,YEM,Yemen,42.95103,14.79989,780000
+Ketchikan,,USA,United States of America,-131.66399,55.35622,9070
+Unalaska,,USA,United States of America,-166.5316,53.86858,3571
+Togiak,,USA,United States of America,-160.37832,59.07036,236
+Red Devil,,USA,United States of America,-157.31253,61.761,25
+Hooper Bay,,USA,United States of America,-166.09656,61.53109,1079
+Wainwright,,USA,United States of America,-160.0383,70.63689,174
+Galena,,USA,United States of America,-156.927,64.7333,500
+Kaktovik,,USA,United States of America,-143.60291,70.08786,101
+Skagway,,USA,United States of America,-135.3139,59.45832,955
+Cordova,,USA,United States of America,-145.7575,60.54278,2257
+Kenai,,USA,United States of America,-151.25801,60.55435,7610
+Fort Yukon,,USA,United States of America,-145.27378,66.56468,833
+Yalta,,RUS,Russia,34.1594,44.49931,79509
+Chernobyl,,UKR,Ukraine,30.09888,51.38941,0
+Sumy,,UKR,Ukraine,34.78086,50.92429,294456
+Mariupol,,UKR,Ukraine,37.5562,47.09618,481626
+Sayhut al Ghamirah,Sayhut,YEM,Yemen,51.24544,15.2105,189
+Al Mukalla,,YEM,Yemen,49.12593,14.54116,258132
+Daşoguz,Dasoguz,TKM,Turkmenistan,59.96496,41.83999,201424
+Urgentch,,UZB,Uzbekistan,60.64001,41.55998,150110
+Phuket,,THA,Thailand,98.38153,7.87653,141618
+Play Ku,,VNM,Vietnam,108.00001,13.98329,142900
+Nha Trang,,VNM,Vietnam,109.17002,12.25004,411556
+Cam Ranh,,VNM,Vietnam,109.22066,11.90202,146771
+Qui Nhon,,VNM,Vietnam,109.18004,13.77997,805290
+Hue,,VNM,Vietnam,107.58004,16.46999,950000
+Biên Hòa,Bien Hoa,VNM,Vietnam,106.83006,10.97001,652646
+Can Tho,,VNM,Vietnam,105.77002,10.04999,1121000
+Mansa,,ZMB,Zambia,28.89001,-11.2,42277
+Mpika,,ZMB,Zambia,31.45998,-11.83004,28445
+Mbala,,ZMB,Zambia,31.37001,-8.84004,20570
+Luanshya,,ZMB,Zambia,28.40001,-13.13332,151993
+Ndola,,ZMB,Zambia,28.65002,-12.99994,396339
+Zambezi,,ZMB,Zambia,23.10995,-13.54002,7074
+Kafue,,ZMB,Zambia,28.18003,-15.78003,47554
+Mazabuka,,ZMB,Zambia,27.76,-15.86003,64006
+Hwange,,ZWE,Zimbabwe,26.50003,-18.37,33989
+Gweru,,ZWE,Zimbabwe,29.82003,-19.45004,183358
+Mutare,,ZWE,Zimbabwe,32.65004,-18.97002,249365
+Kadoma,,ZWE,Zimbabwe,29.90995,-18.33001,79174
+Bacabal,,BRA,Brazil,-44.79999,-4.22999,72372
+Bragança,Braganca,BRA,Brazil,-46.77,-1.05003,57163
+Óbidos,Obidos,BRA,Brazil,-55.52001,-1.91003,27587
+Guajara-Miram,,BRA,Brazil,-65.34995,-10.80003,69586
+Porto Nacional,,BRA,Brazil,-48.41995,-10.70003,9129
+Dourados,,BRA,Brazil,-54.81,-22.23003,162202
+Governador Valadares,,BRA,Brazil,-41.97001,-18.87002,250878
+Pirapora,,BRA,Brazil,-44.92998,-17.33002,60164
+Juiz de Fora,,BRA,Brazil,-43.37499,-21.77,470193
+Santa Maria,,BRA,Brazil,-53.80001,-29.68332,249219
+Passo Fundo,,BRA,Brazil,-52.41999,-28.25002,179529
+Xapeco,,BRA,Brazil,-52.64003,-27.10001,160157
+Joinville,,BRA,Brazil,-48.8419,-26.31801,988000
+Juazeiro do Norte,,BRA,Brazil,-39.32001,-7.21001,225230
+Nova Viçosa,Nova Vicosa,BRA,Brazil,-39.37001,-17.88001,55980
+Alagoinhas,,BRA,Brazil,-38.42999,-12.14,124070
+Juazeiro,,BRA,Brazil,-40.49997,-9.42001,95132
+Vitória,Vitoria,BRA,Brazil,-40.36794,-20.32205,1704000
+João Pessoa,Joao Pessoa,BRA,Brazil,-34.87802,-7.09919,956000
+Campina Grande,,BRA,Brazil,-35.88002,-7.23001,417261
+Nova Friburgo,,BRA,Brazil,-42.54005,-22.26,171991
+Brochet,,CAN,Canada,-101.6666,57.88322,278
+Lynn Lake,,CAN,Canada,-101.04997,56.85003,482
+Gillam,,CAN,Canada,-94.69997,56.34998,1281
+North Battleford,,CAN,Canada,-108.28335,52.76664,19440
+Prince Albert,,CAN,Canada,-105.74999,53.20002,34609
+Courtenay,,CAN,Canada,-124.99998,49.68334,32793
+Kelowna,,CAN,Canada,-119.48331,49.89999,125109
+Pangnirtung,,CAN,Canada,-65.75003,66.13331,1320
+Holman,,CAN,Canada,-117.74998,70.73337,500
+Mabaruma,,GUY,Guyana,-59.77998,8.19998,2972
+New Amsterdam,,GUY,Guyana,-57.52999,6.25002,46874
+Dryden,,CAN,Canada,-92.83334,49.78333,7862
+Attawapiskat,,CAN,Canada,-82.43332,52.91663,1802
+Hamilton,,CAN,Canada,-79.83,43.24998,721053
+Windsor,,CAN,Canada,-83.03685,42.31546,319246
+Trois-Rivières,Trois Rivieres,CAN,Canada,-72.54995,46.34997,119693
+Sept-Îles,Sept-Iles,CAN,Canada,-66.36002,50.31609,25686
+Corner Brook,,CAN,Canada,-57.93335,48.95,20791
+Ísafjörður,Isafjordur,ISL,Iceland,-23.14997,66.08332,2534
+Akureyri,,ISL,Iceland,-18.10002,65.66657,16563
+Keflavík,Keflavik,ISL,Iceland,-22.56659,64.01665,7930
+Esquel,,ARG,Argentina,-71.31661,-42.90003,20048
+Zapala,,ARG,Argentina,-70.06666,-38.90002,19152
+Cochabamba,,BOL,Bolivia,-66.16998,-17.41001,1000000
+Olavarría,Olavarria,ARG,Argentina,-60.33,-36.90004,86320
+Tandil,,ARG,Argentina,-59.15004,-37.32001,104325
+Viedma,,ARG,Argentina,-63.00001,-40.79995,59122
+San Luis,,ARG,Argentina,-66.35002,-33.3,432310
+Río Cuarto,Rio Cuarto,ARG,Argentina,-64.34999,-33.13003,153757
+San Salvador de Jujuy,,ARG,Argentina,-65.30003,-24.18334,305891
+San Ramón de la Nueva Orán,San Ramon de la Nueva Oran,ARG,Argentina,-64.32001,-23.14,74059
+Goya,,ARG,Argentina,-59.26998,-29.13999,72304
+Araçatuba,Aracatuba,BRA,Brazil,-50.45001,-21.20999,170024
+Antwerpen,,BEL,Belgium,4.41307,51.22232,920000
+Bamian,,AFG,Afghanistan,67.52104,34.82106,61863
+Baghlan,,AFG,Afghanistan,68.69926,36.13933,218748
+Oruro,,BOL,Bolivia,-67.13,-17.97995,246501
+Camiri,,BOL,Bolivia,-63.51998,-20.05,27961
+Eskişehir,Eskisehir,TUR,Turkey,30.52996,39.795,514869
+Antalya,,TUR,Turkey,30.69803,36.89193,783000
+Kayseri,,TUR,Turkey,35.49002,38.73496,592840
+Homyel,,BLR,Belarus,31.00001,52.43002,480951
+Tennant Creek,,AUS,Australia,134.20002,-19.65003,3889
+Yulara,,AUS,Australia,130.98889,-25.24054,930
+Erldunda,,AUS,Australia,133.19997,-25.23331,10
+Norseman,,AUS,Australia,121.76661,-32.20001,1004
+Halls Creek,,AUS,Australia,127.76671,-18.2667,1209
+Kununurra,,AUS,Australia,128.73332,-15.7666,5679
+Derby,,AUS,Australia,123.96663,-17.29999,3199
+Onslow,,AUS,Australia,115.0963,-21.65759,573
+Exmouth,,AUS,Australia,114.12335,-21.9311,1085
+Carnarvon,,AUS,Australia,113.65011,-24.89984,7392
+Newman,,AUS,Australia,119.7333,-23.3666,5138
+Meekatharra,,AUS,Australia,118.4833,-26.59999,654
+Three Springs,,AUS,Australia,115.74998,-29.5333,190
+Manjimup,,AUS,Australia,116.15001,-34.23333,4240
+Northam,,AUS,Australia,116.65339,-31.65658,5855
+Esperance,,AUS,Australia,121.8889,-33.85731,7888
+Leonara,,AUS,Australia,121.32804,-28.88151,227
+Laverton,,AUS,Australia,122.40404,-28.627,316
+Wyndham,,AUS,Australia,128.36006,-15.37396,800
+Albury,,AUS,Australia,146.92001,-36.06003,104258
+Forster-Tuncurry,,AUS,Australia,152.52665,-32.19314,17591
+Port Macquarie,,AUS,Australia,152.91867,-31.44502,48547
+Tamworth,,AUS,Australia,150.91713,-31.10261,38551
+Grafton,,AUS,Australia,152.93768,-29.712,9955
+Moree,,AUS,Australia,149.83007,-29.4699,8203
+Goondiwindi,,AUS,Australia,150.32528,-28.55481,4251
+Lismore,,AUS,Australia,153.29311,-28.81665,31430
+Wollongong,,AUS,Australia,150.89,-34.41538,260914
+Ceduna,,AUS,Australia,133.66227,-32.09913,1586
+Mount Gambier,,AUS,Australia,140.76504,-37.83135,23209
+Port Augusta,,AUS,Australia,137.77003,-32.49002,13897
+Warrnambool,,AUS,Australia,142.47,-38.38,29928
+Mildura,,AUS,Australia,142.15136,-34.18501,47867
+Geelong,,AUS,Australia,144.39563,-38.1675,160991
+Camooweal,,AUS,Australia,138.11667,-19.91673,187
+Quilpie,,AUS,Australia,144.25005,-26.61663,560
+Charleville,,AUS,Australia,146.25003,-26.40001,1900
+Hughenden,,AUS,Australia,144.20003,-20.85001,421
+Caloundra,,AUS,Australia,153.13333,-26.80003,38706
+Roma,,AUS,Australia,148.7907,-26.55937,5496
+Toowoomba,,AUS,Australia,151.95552,-27.56453,92800
+Georgetown,,AUS,Australia,143.5333,-18.30003,818
+Thargomindah,,AUS,Australia,143.81669,-27.99996,203
+Weipa,,AUS,Australia,141.86663,-12.66663,2830
+Karumba,,AUS,Australia,140.83341,-17.48334,173
+Cloncurry,,AUS,Australia,140.49999,-20.69999,1202
+Maryborough,,AUS,Australia,152.7209,-25.5491,20678
+Bundaberg,,AUS,Australia,152.3509,-24.87906,52472
+Gladstone,,AUS,Australia,151.24673,-23.85334,30489
+Bowen,,AUS,Australia,148.20867,-20.00133,10983
+Innisfail,,AUS,Australia,146.03867,-17.53135,10143
+Mackay,,AUS,Australia,149.15001,-21.14389,75922
+Burnie,,AUS,Australia,145.91666,-41.0666,19972
+Launceston,,AUS,Australia,147.13018,-41.44984,72458
+Lerwick,,GBR,United Kingdom,-1.14999,60.15004,6594
+Gaziantep,,TUR,Turkey,37.38305,37.07693,1044000
+Rangpur,,BGD,Bangladesh,89.28002,25.75002,285564
+Bago,,MMR,Myanmar,96.51498,17.32001,284318
+Pyu,,MMR,Myanmar,96.43788,18.47788,40386
+Pyay,,MMR,Myanmar,95.21144,18.81646,135308
+Magway,,MMR,Myanmar,94.91957,20.14454,125973
+Myitkyina,,MMR,Myanmar,97.39275,25.35963,139100
+Monywa,,MMR,Myanmar,95.15,22.10499,226222
+Valladolid,,ESP,Spain,-4.75003,41.65,322304
+Dosso,,NER,Niger,3.2,13.05002,49750
+Homs,Hims,SYR,Syria,36.71808,34.7319,1005000
+Aweil,,SSD,South Sudan,27.40002,8.76656,46705
+Tokar,,SDN,Sudan,37.73329,18.43333,73202
+Linköping,Linkoping,SWE,Sweden,15.62994,58.41001,96732
+Östersund,Ostersund,SWE,Sweden,14.65,63.18331,46178
+Kiruna,,SWE,Sweden,20.21664,67.85,18154
+Umeå,Umea,SWE,Sweden,20.23999,63.82999,78197
+Uppsala,,SWE,Sweden,17.64,59.86005,133117
+Cluj-Napoca,,ROU,Romania,23.59845,46.78842,316748
+Nakhon Si Thammarat,,THA,Thailand,99.97001,8.39999,232335
+Songkhla,,THA,Thailand,100.56,7.20996,48616
+Hat Yai,,THA,Thailand,100.47143,6.99643,317954
+Nakhon Sawan,,THA,Thailand,100.07,15.70003,111915
+Ubon Ratchathani,,THA,Thailand,104.83003,15.24996,273893
+Paita,,PER,Peru,-81.12002,-5.08999,56151
+Talara,,PER,Peru,-81.27998,-4.57999,99074
+Tumbes,,PER,Peru,-80.45998,-3.57003,109223
+Puerto Maldonado,,PER,Peru,-69.18333,-12.60002,67155
+Ilo,,PER,Peru,-71.34002,-17.64002,53476
+Moquegua,,PER,Peru,-70.94,-17.18997,54517
+Huaraz,,PER,Peru,-77.53001,-9.53003,86934
+Cajamarca,,PER,Peru,-78.53002,-7.15002,142665
+Huánuco,Huanuco,PER,Peru,-76.24001,-9.92003,158145
+Pacasmayo,,PER,Peru,-79.57061,-7.40065,39282
+Salaverry,,PER,Peru,-78.98999,-8.22003,10066
+Gueppi,,PER,Peru,-75.22997,-0.1166,10
+Contamana,,PER,Peru,-75.01998,-7.34003,18921
+Huancavelica,,PER,Peru,-74.99001,-12.79003,44388
+Pisco,,PER,Peru,-76.21998,-13.71003,81207
+Nasca,,PER,Peru,-74.94001,-14.83001,23556
+Filadelfia,,PRY,Paraguay,-60.02999,-22.33999,10470
+Bluefields,,NIC,Nicaragua,-83.76495,11.99998,44373
+Melilla,,ESP,Spain,-2.95001,35.3,141308
+Funchal,,PRT,Portugal,-16.88004,32.64998,204767
+Bo,,SLE,Sierra Leone,-11.74002,7.97002,174354
+Ziguinchor,,SEN,Senegal,-16.29,12.58999,191716
+Arlit,,NER,Niger,7.32998,18.81997,100000
+Djado,,NER,Niger,12.30751,21.01498,10
+Palma,,ESP,Spain,2.65425,39.57426,375773
+Al Wajh,,SAU,Saudi Arabia,36.46355,26.23242,43237
+Rumbek,,SSD,South Sudan,29.68329,6.80001,32083
+Yambio,,SSD,South Sudan,28.41634,4.57053,40382
+Bor,,SSD,South Sudan,31.55915,6.2072,26782
+Medani,,SDN,Sudan,33.52001,14.39996,332714
+Gedaref,,SDN,Sudan,35.38,14.03998,201282
+Ad-Damir,EdDamer,SDN,Sudan,33.95998,17.58997,103941
+Atbarah,Atbara,SDN,Sudan,33.97998,17.70999,168612
+Wadi Halfa,,SDN,Sudan,31.34996,21.80003,17121
+Merowe,,SDN,Sudan,31.81665,18.4833,10234
+Kosti,,SDN,Sudan,32.66001,13.16998,345068
+Sennar,,SDN,Sudan,33.60001,13.54996,130122
+El Fasher,,SDN,Sudan,25.35002,13.62998,252609
+Kadugli,,SDN,Sudan,29.70004,11.00996,176931
+Abha,,SAU,Saudi Arabia,42.50013,18.23009,210886
+Jizan,,SAU,Saudi Arabia,42.55656,16.90655,105198
+Nimule,,SSD,South Sudan,32.05002,3.6,242
+Molde,,NOR,Norway,7.18332,62.7483,18594
+Lillehammer,,NOR,Norway,10.50002,61.13328,19542
+Kirkenes,,NOR,Norway,30.05164,69.72501,3282
+As Sulayyil,,SAU,Saudi Arabia,45.57225,20.46225,24097
+De Aar,,ZAF,South Africa,24.00002,-30.64998,32318
+Alexander Bay,,ZAF,South Africa,16.50332,-28.60835,1500
+Kimberley,,ZAF,South Africa,24.77,-28.74684,165264
+Oudtshoorn,,ZAF,South Africa,22.19,-33.58003,76708
+Vanhynsdorp,,ZAF,South Africa,18.73332,-31.61664,3331
+Saldanha,,ZAF,South Africa,17.93001,-33.01004,68284
+Mossel Bay,,ZAF,South Africa,22.13001,-34.17002,16743
+Chimoio,,MOZ,Mozambique,33.47004,-19.12004,256936
+Lichinga,,MOZ,Mozambique,35.24001,-13.30003,109839
+Angoche,,MOZ,Mozambique,39.91001,-16.23003,57835
+Mocambique,,MOZ,Mozambique,40.68218,-15.0399,54315
+Vryburg,,ZAF,South Africa,24.73,-26.96002,49588
+Rustenburg,,ZAF,South Africa,27.24003,-25.65002,165976
+Mmabatho,,ZAF,South Africa,25.61,-25.83001,104428
+Klerksdorp,,ZAF,South Africa,26.62002,-26.88003,178921
+Kroonstad,,ZAF,South Africa,27.21001,-27.66003,103992
+Polokwane,,ZAF,South Africa,29.45003,-23.89003,220045
+Thohoyandou,,ZAF,South Africa,30.48004,-22.95003,269707
+Musina,,ZAF,South Africa,30.02999,-22.33999,20191
+Vryheid,,ZAF,South Africa,30.79,-27.76002,150012
+Pietermaritzburg,,ZAF,South Africa,30.39002,-29.61004,750845
+Wewak,,PNG,Papua New Guinea,143.6367,-3.55349,25143
+Madang,,PNG,Papua New Guinea,145.78525,-5.22481,62023
+Kavieng,,PNG,Papua New Guinea,150.81298,-2.58128,19728
+Puerto Armuelles,,PAN,Panama,-82.87002,8.28002,27147
+Tangier,,MAR,Morocco,-5.8327,35.74729,750060
+Agadir,,MAR,Morocco,-9.62004,30.43999,825467
+Inhambane,,MOZ,Mozambique,35.33982,-23.85804,115776
+Umtata,,ZAF,South Africa,28.79002,-31.58,137772
+Graaff Reinet,,ZAF,South Africa,24.54004,-32.30001,62896
+Bhisho,,ZAF,South Africa,27.39,-32.87,160997
+Baydhabo,,SOM,Somalia,43.64999,3.11998,129839
+Marka,,SOM,Somalia,44.85327,1.77657,1958
+Provideniya,,RUS,Russia,-173.22579,64.4235,2536
+Uelen,,RUS,Russia,-169.81058,66.15414,776
+Kandalaksha,,RUS,Russia,32.41439,67.16434,38126
+Vyborg,,RUS,Russia,28.75493,60.70388,117201
+Kondopoga,,RUS,Russia,34.2887,62.20872,34360
+Rusanovo,,RUS,Russia,56.37229,70.59807,10
+Mezen,,RUS,Russia,44.24003,65.85222,3672
+Velsk,,RUS,Russia,42.09742,61.06739,26300
+Kotlas,,RUS,Russia,46.66308,61.26307,59879
+Onega,,RUS,Russia,38.07715,63.92714,22693
+Ivanovo,,RUS,Russia,41.00999,57.01002,420839
+Kostroma,,RUS,Russia,40.94002,57.77003,277656
+Velikiy Ustyug,,RUS,Russia,46.29866,60.76871,33237
+Lipetsk,,RUS,Russia,39.64,52.62,515655
+Orel,,RUS,Russia,36.06998,52.96996,334552
+Volgodonsk,,RUS,Russia,42.15995,47.50998,167731
+Belgorod,,RUS,Russia,36.59993,50.63,345289
+Novorossiysk,,RUS,Russia,37.76993,44.72997,241856
+Vladimir,,RUS,Russia,40.40993,56.12997,318648
+Birsk,,RUS,Russia,55.54435,55.42438,41014
+Zlatoust,,RUS,Russia,59.64999,55.17499,191366
+Amderma,,RUS,Russia,61.6677,69.76301,282
+Naryan Mar,,RUS,Russia,53.05742,67.64741,21658
+Inta,,RUS,Russia,60.16743,66.03743,22921
+Usinsk,,RUS,Russia,57.403,65.92304,45000
+Pechora,,RUS,Russia,57.20875,65.15875,46113
+Pervouralsk,,RUS,Russia,59.95504,56.91003,133600
+Izhevsk,,RUS,Russia,53.23002,56.85003,631038
+Akhtubinsk,,RUS,Russia,46.1687,48.27872,44551
+Elista,,RUS,Russia,44.20871,46.32866,106971
+Krasnoarmeysk,,RUS,Russia,45.69741,51.01739,25841
+Nizwa,,OMN,Oman,57.53141,22.92639,72076
+Sur,,OMN,Oman,59.5348,22.57582,71152
+Mereeg,,SOM,Somalia,47.3,3.76658,548
+Beledweyne,,SOM,Somalia,45.20002,4.73998,62945
+Boosaaso,,SOM,Somalia,49.17999,11.28002,46969
+Bandarbeyla,,SOM,Somalia,50.81668,9.48331,13753
+Gaalkacyo,,SOM,Somalia,47.43001,6.76996,61200
+Eyl,,SOM,Somalia,49.83328,7.98335,18904
+Garoowe,,SOM,Somalia,48.50003,8.39999,2568
+Anuradhapura,,LKA,Sri Lanka,80.3833,8.34999,118302
+Jaffna,,LKA,Sri Lanka,80.00503,9.675,250000
+Bacolod,,PHL,Philippines,122.98168,10.63169,949354
+Roxas,,PHL,Philippines,122.7511,11.58527,102688
+Puerto Princesa,,PHL,Philippines,118.74438,9.75427,157144
+Naga,,PHL,Philippines,123.18136,13.61915,741635
+Angeles,,PHL,Philippines,120.54509,15.14506,314493
+Batangas,,PHL,Philippines,121.0217,13.78168,424508
+Cotabato,,PHL,Philippines,124.24843,7.21691,279519
+Calbayog,,PHL,Philippines,124.60417,12.06718,67921
+Cagayan de Oro,,PHL,Philippines,124.6853,8.45084,1121561
+Jamaame,,SOM,Somalia,42.75056,0.07218,185270
+Kismaayo,,SOM,Somalia,42.51832,-0.35663,234852
+Cabo San Lucas,,MEX,Mexico,-109.90452,22.89276,42601
+Monclova,,MEX,Mexico,-101.42,26.9,236244
+Ometepec,,MEX,Mexico,-98.42002,16.68005,30271
+Cozumel,,MEX,Mexico,-86.95,20.51,73934
+Saint-Louis,,MRT,Mauritania,-16.51001,16.01999,220792
+Tidjikdja,,MRT,Mauritania,-11.4166,18.55002,19981
+Ilorin,,NGA,Nigeria,4.54805,8.49196,771000
+Minna,,NGA,Nigeria,6.55003,9.61999,291905
+Zaria,,NGA,Nigeria,7.70806,11.08193,889000
+Jos,,NGA,Nigeria,8.89004,9.92997,816824
+Yola,,NGA,Nigeria,12.48,9.20999,96006
+Łódź,Lodz,POL,Poland,19.44941,51.77694,758000
+Berezniki,,RUS,Russia,56.75999,59.42,167748
+Keetmanshoop,,NAM,Namibia,18.12999,-26.5739,18039
+Maltahöhe,Maltahohe,NAM,Namibia,16.93999,-24.84,2329
+Swakopmund,,NAM,Namibia,14.53502,-22.66886,29491
+Ongwediva,,NAM,Namibia,15.77004,-17.78001,25032
+Rundu,,NAM,Namibia,19.74995,-17.92001,58172
+Tsumeb,,NAM,Namibia,17.71002,-19.24003,14959
+Tabora,,TZA,Tanzania,32.8,-5.02002,146495
+Lindi,,TZA,Tanzania,39.7,-10.00002,41912
+Songea,,TZA,Tanzania,35.65001,-10.68003,126449
+Tanga,,TZA,Tanzania,39.09001,-5.07004,224876
+Zaragoza,,ESP,Spain,-0.88998,41.65,649404
+Göteborg,Goteborg,SWE,Sweden,12.00003,57.75,537797
+Goulimine,,MAR,Morocco,-10.07002,28.97997,115267
+Smara,,MAR,Morocco,-11.68333,26.73329,48149
+Ad Dakhla,,MAR,Morocco,-15.93681,23.71406,89292
+Babanusa,,SDN,Sudan,27.8,11.33335,19700
+Sibolga,,IDN,Indonesia,98.8,1.74998,217312
+Pematangsiantar,,IDN,Indonesia,99.06149,2.96143,341200
+Pekanbaru,,IDN,Indonesia,101.42307,0.56691,799000
+Manado,,IDN,Indonesia,124.84999,1.48002,451893
+Yogyakarta,,IDN,Indonesia,110.37501,-7.77995,636660
+Kendari,,IDN,Indonesia,122.59731,-3.95533,165377
+Palu,,IDN,Indonesia,119.83304,-0.90704,612445
+Nabire,,IDN,Indonesia,135.51342,-3.35154,43898
+Merauke,,IDN,Indonesia,140.40181,-8.49319,34412
+Limerick,,IRL,Ireland,-8.62305,52.6647,90054
+Greenville,,LBR,Liberia,-9.03881,5.01113,10374
+Buchanan,,LBR,Liberia,-10.05247,5.91608,48315
+Robertsport,,LBR,Liberia,-11.36859,6.75332,11969
+Berbérati,Berberati,CAF,Central African Republic,15.78001,4.24996,61815
+Genoa,,ITA,Italy,8.93004,44.40999,647497
+Bria,,CAF,Central African Republic,21.9833,6.53331,29027
+Marsabit,,KEN,Kenya,37.98,2.33,16460
+Moyale,,KEN,Kenya,39.05001,3.51998,24837
+Nakuru,,KEN,Kenya,36.06998,-0.28,364727
+Daugavpils,,LVA,Latvia,26.51,55.87996,111564
+Lhokseumawe,,IDN,Indonesia,97.14145,5.1914,140322
+Taiping,,MYS,Malaysia,100.71999,4.86496,237095
+Ipoh,,MYS,Malaysia,101.06498,4.59999,673318
+Kota Baharu,,MYS,Malaysia,102.22998,6.11997,505583
+Malacca,,MYS,Malaysia,102.24646,2.20641,788706
+Kuantan,,MYS,Malaysia,103.32004,3.82996,366229
+Xuanzhou,,CHN,China,118.75333,30.95445,866000
+Zhuhai,,CHN,China,113.56583,22.27889,1023000
+Samarinda,,IDN,Indonesia,117.15,-0.50004,592228
+Tawau,,MYS,Malaysia,117.896,4.27097,306462
+Sandakan,,MYS,Malaysia,118.10797,5.84296,392288
+Kota Kinabalu,,MYS,Malaysia,116.11001,5.97998,527671
+Sibu,,MYS,Malaysia,111.84303,2.30297,203832
+Lamu,,KEN,Kenya,40.91967,-2.26204,24525
+Malindi,,KEN,Kenya,40.10002,-3.21,94016
+Kisumu,,KEN,Kenya,34.75001,-0.09004,395615
+Antsirabe,,MDG,Madagascar,47.03329,-19.85002,307921
+Antalaha,,MDG,Madagascar,50.28333,-14.88334,47224
+Andoany,,MDG,Madagascar,48.2666,-13.40002,22680
+Farafangana,,MDG,Madagascar,47.83324,-22.81661,24764
+Mananjary,,MDG,Madagascar,48.33332,-21.21665,27686
+Maintirano,,MDG,Madagascar,44.01668,-18.06661,5925
+Toamasina,,MDG,Madagascar,49.40498,-18.1818,210226
+Maroantsetra,,MDG,Madagascar,49.73334,-15.43334,38046
+Tôlanaro,Tolanaro,MDG,Madagascar,46.99004,-25.02681,16818
+Morombe,,MDG,Madagascar,43.36568,-21.73914,16727
+Androka,,MDG,Madagascar,44.07495,-25.02195,174
+Morondava,,MDG,Madagascar,44.28333,-20.28327,36803
+Cirebon,,IDN,Indonesia,108.56664,-6.7333,254298
+Tasikmalaya,,IDN,Indonesia,108.21468,-7.32541,271143
+Bogor,,IDN,Indonesia,106.74806,-6.56806,918000
+Bengkulu,,IDN,Indonesia,102.26997,-3.80004,426673
+Pontianak,,IDN,Indonesia,109.31998,-0.02999,607311
+Kotabumi,,IDN,Indonesia,104.9,-4.83331,42366
+Lahat,,IDN,Indonesia,103.53331,-3.80004,65906
+Pangkalpinang,,IDN,Indonesia,106.15005,-2.08004,125933
+Jember,,IDN,Indonesia,113.68731,-8.17269,298585
+Martapura,,IDN,Indonesia,114.83649,-3.4135,198239
+Ruteng,,IDN,Indonesia,120.46985,-8.61184,53976
+Machala,,ECU,Ecuador,-79.95999,-3.26002,213034
+Loja,,ECU,Ecuador,-79.21001,-3.99,126368
+Manta,,ECU,Ecuador,-80.72997,-0.98001,183166
+Riobamba,,ECU,Ecuador,-78.65004,-1.67004,172464
+San Juan,,DOM,Dominican Republic,-71.23094,18.80895,72950
+Tumaco,,COL,Colombia,-78.80998,1.80998,86713
+Lisala,,COD,Congo (Kinshasa),21.50999,2.14001,70087
+Gemena,,COD,Congo (Kinshasa),19.77,3.26002,198056
+Fada,,TCD,Chad,21.59025,17.18473,448
+Faya Largeau,,TCD,Chad,19.1167,17.91667,13400
+Mao,,TCD,Chad,15.31332,14.11943,18031
+Bata,,GNQ,Equatorial Guinea,9.76999,1.87,173046
+Biltine,,TCD,Chad,20.9167,14.53326,11000
+Sarh,,TCD,Chad,18.39003,9.14997,169196
+Am Timan,,TCD,Chad,20.2833,11.03329,30443
+Siwa,,EGY,Egypt,25.51667,29.20001,23080
+El Minya,,EGY,Egypt,30.75,28.09,500000
+Kom Ombo,,EGY,Egypt,32.95002,24.46999,303962
+El Kharga,,EGY,Egypt,30.55001,25.44001,49991
+Hurghada,,EGY,Egypt,33.83002,27.23,157204
+Buta,,COD,Congo (Kinshasa),24.74003,2.82,45677
+Watsa,,COD,Congo (Kinshasa),29.52997,3.04001,24516
+Isiro,,COD,Congo (Kinshasa),27.62001,2.75997,157196
+Bondo,,COD,Congo (Kinshasa),23.67002,3.80996,23517
+Cologne,,DEU,Germany,6.94806,50.93195,1004000
+Tartu,,EST,Estonia,26.70988,58.38394,101092
+Xianyang,,CHN,China,108.71278,34.3475,1126000
+Xiangyang,,CHN,China,112.1281,32.02194,1069000
+Suining,,CHN,China,105.53139,30.53528,1425000
+Lingyuan,,CHN,China,119.39916,41.24195,806000
+Weihai,,CHN,China,122.09998,37.49997,560255
+Yichun,,CHN,China,114.39805,27.83528,982000
+Yancheng,,CHN,China,120.12333,33.3875,839000
+Fuyang,,CHN,China,119.95,30.05528,771000
+Inongo,,COD,Congo (Kinshasa),18.28001,-1.94,40113
+Tshikapa,,COD,Congo (Kinshasa),20.77004,-6.40996,267462
+Boma,,COD,Congo (Kinshasa),13.04999,-5.82999,178638
+Bukavu,,COD,Congo (Kinshasa),28.84004,-2.50999,436779
+Uvira,,COD,Congo (Kinshasa),29.14002,-3.36999,170391
+Kindu,,COD,Congo (Kinshasa),25.90998,-2.96392,262914
+Mwene-Ditu,,COD,Congo (Kinshasa),23.44001,-7,189177
+Likasi,,COD,Congo (Kinshasa),26.78001,-10.97004,434408
+Manono,,COD,Congo (Kinshasa),27.44999,-7.30003,46111
+Kamina,,COD,Congo (Kinshasa),25.00999,-8.73002,128803
+Chiromo,,MWI,Malawi,35.13325,-16.55001,25235
+Zomba,,MWI,Malawi,35.31003,-15.39003,80932
+Jambi,,IDN,Indonesia,103.61005,-1.59,457090
+Manokwari,,IDN,Indonesia,134.06927,-0.87112,74504
+Kourou,,FRA,France,-52.64995,5.15998,24029
+Kumasi,,GHA,Ghana,-1.63196,6.69194,1646000
+Sekondi,,GHA,Ghana,-1.70402,4.94328,286248
+Oyem,,GAB,Gabon,11.58331,1.61663,43423
+Pärnu,Parnu,EST,Estonia,24.51358,58.37474,44192
+Nellore,,IND,India,79.98994,14.43998,678004
+Kurnool,,IND,India,78.03001,15.83,424920
+Guntur,,IND,India,80.45001,16.33,530577
+Tumakuru,,IND,India,77.10004,13.32997,399606
+Davangere,,IND,India,75.92001,14.47001,503564
+Ballari,,IND,India,76.91504,15.15004,445388
+Belagavi,,IND,India,74.505,15.86501,608756
+Mayumba,,GAB,Gabon,10.65004,-3.4166,3996
+Gamba,,GAB,Gabon,10.0,-2.65003,9928
+La Rochelle,,FRA,France,-1.14999,46.16665,76997
+Taoudenni,,MLI,Mali,-3.98336,22.66659,3019
+Araouane,,MLI,Mali,-3.52995,18.90002,4026
+Tessalit,,MLI,Mali,1.08881,20.20139,6000
+Ménaka,Menaka,MLI,Mali,2.4,15.91666,9110
+Tocopilla,,CHL,Chile,-70.18999,-22.09004,24460
+Calama,,CHL,Chile,-68.91999,-22.45001,143084
+Mejillones,,CHL,Chile,-70.45,-23.1,2041
+Taltal,,CHL,Chile,-70.47003,-25.40001,10018
+Vallenar,,CHL,Chile,-70.76001,-28.57,44895
+Chañaral,Chanaral,CHL,Chile,-70.62147,-26.3481,13543
+Ovalle,,CHL,Chile,-71.20006,-30.59003,77138
+Chillán,Chillan,CHL,Chile,-72.106,-36.6,150396
+Rancagua,,CHL,Chile,-70.73998,-34.17002,233268
+Osorno,,CHL,Chile,-73.16002,-40.56999,154131
+Ancud,,CHL,Chile,-73.82997,-41.86997,28020
+Talca,,CHL,Chile,-71.67,-35.45501,197479
+Curicó,Curico,CHL,Chile,-71.24003,-34.98,113711
+Bir Mogrein,,MRT,Mauritania,-11.58331,25.2333,10
+Rosso,,MRT,Mauritania,-15.81266,16.52402,47203
+Kiffa,,MRT,Mauritania,-11.39999,16.61998,73930
+Nara,,MLI,Mali,-7.27998,15.18001,18459
+Koulikoro,,MLI,Mali,-7.54999,12.88331,23919
+Mopti,,MLI,Mali,-4.18004,14.48998,108456
+Ouésso,Ouesso,COG,Congo (Brazzaville),16.05002,1.60999,28320
+Ghadamis,,LBY,Libya,9.50003,30.13329,6623
+Kalamata,,GRC,Greece,22.11419,37.03891,71823
+Hun,,LBY,Libya,15.93333,29.11666,18878
+Birak,,LBY,Libya,14.28336,27.53332,45421
+Ghat,,LBY,Libya,10.17275,24.96474,24347
+Marzuq,,LBY,Libya,13.89723,25.9044,55071
+Ajdabiya,,LBY,Libya,20.22,30.76999,143833
+Awjilah,,LBY,Libya,21.28691,29.10803,6610
+Surt,,LBY,Libya,16.59004,31.20999,128123
+Darnah,,LBY,Libya,22.63914,32.76481,127974
+Tubruq,,LBY,Libya,23.96003,32.07999,263527
+Iraklio,,GRC,Greece,25.1305,35.32501,137154
+Sukhumi,,GEO,Georgia,41.02002,43.02002,81546
+Ṭarābulus,Tarabulus,LBN,Lebanon,35.86805,34.42195,530000
+Debre Markos,,ETH,Ethiopia,37.72001,10.33998,70758
+Dese,,ETH,Ethiopia,39.63003,11.12998,183802
+Sodo,,ETH,Ethiopia,37.74999,6.9,65737
+Arba Minch,,ETH,Ethiopia,37.55,6.04,69622
+Harar,,ETH,Ethiopia,42.15003,9.31996,174994
+Goba,,ETH,Ethiopia,39.97,7.01002,34369
+Jima,,ETH,Ethiopia,36.83004,7.67998,128306
+Nazret,,ETH,Ethiopia,39.27,8.54998,476892
+Negele Boran,Nagele,ETH,Ethiopia,39.58331,5.31661,11772
+Gode,,ETH,Ethiopia,43.45,5.95001,75000
+Dolo Bay,,ETH,Ethiopia,42.08331,4.18335,11810
+Kemi,,FIN,Finland,24.58169,65.73331,22641
+Oulu,,FIN,Finland,25.47001,65.0,136752
+Shalqar,,KAZ,Kazakhstan,59.61408,47.83629,27256
+Qazaly,,KAZ,Kazakhstan,62.10752,45.7628,6582
+Aral,,KAZ,Kazakhstan,61.66661,46.79997,33017
+Qulsary,,KAZ,Kazakhstan,54.01654,46.98327,37103
+Oral,,KAZ,Kazakhstan,51.335,51.27112,209788
+Bandar-e Bushehr,,IRN,Iran,50.83001,28.91998,169060
+Abadan,,IRN,Iran,48.27968,30.33074,370180
+Ardabil,,IRN,Iran,48.30004,38.25,414603
+Qom,,IRN,Iran,50.94806,34.65196,973000
+Qazvin,,IRN,Iran,49.99999,36.27002,464551
+Beyneu,,KAZ,Kazakhstan,55.10004,45.18335,32452
+Aqtau,,KAZ,Kazakhstan,51.2365,43.62319,4479
+Kermanshah,,IRN,Iran,47.05806,34.38195,828313
+Rasht,,IRN,Iran,49.62998,37.29998,594590
+Birjand,,IRN,Iran,59.21994,32.88002,324703
+Sabzewar,,IRN,Iran,57.63001,36.22002,226183
+Zabol,,IRN,Iran,61.48146,31.02145,233968
+Zahedan,,IRN,Iran,60.83002,29.49999,598887
+Tuticorin,,IND,India,78.13,8.81999,436094
+Dindigul,,IND,India,78.00003,10.37997,200797
+Århus,Aarhus,DNK,Denmark,10.21068,56.1572,237551
+Korhogo,,CIV,Ivory Coast,-5.63995,9.45998,177711
+Labé,Labe,GIN,Guinea,-12.30001,11.31999,140575
+Boké,Boke,GIN,Guinea,-14.29999,10.93999,116270
+Kindia,,GIN,Guinea,-12.86997,10.06002,117062
+Daloa,,CIV,Ivory Coast,-6.45,6.88998,255168
+Mafetang,,LSO,Lesotho,27.25001,-29.81664,57059
+Cobija,,BOL,Bolivia,-68.76883,-11.02052,44437
+Sena Madureira,,BRA,Brazil,-68.66998,-9.07,26192
+Fonte Boa,,BRA,Brazil,-66.09161,-2.51381,16060
+Eirunepé,Eirunepe,BRA,Brazil,-69.87381,-6.66002,21750
+Manicoré,Manicore,BRA,Brazil,-61.29748,-5.81217,21549
+Barcelos,,BRA,Brazil,-62.9239,-0.97499,12584
+Tonantins,,BRA,Brazil,-67.80189,-2.87271,4561
+Tefé,Tefe,BRA,Brazil,-64.69999,-3.36002,51437
+Coari,,BRA,Brazil,-63.12998,-4.07997,53305
+São Gabriel da Cachoeira,Sao Cabriel da Cachoeira,BRA,Brazil,-67.08331,-0.13324,15231
+Novo Airão,Novo Airao,BRA,Brazil,-60.94378,-2.62079,9049
+Itacoatiara,,BRA,Brazil,-58.43998,-3.14003,51509
+Parintins,,BRA,Brazil,-56.74001,-2.61004,64428
+Natal,,BRA,Brazil,-60.26995,-6.98383,980588
+Crato,,BRA,Brazil,-63.03996,-7.4639,273883
+Imperatriz,,BRA,Brazil,-47.49001,-5.52004,218106
+Balsas,,BRA,Brazil,-46.04999,-7.52002,68056
+Breves,,BRA,Brazil,-50.49,-1.68002,47164
+Jacareacanga,,BRA,Brazil,-57.65001,-6.26661,31661
+Tucuruí,Tucurui,BRA,Brazil,-49.72,-3.68,76337
+Itaituba,,BRA,Brazil,-55.92502,-4.25862,92308
+Conceição do Araguaia,Conceicao do Araguaia,BRA,Brazil,-49.29002,-8.25,27115
+Abaetetuba,,BRA,Brazil,-48.88488,-1.72453,79420
+Principe da Beira,,BRA,Brazil,-64.41665,-12.41667,956
+Araguaína,Araguaina,BRA,Brazil,-48.21001,-7.19001,50444
+Palmas,,BRA,Brazil,-48.28779,-10.23774,235315
+Teófilo Otoni,Teofilo Otoni,BRA,Brazil,-41.50001,-17.87004,101170
+Uberaba,,BRA,Brazil,-47.95,-19.78,260843
+Januária,Januaria,BRA,Brazil,-44.36999,-15.48,34811
+Santissima Trindade,,BRA,Brazil,-59.95002,-15.00003,16271
+Aripuanã,Aripuana,BRA,Brazil,-59.44387,-10.17666,26983
+Sinop,,BRA,Brazil,-55.45999,-11.84999,8961
+Jaguarão,Jaguarao,BRA,Brazil,-53.36998,-32.56004,29613
+Bagé,Bage,BRA,Brazil,-54.10002,-31.32002,106098
+Londrina,,BRA,Brazil,-51.17999,-23.30004,520238
+Criciúma,Criciuma,BRA,Brazil,-49.38997,-28.68002,204217
+Aracati,,BRA,Brazil,-37.77003,-4.55999,44293
+Icó,Ico,BRA,Brazil,-38.84999,-6.40004,28323
+Parnaíba,Parnaiba,BRA,Brazil,-41.76997,-2.91002,138008
+Picos,,BRA,Brazil,-41.43999,-7.08,57495
+Arapiraca,,BRA,Brazil,-36.67,-9.75001,187668
+Jequié,Jequie,BRA,Brazil,-40.07999,-13.85002,135574
+Ilhéus,Ilheus,BRA,Brazil,-39.05,-14.78004,230622
+Canavieiras,,BRA,Brazil,-38.96001,-15.64004,26375
+Santa Maria da Vitória,Santa Maria da Vitoria,BRA,Brazil,-44.21003,-13.39,23488
+Irecê,Irece,BRA,Brazil,-41.87001,-11.3,63626
+Xique-Xique,,BRA,Brazil,-42.73001,-10.82003,35433
+Linhares,,BRA,Brazil,-40.05002,-19.38999,105075
+Campos,,BRA,Brazil,-41.32002,-21.74995,387417
+Mossoró,Mossoro,BRA,Brazil,-37.34,-5.19003,202583
+Aracaju,,BRA,Brazil,-37.11997,-10.90002,685356
+Norway House,,CAN,Canada,-97.83329,53.96659,6000
+Flin Flon,,CAN,Canada,-101.8833,54.76659,6393
+Dauphin,,CAN,Canada,-100.04995,51.15002,9077
+The Pas,,CAN,Canada,-101.23332,53.81662,6055
+Uranium City,,CAN,Canada,-108.61659,59.56656,89
+Moose Jaw,,CAN,Canada,-105.55,50.39998,32166
+Jasper,,CAN,Canada,-118.08337,52.88332,3907
+Medicine Hat,,CAN,Canada,-110.68333,50.03331,63138
+Red Deer,,CAN,Canada,-113.80004,52.26664,74857
+Banff,,CAN,Canada,-115.57192,51.178,7502
+Grand Prairie,,CAN,Canada,-118.79999,55.16664,41462
+Smithers,,CAN,Canada,-127.16659,54.76659,6245
+Kamloops,,CAN,Canada,-120.33329,50.66666,68714
+Williams Lake,,CAN,Canada,-122.15,52.11665,14168
+Prince George,,CAN,Canada,-122.76665,53.91667,65558
+Fort Nelson,,CAN,Canada,-122.53297,58.81671,6315
+Pond Inlet,,CAN,Canada,-78.00006,72.68498,1549
+Cape Dorset,,CAN,Canada,-76.53858,64.31252,1326
+Kimmirut,,CAN,Canada,-69.88332,62.85003,385
+Gjoa Haven,,CAN,Canada,-95.91666,68.63329,1109
+Grise Fiord,,CAN,Canada,-82.94999,76.44165,23
+Alert,,CAN,Canada,-62.24998,82.48332,125
+Ennadai,,CAN,Canada,-100.88334,61.13328,0
+Rankin Inlet,,CAN,Canada,-92.09532,62.81667,2472
+Fort Resolution,,CAN,Canada,-113.68299,61.16659,448
+Fort Simpson,,CAN,Canada,-121.33328,61.84998,283
+Inuvik,,CAN,Canada,-133.69999,68.34997,3022
+Tuktoyaktuk,,CAN,Canada,-133.0492,69.45477,929
+Watson Lake,,CAN,Canada,-128.80003,60.11663,802
+Laranjal do Jari,,BRA,Brazil,-52.48001,-0.85004,45000
+Amapá,Amapa,BRA,Brazil,-50.80001,2.04999,1947
+Vila Velha,,BRA,Brazil,-51.21665,3.21666,1209091
+Lansdowne House,,CAN,Canada,-87.88333,52.21664,120
+Moosonee,,CAN,Canada,-80.65798,51.2806,1725
+Sudbury,,CAN,Canada,-80.96664,46.49999,157857
+Kenora,,CAN,Canada,-94.46665,49.76669,10852
+Gaspé,Gaspe,CAN,Canada,-64.49336,48.83731,3677
+Mingan,,CAN,Canada,-64.01726,50.30176,588
+Dolbeau,,CAN,Canada,-72.23333,48.86659,13337
+Val d'Or,,CAN,Canada,-77.76663,48.11664,20625
+Ivugivik,,CAN,Canada,-77.89998,62.41664,156
+Inukjuak,,CAN,Canada,-78.13599,58.47001,1597
+Chicoutimi,,CAN,Canada,-71.06671,48.43331,53940
+Moncton,,CAN,Canada,-64.76668,46.08335,90635
+Fredericton,,CAN,Canada,-66.63331,45.95,52337
+Bathurst,,CAN,Canada,-65.64998,47.59997,6111
+Yarmouth,,CAN,Canada,-66.11258,43.8308,7500
+Gander,,CAN,Canada,-54.54999,48.95,3345
+Cartwright,,CAN,Canada,-57.01214,53.70141,505
+Rigolet,,CAN,Canada,-58.44732,54.1766,124
+Port Burwell,,CAN,Canada,-64.7411,60.26646,2762
+Bouar,,CAF,Central African Republic,15.59997,5.95001,34372
+Puerto San Julián,Puerto San Julian,ARG,Argentina,-67.71665,-49.3,2347
+Perito Moreno,,ARG,Argentina,-70.93336,-46.60001,3766
+Rio Grande,,ARG,Argentina,-67.69899,-53.79145,31095
+Ushuaia,,ARG,Argentina,-68.31,-54.79,58028
+Sarmiento,,ARG,Argentina,-69.08331,-45.60002,5185
+San Rafael,,ARG,Argentina,-68.33333,-34.60002,109163
+Necochea,,ARG,Argentina,-58.74999,-38.55999,80478
+Río Colorado,Rio Colorado,ARG,Argentina,-64.08328,-38.96658,11499
+Catamarca,,ARG,Argentina,-65.78,-28.47001,188812
+La Rioja,,ARG,Argentina,-66.84996,-29.40995,162620
+Santiago del Estero,,ARG,Argentina,-64.26666,-27.78333,354692
+Resistencia,,ARG,Argentina,-58.99003,-27.45999,387158
+Gualeguaychú,Gualeguaychu,ARG,Argentina,-58.52,-33.02001,78676
+Santos,,BRA,Brazil,-46.33489,-23.95178,1709000
+Bauru,,BRA,Brazil,-49.08001,-22.33002,335024
+Iguape,,BRA,Brazil,-47.56995,-24.72,23784
+Franca,,BRA,Brazil,-47.39001,-20.53003,305041
+Garanhuns,,BRA,Brazil,-36.50003,-8.89001,110085
+Caruaru,,BRA,Brazil,-35.98001,-8.28003,242094
+Farah,,AFG,Afghanistan,62.09682,32.39173,73647
+Dundo,,AGO,Angola,20.82998,-7.38003,11985
+Ambriz,,AGO,Angola,13.12503,-7.85499,17000
+Dondo,,AGO,Angola,14.43001,-9.69002,2353
+Sumbe,,AGO,Angola,13.85,-11.21003,33277
+Uíge,Uige,AGO,Angola,15.04997,-7.62001,60008
+Kuito,,AGO,Angola,16.93999,-12.38003,114286
+Lobito,,AGO,Angola,13.54123,-12.37001,207932
+Xangongo,,AGO,Angola,14.96998,-16.74003,447
+Luena,,AGO,Angola,19.90001,-11.79004,21115
+Tômbua,Tombua,AGO,Angola,11.85999,-15.80003,40000
+San Matias,,BOL,Bolivia,-58.42001,-16.36,6352
+San Jose,,BOL,Bolivia,-60.78,-17.85004,9211
+Adrar,,DZA,Algeria,-0.28997,27.86999,56910
+Reggane,,DZA,Algeria,0.16665,26.69998,32974
+Béchar,Bechar,DZA,Algeria,-2.23,31.6111,143382
+Tindouf,,DZA,Algeria,-8.14778,27.67419,18270
+Illizi,,DZA,Algeria,8.4666,26.48336,7957
+Arak,,DZA,Algeria,3.74999,25.27999,423251
+I-n-Salah,,DZA,Algeria,2.46661,27.21664,49223
+El Goléa,El Golea,DZA,Algeria,2.88333,30.56662,32049
+Laghouat,,DZA,Algeria,2.88002,33.80999,113872
+Touggourt,,DZA,Algeria,6.05998,33.09998,133954
+Ouargla,,DZA,Algeria,5.34002,31.96997,176271
+Biskra,,DZA,Algeria,5.73003,34.85998,202103
+Djelfa,,DZA,Algeria,3.25002,34.67999,170901
+Sétif,Setif,DZA,Algeria,5.39997,36.18003,274744
+Batna,,DZA,Algeria,6.17,35.56996,280798
+Burgas,,BGR,Bulgaria,27.47464,42.5146,195966
+Vitsyebsk,,BLR,Belarus,30.18533,55.18871,342700
+Molepolole,,BWA,Botswana,25.51001,-24.39997,63248
+Myeik,,MMR,Myanmar,98.61149,12.45408,266720
+Palikir,,FSM,Federated States of Micronesia,158.14997,6.91664,4645
+Majuro,,MHL,Marshall Islands,171.38,7.103,25400
+Agana,,GUM,Guam,144.75002,13.47002,122411
+Arecibo,,PRI,Puerto Rico,-66.72999,18.44002,69307
+Funafuti,,TUV,Tuvalu,179.21665,-8.51665,4749
+Melekeok,,PLW,Palau,134.62655,7.4874,7026
+Bir Lehlou,,SAH,Western Sahara,-9.65252,26.11917,500
+Monaco,,MCO,Monaco,7.40691,43.73965,36371
+Tarawa,,KIR,Kiribati,173.01757,1.33819,28802
+Tasiilaq,,GRL,Greenland,-37.63374,65.60187,1829
+Moroni,,COM,Comoros,43.24024,-11.70416,128698
+Macau,,MAC,Macau S.A.R,113.54505,22.203,568700
+Andorra,,AND,Andorra,1.51649,42.5,53998
+Savissivik,,GRL,Greenland,-65.11248,76.01948,66
+Kangersuatsiaq,,GRL,Greenland,-55.54912,72.37964,200
+Uummannaq,,GRL,Greenland,-52.12293,70.67502,1299
+Santa Cruz de Tenerife,,ESP,Spain,-16.25,28.46998,336061
+Avarua,,COK,Cook Islands,-159.78544,-21.19623,5445
+Santa Cruz,,USA,United States of America,-122.02639,36.97195,148444
+Hualien,,TWN,Taiwan,121.60001,23.98374,350468
+New Taipei,,TWN,Taiwan,121.465,25.01278,3893740
+Tainan,,TWN,Taiwan,120.20004,23.0,1876312
+Taitung,,TWN,Taiwan,121.14004,22.75539,175000
+Palmerston North,,NZL,New Zealand,175.60721,-40.35269,82400
+Whanganui,,NZL,New Zealand,175.0393,-39.93263,43200
+Hastings,,NZL,New Zealand,176.8368,-39.6382,66100
+Gisborne,,NZL,New Zealand,178.01808,-38.66333,34300
+Rotorua,,NZL,New Zealand,176.24826,-38.13174,56200
+Taupo,,NZL,New Zealand,176.07705,-38.69301,22600
+Tauranga,,NZL,New Zealand,176.15363,-37.69642,121500
+Timaru,,NZL,New Zealand,171.24247,-44.39715,27200
+Nelson,,NZL,New Zealand,173.24745,-41.29259,60800
+Whangarei,,NZL,New Zealand,174.32297,-35.72557,52200
+Queenstown,,NZL,New Zealand,168.72508,-45.02267,16600
+Invercargill,,NZL,New Zealand,168.36501,-46.40944,49200
+San Bernardino,,USA,United States of America,-117.30198,34.12233,1745000
+Bridgeport,,USA,United States of America,-73.20191,41.18192,1018000
+Rochester,,USA,United States of America,-77.6219,43.17237,755000
+Manchester,,GBR,United Kingdom,-2.24993,53.50236,2230000
+Gujranwala,,PAK,Pakistan,74.18308,32.16237,1513000
+Incheon,,KOR,South Korea,126.64029,37.47809,2550000
+Benin City,,NGA,Nigeria,5.61806,6.34242,1190000
+Xiamen,,CHN,China,118.07807,24.45194,2519000
+Nanchong,,CHN,China,106.12805,30.78238,2174000
+Neijiang,,CHN,China,105.04807,29.58232,1466000
+Nanyang,,CHN,China,112.52807,33.00235,1944000
+Jinxi,,CHN,China,120.82803,40.75229,2426000
+Yantai,,CHN,China,121.39808,37.53235,2116000
+Zaozhuang,,CHN,China,117.56808,34.88195,2145000
+Suzhou,,CHN,China,120.61807,31.30242,1650000
+Xuzhou,,CHN,China,117.17807,34.28196,2091000
+Wuxi,,CHN,China,120.29804,31.58194,1749000
+Jilin,,CHN,China,126.5481,43.85192,2396000
+Chandigarh,,IND,India,76.77806,30.72194,979000
+Jammu,,IND,India,74.84479,32.71373,791000
+Sholapur,,IND,India,75.89806,17.67235,1057000
+Aurangabad,,IND,India,75.31836,19.89764,1113000
+Nasik,,IND,India,73.77804,20.00237,1473000
+Dispur,,IND,India,91.76664,26.14402,16140
+Jullundur,,IND,India,75.56707,31.33687,855000
+Allahabad,,IND,India,81.83806,25.45694,1201000
+Moradabad,,IND,India,78.75484,28.84374,787000
+Ghaziabad,,IND,India,77.40645,28.66233,1341000
+Agra,,IND,India,78.01308,27.17237,1592000
+Aligarh,,IND,India,78.05984,27.89416,805000
+Meerut,,IND,India,77.69805,29.00236,1398000
+Dhanbad,,IND,India,86.41804,23.80234,1246000
+Gwalior,,IND,India,78.17813,26.23193,978000
+Vadodara,,IND,India,73.17807,22.31197,1756000
+Rajkot,,IND,India,70.79806,22.31197,1260000
+Durazno,,URY,Uruguay,-56.51005,-33.41002,34037
+International Falls,,USA,United States of America,-93.41085,48.60113,15240
+St.  Paul,St. Paul,USA,United States of America,-93.08498,44.94399,734854
+Billings,,USA,United States of America,-108.54,45.7883,104552
+Great Falls,,USA,United States of America,-111.29999,47.50029,66558
+Missoula,,USA,United States of America,-113.99305,46.87224,72856
+Minot,,USA,United States of America,-101.29582,48.23249,39439
+Fargo,,USA,United States of America,-96.78943,46.87723,162842
+Hilo,,USA,United States of America,-155.09003,19.7,52391
+Olympia,,USA,United States of America,-122.89943,47.03804,156984
+Spokane,,USA,United States of America,-117.41995,47.67,347705
+Vancouver,,USA,United States of America,-122.63999,45.6303,525802
+Flagstaff,,USA,United States of America,-111.65051,35.1981,63993
+Tucson,,USA,United States of America,-110.89193,32.20694,823000
+Santa Barbara,,USA,United States of America,-119.71999,34.43499,181632
+Fresno,,USA,United States of America,-119.77298,36.74772,616353
+Eureka,,USA,United States of America,-124.1475,40.80222,42398
+Colorado Springs,,USA,United States of America,-104.79199,38.86296,493654
+Reno,,USA,United States of America,-119.82001,39.52998,328585
+Elko,,USA,United States of America,-115.76199,40.83251,19252
+Albuquerque,,USA,United States of America,-106.64133,35.10498,898642
+Salem,,USA,United States of America,-123.0239,44.92807,229010
+Casper,,USA,United States of America,-106.31249,42.86662,60791
+Topeka,,USA,United States of America,-95.66998,39.05,132091
+Kansas City,,USA,United States of America,-94.60604,39.10903,1469000
+Tulsa,,USA,United States of America,-95.93002,36.12,946962
+Sioux Falls,,USA,United States of America,-96.73,43.54999,155724
+Shreveport,,USA,United States of America,-93.77002,32.50002,248053
+Baton Rouge,,USA,United States of America,-91.14016,30.45795,422072
+Ft.  Worth,Ft. Worth,USA,United States of America,-97.34004,32.73998,1440454
+Corpus Christi,,USA,United States of America,-97.40189,27.74281,277454
+Austin,,USA,United States of America,-97.74472,30.2689,1161000
+Amarillo,,USA,United States of America,-101.83,35.22998,181766
+El Paso,,USA,United States of America,-106.51194,31.78193,753000
+Laredo,,USA,United States of America,-99.50722,27.50614,434768
+Mérida,Merida,VEN,Venezuela,-71.13001,8.39999,345489
+Burlington,,USA,United States of America,-73.21247,44.4758,93807
+Montgomery,,USA,United States of America,-86.27919,32.3616,198325
+Tallahassee,,USA,United States of America,-84.28003,30.44999,221222
+Orlando,,USA,United States of America,-81.38198,28.51192,1350000
+Jacksonville,,USA,United States of America,-81.67193,30.33197,988000
+Savannah,,USA,United States of America,-81.10999,32.02111,180187
+Columbia,,USA,United States of America,-80.89998,34.03997,398093
+Indianapolis,,USA,United States of America,-86.17199,39.75193,1436000
+Wilmington,,USA,United States of America,-77.94502,34.22552,161560
+Knoxville,,USA,United States of America,-83.92003,35.97001,655400
+Richmond,,USA,United States of America,-77.45193,37.55197,912000
+Charleston,,USA,United States of America,-81.63273,38.34974,123799
+Baltimore,,USA,United States of America,-76.62193,39.30194,2255000
+Syracuse,,USA,United States of America,-76.15001,43.04999,662577
+Puerto Ayacucho,,VEN,Venezuela,-67.62361,5.6639,52526
+Port-of-Spain,,TTO,Trinidad and Tobago,-61.51703,10.652,294934
+Augusta,,USA,United States of America,-69.77999,44.31056,24042
+Sault Ste. Marie,,USA,United States of America,-84.34528,46.49526,83805
+Atakpamé,Atakpame,TGO,Togo,1.12002,7.53004,80683
+Sousse,,TUN,Tunisia,10.62503,35.82999,327004
+Taizz,,YEM,Yemen,44.03747,13.6064,751000
+Sitka,,USA,United States of America,-135.32755,57.0604,8931
+Lviv,Lvov,UKR,Ukraine,24.03,49.83498,803880
+Odessa,,UKR,Ukraine,30.70806,46.49196,991000
+Zhytomyr,,UKR,Ukraine,28.66217,50.24558,282192
+Dnipro,,UKR,Ukraine,34.99808,48.48192,1050000
+Donetsk,,UKR,Ukraine,37.82803,48.00195,988000
+Kharkiv,,UKR,Ukraine,36.24808,50.00193,1461000
+Türkmenbaşy,Turkmenbasy,TKM,Turkmenistan,52.96968,40.02305,68292
+Bukhara,,UZB,Uzbekistan,64.43001,39.78001,319476
+Nukus,,UZB,Uzbekistan,59.61501,42.47,230006
+Türkmenabat,Turkmenabat,TKM,Turkmenistan,63.58004,39.11,234817
+Mary,,TKM,Turkmenistan,61.83332,37.60002,178708
+Andijan,Andijon,UZB,Uzbekistan,72.33997,40.79,650000
+Haiphong,,VNM,Vietnam,106.67815,20.83195,1969000
+Da Nang,,VNM,Vietnam,108.24997,16.06004,1000000
+Kabwe,,ZMB,Zambia,28.44998,-14.44001,188979
+Mufulira,,ZMB,Zambia,28.25997,-12.55,153624
+Kitwe,,ZMB,Zambia,28.22002,-12.81003,404901
+Livingstone,,ZMB,Zambia,25.86001,-17.86001,165480
+Chitungwiza,,ZWE,Zimbabwe,31.1,-18.0,340360
+Douala,,CMR,Cameroon,9.70805,4.06236,1906000
+Birmingham,,GBR,United Kingdom,-1.92194,52.47692,2285000
+Belfast,,GBR,United Kingdom,-5.96003,54.60001,450406
+İzmir,Izmir,TUR,Turkey,27.14985,38.4381,2587000
+Bursa,,TUR,Turkey,29.06805,40.20193,1492000
+Samsun,,TUR,Turkey,36.34366,41.28,609339
+Konya,,TUR,Turkey,32.47306,37.87696,919000
+Adana,,TUR,Turkey,35.31806,36.99694,1293000
+Gulu,,UGA,Uganda,32.28003,2.78,146858
+Kigali,,RWA,Rwanda,30.05859,-1.95164,860000
+Cottica,,SUR,Suriname,-54.23329,3.85001,29210
+Córdoba,Cordoba,ESP,Spain,-4.77,37.88,321376
+Niamey,Maradi,NER,Niger,7.0964,13.49164,232555
+Tahoua,,NER,Niger,5.25993,14.89998,115956
+Constanța,Constanta,ROU,Romania,28.60997,44.20266,303399
+Luleå,Lulea,SWE,Sweden,22.15838,65.59664,48638
+Sundsvall,,SWE,Sweden,17.31666,62.40005,73389
+Iași,Iasi,ROU,Romania,27.57495,47.16835,325914
+Surat Thani,,THA,Thailand,99.34013,9.1501,157627
+Chiang Mai,,THA,Thailand,98.98005,18.79997,397211
+Nakhon Ratchasima,,THA,Thailand,102.10001,15.00003,334984
+Mbabane,,SWZ,eSwatini,31.13333,-26.31665,90138
+Piura,,PER,Peru,-80.62997,-5.21003,396932
+Arequipa,,PER,Peru,-71.53196,-16.41805,815000
+Chimbote,,PER,Peru,-78.57,-9.07,349846
+Pucallpa,,PER,Peru,-74.535,-8.36891,310750
+Iquitos,,PER,Peru,-73.25001,-3.75002,458729
+Huancayo,,PER,Peru,-75.20002,-12.08,412733
+Ciudad del Este,,PRY,Paraguay,-54.61606,-25.5167,320872
+Ponta Delgada,,PRT,Portugal,-25.66658,37.7483,61526
+Vigo,,ESP,Spain,-8.73,42.22002,378952
+Bilbao,,ESP,Spain,-2.92999,43.24998,875552
+Kaolack,,SEN,Senegal,-16.10001,14.14997,277812
+Kaédi,Kaedi,SEN,Senegal,-13.49999,16.15001,21656
+Geneina,,SDN,Sudan,22.44001,13.45002,162981
+Medina,,SAU,Saudi Arabia,39.57806,24.50193,1010000
+Tabuk,,SAU,Saudi Arabia,36.55497,28.38384,547957
+Juba,,SSD,South Sudan,31.58003,4.82998,111975
+Malakal,,SSD,South Sudan,31.65599,9.5369,160765
+Omdurman,,SDN,Sudan,32.48002,15.61668,2395159
+Al-Ubayyid,El Obeid,SDN,Sudan,30.2167,13.18329,393311
+The Hague,,NLD,Netherlands,4.26996,52.08004,1406000
+Kristiansand,,NOR,Norway,8.00002,58.16664,63814
+Ljubljana,,SVN,Slovenia,14.51497,46.05529,314807
+Bratislava,,SVK,Slovakia,17.11698,48.15002,423737
+Hammerfest,,NOR,Norway,23.688,70.66128,10000
+Doha,,QAT,Qatar,51.53297,25.28656,1450000
+Quetta,,PAK,Pakistan,67.02305,30.22195,768000
+Larkana,,PAK,Pakistan,68.20678,27.56177,364033
+Springbok,,ZAF,South Africa,17.88329,-29.66673,10438
+Upington,,ZAF,South Africa,21.23001,-28.46003,71373
+Worcester,,ZAF,South Africa,19.43994,-33.64003,127597
+George,,ZAF,South Africa,22.45004,-33.95003,174582
+Tete,,MOZ,Mozambique,33.58001,-16.17003,129316
+Pemba,,MOZ,Mozambique,40.53235,-12.98305,110643
+Nampula,,MOZ,Mozambique,39.29304,-15.13604,388526
+Welkom,,ZAF,South Africa,26.72999,-27.96999,431944
+Xai-Xai,,MOZ,Mozambique,33.64,-25.03999,128805
+Goroka,,PNG,Papua New Guinea,145.38548,-6.08331,39699
+Mt.  Hagen,Mt. Hagen,PNG,Papua New Guinea,144.21682,-5.86322,59064
+Rabaul,,PNG,Papua New Guinea,152.14343,-4.20549,8074
+Lae,,PNG,Papua New Guinea,146.99004,-6.73299,131052
+David,,PAN,Panama,-82.43332,8.43332,110037
+Oujda,,MAR,Morocco,-1.90997,34.69001,409391
+Safi,,MAR,Morocco,-9.23999,32.31998,353476
+Podgorica,,MNE,Montenegro,19.26631,42.46597,145850
+Quelimane,,MOZ,Mozambique,36.88999,-17.88001,188964
+East London,,ZAF,South Africa,27.87002,-32.97004,338627
+Middelburg,,ZAF,South Africa,25.00999,-31.5,18164
+Nalchik,Naltchik,RUS,Russia,43.61795,43.49811,307866
+Stavropol,,RUS,Russia,41.98001,45.05,363064
+Ugolnye Kopi,,RUS,Russia,177.7,64.7333,3367
+Kaliningrad,,RUS,Russia,20.49734,54.70001,434954
+Pskov,,RUS,Russia,28.32994,57.83,201990
+Bryansk,,RUS,Russia,34.42998,53.25999,427236
+Smolensk,,RUS,Russia,32.04734,54.78269,320991
+Petrozavodsk,,RUS,Russia,34.28002,61.84998,265025
+Tver,,RUS,Russia,35.88999,56.85998,400212
+Vologda,,RUS,Russia,39.91998,59.20999,294889
+Yaroslavl,,RUS,Russia,39.87001,57.61998,606730
+Rostov,,RUS,Russia,39.71071,47.23659,1052000
+Sochi,,RUS,Russia,39.72997,43.59001,327608
+Krasnodar,,RUS,Russia,39.00004,45.01998,649851
+Penza,,RUS,Russia,44.99998,53.18002,512602
+Ryazan,,RUS,Russia,39.71999,54.61996,520173
+Voronezh,,RUS,Russia,39.26805,51.73193,844000
+Magnitogorsk,,RUS,Russia,58.98001,53.42269,413351
+Chelyabinsk,,RUS,Russia,61.43672,55.15694,1091000
+Vorkuta,,RUS,Russia,64.00998,67.5,80039
+Kirov,,RUS,Russia,49.66998,58.59005,457437
+Nizhny Tagil,,RUS,Russia,59.97498,57.92002,381116
+Astrakhan,,RUS,Russia,48.05499,46.34866,502533
+Orenburg,,RUS,Russia,55.11001,51.77998,550204
+Saratov,,RUS,Russia,46.02805,51.58194,843000
+Ulyanovsk,,RUS,Russia,48.41001,54.32998,640680
+Omsk,,RUS,Russia,73.39801,54.99193,1135000
+Tyumen,,RUS,Russia,65.52999,57.14001,519119
+Novokuznetsk,,RUS,Russia,87.11498,53.75001,539616
+Kemerovo,,RUS,Russia,86.08998,55.33997,477090
+Grozny,Groznyy,RUS,Russia,45.6987,43.31869,226100
+Kandy,,LKA,Sri Lanka,80.67,7.27998,111701
+Sri Jayawardenepura Kotte,Sri Jawewardenepura Kotte,LKA,Sri Lanka,79.94999,6.9,115826
+Daejeon,,KOR,South Korea,127.42308,36.33749,1468000
+Gwangju,,KOR,South Korea,126.90849,35.17291,1440000
+Busan,,KOR,South Korea,129.0081,35.097,3480000
+Zamboanga,,PHL,Philippines,122.07809,6.92192,773000
+Laoag,,PHL,Philippines,120.59361,18.19885,207048
+Baguio,Baguio City,PHL,Philippines,120.56994,16.42999,447824
+General Santos,,PHL,Philippines,125.17473,6.11083,950530
+Ust-Ilimsk,Ust-Ulimsk,RUS,Russia,102.63331,57.98996,100271
+Angarsk,,RUS,Russia,103.92,52.56001,243158
+Abakan,,RUS,Russia,91.445,53.70369,167289
+Norilsk,,RUS,Russia,88.22499,69.34002,165873
+Khatanga,,RUS,Russia,102.465,72.04114,3205
+Kyzyl,,RUS,Russia,94.38307,51.7067,108240
+Ulan-Ude,Ulan Ude,RUS,Russia,107.625,51.82499,360278
+Blagoveshchensk,,RUS,Russia,127.53334,50.26661,221296
+Bukachacha,,RUS,Russia,116.91663,52.98334,3372
+Dalnegorsk,,RUS,Russia,135.51725,44.53722,8123
+Ambarchik,,RUS,Russia,162.3336,69.65101,0
+Batagay,,RUS,Russia,134.63503,67.65599,4266
+Chokurdakh,,RUS,Russia,147.89458,70.61831,2506
+Ust-Nera,Ust Nera,RUS,Russia,143.19998,64.56659,9148
+Lensk,,RUS,Russia,114.94703,60.72527,25589
+Aldan,,RUS,Russia,125.38939,58.603,24426
+Mirny,Mirnyy,RUS,Russia,113.96135,62.54002,40308
+Zhigansk,,RUS,Russia,123.37112,66.76971,3237
+Okhotsk,,RUS,Russia,143.21704,59.383,5570
+Khabarovsk,,RUS,Russia,135.12001,48.45499,579000
+Okha,,RUS,Russia,142.94785,53.5739,26560
+Yuzhno Sakhalinsk,,RUS,Russia,142.74001,46.96497,176484
+Mexicali,,MEX,Mexico,-115.48196,32.65193,885000
+La Paz,,MEX,Mexico,-110.32,24.13996,189767
+Torreón,Torreon,MEX,Mexico,-103.42195,25.572,1144000
+Culiacán,Culiacan,MEX,Mexico,-107.38191,24.83194,809000
+Nogales,,MEX,Mexico,-110.945,31.305,178097
+Hermosillo,,MEX,Mexico,-110.95406,29.09888,595811
+Guaymas,,MEX,Mexico,-110.88999,27.93001,103449
+San Luis Potosí,San Luis Potosi,MEX,Mexico,-101.00194,22.17192,992000
+Matamoros,,MEX,Mexico,-97.5,25.87998,538785
+Nuevo Laredo,,MEX,Mexico,-99.55001,27.49999,349550
+Colima,,MEX,Mexico,-103.72001,19.22997,223287
+Campeche,,MEX,Mexico,-90.49999,19.82999,205212
+Oaxaca,,MEX,Mexico,-96.66995,17.08269,530728
+León,Leon,MEX,Mexico,-101.70198,21.15193,1488000
+Maiduguri,,NGA,Nigeria,13.15807,11.85191,896000
+Port Harcourt,,NGA,Nigeria,7.00805,4.81195,1020000
+Makurdi,,NGA,Nigeria,8.53001,7.72998,292645
+Ibadan,,NGA,Nigeria,3.92804,7.38197,2628000
+Ogbomosho,,NGA,Nigeria,4.23804,8.13195,951000
+Warri,,NGA,Nigeria,5.76,5.51996,830106
+Kaduna,,NGA,Nigeria,7.43806,10.52196,1442000
+Gdańsk,Gdansk,POL,Poland,18.64004,54.35997,740000
+Kraków,Krakow,POL,Poland,19.95807,50.06193,756000
+Dalandzadgad,,MNG,Mongolia,104.44028,43.58355,15093
+Wonsan,,PRK,North Korea,127.43082,39.16049,329207
+Sinuiju,,PRK,North Korea,124.42128,40.08586,288112
+Dund-Us,,MNG,Mongolia,91.63326,48.01664,30500
+Choibalsan,Choybalsan,MNG,Mongolia,114.50602,48.06659,33376
+Lüderitz,Luderitz,NAM,Namibia,15.15943,-26.648,15137
+Walvis Bay,,NAM,Namibia,14.50531,-22.95753,52058
+Mwanza,,TZA,Tanzania,32.93002,-2.52001,493944
+Morogoro,,TZA,Tanzania,37.66002,-6.82001,250902
+Dodoma,,TZA,Tanzania,35.75,-6.18331,218269
+Arusha,,TZA,Tanzania,36.67,-3.36002,341136
+Bern,,CHE,Switzerland,7.46698,46.91668,275329
+Malmö,Malmo,SWE,Sweden,13.0333,55.58334,269349
+Laayoune,,MAR,Morocco,-13.20001,27.14998,188084
+Ternate,,IDN,Indonesia,127.36302,0.79296,187521
+Ambon,,IDN,Indonesia,128.20002,-3.71669,355596
+Raba,,IDN,Indonesia,118.76664,-8.44999,106101
+Jayapura,,IDN,Indonesia,140.69998,-2.53299,169341
+Florence,,ITA,Italy,11.25,43.78,1500000
+Catania,,ITA,Italy,15.08,37.49997,674542
+Pristina,,KOS,Kosovo,21.16598,42.66671,465186
+Meru,,KEN,Kenya,37.64002,0.05998,47226
+Eldoret,,KEN,Kenya,35.26998,0.52001,353381
+Banda Aceh,,IDN,Indonesia,95.32001,5.54998,513698
+George Town,,MYS,Malaysia,100.32937,5.41361,2500000
+Zhangye,,CHN,China,100.45003,38.92999,230728
+Wuwei,,CHN,China,102.64101,37.92801,493092
+Dunhuang,,CHN,China,94.66201,40.14268,140094
+Tianshui,,CHN,China,105.91804,34.60196,1225000
+Dulan,,CHN,China,98.2666,36.16659,100
+Golmud,,CHN,China,94.88335,36.41663,107092
+Yulin,,CHN,China,110.14806,22.63192,1127000
+Bose,,CHN,China,106.61333,23.89972,175282
+Wuzhou,,CHN,China,111.32002,23.48003,442315
+Liupanshui,,CHN,China,104.83139,26.59638,1221000
+Quanzhou,,CHN,China,118.57804,24.90196,1463000
+Hefei,,CHN,China,117.27807,31.85198,2035000
+Suzhou,,CHN,China,116.97694,33.63806,1964000
+Zhanjiang,,CHN,China,110.37808,21.20193,1590000
+Shaoguan,,CHN,China,113.57998,24.79997,720266
+Balikpapan,,IDN,Indonesia,116.83002,-1.25002,445905
+Kuching,,MYS,Malaysia,110.33,1.52997,570407
+Antsiranana,,MDG,Madagascar,49.31153,-12.2765,82937
+Fianarantsoa,,MDG,Madagascar,47.08326,-21.43333,184184
+Mahajanga,,MDG,Madagascar,46.34502,-15.67001,154657
+Toliara,,MDG,Madagascar,43.68998,-23.35683,115319
+Surakarta,,IDN,Indonesia,110.82501,-7.56498,555308
+Bandar Lampung,,IDN,Indonesia,105.26805,-5.42807,865000
+Tanjung Pandan,Tanjungpandan,IDN,Indonesia,107.65001,-2.75003,62374
+Malang,,IDN,Indonesia,112.60807,-7.97805,805000
+Kupang,,IDN,Indonesia,123.58299,-10.17867,282396
+Parepare,,IDN,Indonesia,119.63331,-4.01667,87776
+Cuenca,,ECU,Ecuador,-78.99999,-2.89999,286878
+Santa Cruz,,ECU,Ecuador,-90.35,-0.53331,11262
+Limón,Puerto Limon,CRI,Costa Rica,-83.03334,10.00002,85001
+Santiago de Cuba,,CUB,Cuba,-75.82133,20.02502,555865
+Santiago,,DOM,Dominican Republic,-70.67001,19.50001,1550753
+Manizales,,COL,Colombia,-75.52,5.05999,375848
+Pasto,,COL,Colombia,-77.28111,1.21361,382236
+Barranquilla,,COL,Colombia,-74.80191,10.96194,1798000
+Roseau,,DMA,Dominica,-61.38701,15.30102,23336
+Mbandaka,,COD,Congo (Kinshasa),18.26001,0.04004,274996
+Moundou,,TCD,Chad,16.09002,8.54998,156705
+Suez,,EGY,Egypt,32.54994,30.00498,508335
+Bur Said,,EGY,Egypt,32.29001,31.25999,623864
+El Faiyum,,EGY,Egypt,30.83997,29.31003,316772
+Aswan,,EGY,Egypt,32.89891,24.08751,313442
+Asyut,,EGY,Egypt,31.17995,27.18998,420585
+Kisangani,,COD,Congo (Kinshasa),25.22,0.52001,578470
+Assab,,ERI,Eritrea,42.72999,13.01002,105496
+Djibouti,,DJI,Djibouti,43.148,11.59502,923000
+Dresden,,DEU,Germany,13.75,51.04997,617515
+Xigaze,,CHN,China,88.88335,29.25001,80000
+Shache,,CHN,China,77.25,38.42614,851374
+Yining,,CHN,China,81.35001,43.90002,542507
+Altay,,CHN,China,88.11663,47.8666,142000
+Putrajaya,,MYS,Malaysia,101.70195,2.91402,67964
+Shizuishan,,CHN,China,106.76903,39.23328,136570
+Yulin,,CHN,China,109.73329,38.28331,155960
+Ankang,,CHN,China,109.02,32.67998,1100000
+Houma,,CHN,China,111.21,35.61998,102400
+Yueyang,,CHN,China,113.09807,29.382,826000
+Hengyang,,CHN,China,112.58807,26.88197,1016000
+Mianyang,,CHN,China,104.76803,31.47192,1396000
+Xichang,,CHN,China,102.3,27.88002,379993
+Baoshan,,CHN,China,99.15001,25.11998,1000000
+Gejiu,,CHN,China,103.15008,23.37998,149105
+Shijiazhuang,,CHN,China,114.47803,38.05196,2417000
+Handan,,CHN,China,114.47803,36.58192,1631000
+Anshan,,CHN,China,122.93809,41.11697,1639000
+Dalian,,CHN,China,121.62789,38.92478,3167000
+Qingdao,,CHN,China,120.32806,36.09193,2866000
+Linyi,,CHN,China,118.32803,35.08194,2082000
+Huaiyin,,CHN,China,119.02804,33.58195,1264000
+Wenzhou,,CHN,China,120.64815,28.02193,2350000
+Ningbo,,CHN,China,121.54809,29.88192,1923000
+Fukuoka,,JPN,Japan,130.40807,33.59696,2792000
+Miyazaki,,JPN,Japan,131.41838,31.91824,324384
+Naha,,JPN,Japan,127.67297,26.20717,905238
+Kōchi,Kochi,JPN,Japan,133.53752,33.56243,335570
+Gorontalo,,IDN,Indonesia,123.07005,0.54998,365497
+Tongliao,,CHN,China,122.26805,43.6219,884000
+Hohhot,,CHN,China,111.65805,40.82192,1726000
+Chifeng,,CHN,China,118.94804,42.27196,1277000
+Ulan Hot,Ulanhot,CHN,China,122.08003,46.08002,241894
+Hailar,,CHN,China,119.70002,49.19998,231171
+Jiamusi,,CHN,China,130.34807,46.83197,1020000
+Bei'an,Beian,CHN,China,126.48204,48.239,154936
+Daqing,,CHN,China,124.99806,46.5819,1693000
+Jixi,,CHN,China,130.96809,45.30191,965000
+Nagoya,,JPN,Japan,136.91305,35.15694,3230000
+Nagano,,JPN,Japan,138.17001,36.65,594311
+Kushiro,,JPN,Japan,144.37469,42.97496,198566
+Hakodate,,JPN,Japan,140.73998,41.79498,302984
+Kyoto,,JPN,Japan,135.74805,35.03194,1805000
+Sendai,,JPN,Japan,141.01977,38.28905,2250000
+Sakata,,JPN,Japan,139.85006,38.92004,100446
+Bandundu,,COD,Congo (Kinshasa),17.37996,-3.30999,118211
+Kananga,,COD,Congo (Kinshasa),22.39807,-5.8881,765000
+Kasongo,,COD,Congo (Kinshasa),26.66002,-4.45003,63000
+Mbuji-Mayi,,COD,Congo (Kinshasa),23.59805,-6.14808,1295000
+Kalemie,,COD,Congo (Kinshasa),29.20002,-5.9333,206257
+Butembo,,COD,Congo (Kinshasa),29.28001,0.13,286403
+Goma,,COD,Congo (Kinshasa),29.22179,-1.6788,144124
+Mzuzu,,MWI,Malawi,34.01998,-11.45999,110201
+Blantyre,,MWI,Malawi,34.98995,-15.79001,584877
+Quetzaltenango,,GTM,Guatemala,-91.52001,14.82996,575263
+Banjul,,GMB,The Gambia,-16.5917,13.45388,43094
+Faridabad,,IND,India,77.31472,28.43528,1394000
+Srinagar,,IND,India,74.81306,34.10192,1140000
+Vijayawada,,IND,India,80.62806,16.52191,1137000
+Thiruvananthapuram,,IND,India,76.94808,8.50193,954000
+Kochi,,IND,India,76.22197,10.01695,1519000
+Cuttack,,IND,India,85.88994,20.47,580000
+Hubballi,,IND,India,75.12307,15.36192,890000
+Mangaluru,,IND,India,74.84999,12.90002,776632
+Mysuru,,IND,India,76.65807,12.31193,887000
+Kalaburagi,,IND,India,76.82,17.34996,483615
+Kolhapur,,IND,India,74.22001,16.7,750000
+Nanded,,IND,India,77.30003,19.16998,623708
+Akola,,IND,India,77.01002,20.70999,503502
+Guwahati,,IND,India,91.76805,26.16196,983000
+Kayes,,COG,Congo (Brazzaville),13.28001,-4.18002,62521
+Franceville,,GAB,Gabon,13.58329,-1.6333,42967
+Bordeaux,,FRA,France,-0.59696,44.85196,803000
+Marseille,,FRA,France,5.37306,43.29192,1400000
+Le Havre,,FRA,France,0.10497,49.50497,242124
+Gao,,MLI,Mali,-0.05001,16.26659,116967
+Coihaique,,CHL,Chile,-72.07,-45.57,45787
+Arica,,CHL,Chile,-70.28998,-18.50002,185999
+Copiapó,Copiapo,CHL,Chile,-70.33998,-27.36,129280
+La Serena,,CHL,Chile,-71.24998,-29.9,154521
+Los Angeles,,CHL,Chile,-72.35999,-37.46,145239
+Narsarsuaq,,GRL,Greenland,-45.41662,61.16659,145
+Sisimiut,,GRL,Greenland,-53.66661,66.95001,5227
+Upernavik,,GRL,Greenland,-56.14167,72.70937,1129
+Qaanaaq,,GRL,Greenland,-69.33224,77.48347,616
+Nouadhibou,,MRT,Mauritania,-17.05602,20.9,86738
+Kayes,,MLI,Mali,-11.44001,14.44998,77207
+Ayoun el Atrous,,MRT,Mauritania,-9.61666,16.66659,1423
+Ségou,Segou,MLI,Mali,-6.26002,13.43999,122952
+Skopje,,MKD,North Macedonia,21.43346,42.00001,494087
+Al Jawf,,LBY,Libya,23.28999,24.19998,24132
+Tmassa,Tmassah,LBY,Libya,15.80001,26.36664,500
+Misrata,Misratah,LBY,Libya,15.1,32.37997,386120
+Zuwara,Zuwarah,LBY,Libya,12.07915,32.93441,180310
+Kirkuk,,IRQ,Iraq,44.39227,35.47224,601433
+Mosul,,IRQ,Iraq,43.14306,36.34695,1316000
+Najaf,An Najaf,IRQ,Iraq,44.33537,32.00033,665552
+Bahir Dar,,ETH,Ethiopia,37.38329,11.60005,206748
+Mekele,,ETH,Ethiopia,39.46998,13.49999,95856
+Dire Dawa,,ETH,Ethiopia,41.86002,9.59,252279
+Rovaniemi,,FIN,Finland,25.71594,66.50003,34781
+Vaasa,,FIN,Finland,21.60001,63.09998,57014
+Tampere,,FIN,Finland,23.75001,61.50001,259279
+Aqtobe,,KAZ,Kazakhstan,57.16999,50.28002,262457
+Rudniy,Rudny,KAZ,Kazakhstan,63.13004,52.9527,124000
+Qyzylorda,,KAZ,Kazakhstan,65.46499,44.80002,300000
+Atyrau,,KAZ,Kazakhstan,51.92002,47.11269,182753
+Ekibastuz,,KAZ,Kazakhstan,75.31994,51.72998,127868
+Pavlodar,,KAZ,Kazakhstan,76.95002,52.3,329002
+Semey,,KAZ,Kazakhstan,80.27504,50.435,311353
+Oskemen,,KAZ,Kazakhstan,82.61495,49.99003,319067
+Yazd,,IRN,Iran,54.37,31.92005,477905
+Ahvaz,,IRN,Iran,48.71807,31.28194,996000
+Basra,,IRQ,Iraq,47.81161,30.51547,870000
+Bandar-e-Abbas,,IRN,Iran,56.27214,27.20406,461499
+Hamadan,,IRN,Iran,48.51501,34.79603,528256
+Tabriz,,IRN,Iran,46.2993,38.08824,1413000
+Ludhiana,,IND,India,75.87031,30.92971,1649000
+Kota,,IND,India,75.83305,25.18194,827000
+Jodhpur,,IND,India,73.01483,26.29371,995000
+Shymkent,,KAZ,Kazakhstan,69.59502,42.32001,465392
+Taraz,,KAZ,Kazakhstan,71.36499,42.89998,358153
+Lucknow,,IND,India,80.91305,26.85699,2695000
+Saharanpur,,IND,India,77.55004,29.97002,484873
+Ranchi,,IND,India,85.32808,23.37195,1044000
+Bhagalpur,,IND,India,86.98,25.23,361548
+Raipur,,IND,India,81.63306,21.23694,875000
+Jabalpur,,IND,India,79.95311,23.177,1285000
+Indore,,IND,India,75.86308,22.71701,2026000
+Puducherry,,IND,India,79.83,11.93499,227411
+Salem,,IND,India,78.17813,11.67194,873000
+Tiruchirappalli,,IND,India,78.68802,10.81194,951000
+Pointe-Noire,,COG,Congo (Brazzaville),11.88004,-4.77001,659084
+Kankan,,GIN,Guinea,-9.31001,10.39,114009
+Nzérékoré,Nzerekore,GIN,Guinea,-8.82999,7.76,168121
+Bouaké,Bouake,CIV,Ivory Coast,-5.03001,7.68998,567481
+St.-Denis,,FRA,France,55.44808,-20.87889,190047
+Rio Branco,,BRA,Brazil,-67.80001,-9.96659,257642
+São Luís,Sao Luis,BRA,Brazil,-44.26794,-2.51404,1038000
+Porto Velho,,BRA,Brazil,-63.90001,-8.75002,306180
+Alvorada,,BRA,Brazil,-49.082,-12.47,10232
+Corumbá,Corumba,BRA,Brazil,-57.65001,-19.01601,96520
+Belo Horizonte,,BRA,Brazil,-43.91695,-19.91308,5575000
+Montes Claros,,BRA,Brazil,-43.86002,-16.72003,332379
+Uberlândia,Uberlandia,BRA,Brazil,-48.27998,-18.9,563536
+Colíder,Colider,BRA,Brazil,-55.45058,-10.81729,27139
+Alta Floresta,,BRA,Brazil,-55.90998,-9.90003,40466
+Cuiabá,Cuiaba,BRA,Brazil,-56.08693,-15.56766,806000
+Pelotas,,BRA,Brazil,-52.33002,-31.75001,320674
+Caxias do Sul,,BRA,Brazil,-51.17004,-29.17999,381270
+Ponta Grossa,,BRA,Brazil,-50.16005,-25.09001,292177
+Teresina,,BRA,Brazil,-42.78196,-5.09305,907000
+Maceió,Maceio,BRA,Brazil,-35.73192,-9.61805,1186000
+Vitória da Conquista,Vitoria da Conquista,BRA,Brazil,-40.84,-14.85001,308204
+Barreiras,,BRA,Brazil,-45.0,-12.14,158292
+Vila Velha,,BRA,Brazil,-40.31799,-20.36761,1209091
+Natal,,BRA,Brazil,-35.24195,-5.77808,1088000
+Thompson,,CAN,Canada,-97.86662,55.74994,13727
+Brandon,,CAN,Canada,-99.94998,49.83328,28418
+Fort Smith,,CAN,Canada,-111.88334,60.00002,518
+Fort McMurray,,CAN,Canada,-111.38331,56.73332,21863
+Peace River,,CAN,Canada,-117.28329,56.23332,5340
+Fort St. John,,CAN,Canada,-120.83328,56.24999,18776
+Iqaluit,,CAN,Canada,-68.50019,63.75046,6124
+Cambridge Bay,,CAN,Canada,-105.03332,69.11696,1477
+Kugluktuk,,CAN,Canada,-115.12535,67.79866,1302
+Chesterfield Inlet,,CAN,Canada,-90.70008,63.33829,374
+Arviat,,CAN,Canada,-94.05861,61.10859,1868
+Taloyoak,,CAN,Canada,-93.53332,69.53331,774
+Igloolik,,CAN,Canada,-81.79359,69.25653,1612
+Dawson City,,CAN,Canada,-139.41667,64.06664,1319
+Timmins,,CAN,Canada,-81.33331,48.46659,34974
+North Bay,,CAN,Canada,-79.44999,46.3,50170
+Kuujjuarapik,,CAN,Canada,-77.76583,55.28149,1243
+Kuujjuaq,,CAN,Canada,-68.4,58.10001,1273
+Sydney,,CAN,Canada,-60.17998,46.06612,37538
+Labrador City,,CAN,Canada,-66.91587,52.94143,10313
+Ebolowa,,CMR,Cameroon,11.15001,2.90002,87875
+Bambari,,CAF,Central African Republic,20.6672,5.76196,62098
+Venice,,ITA,Italy,12.335,45.43866,270816
+El Calafate,,ARG,Argentina,-72.30002,-50.33332,8000
+San Juan,,ARG,Argentina,-68.51999,-31.55003,447048
+Rawson,,ARG,Argentina,-65.09999,-43.30001,26335
+Neuquén,Neuquen,ARG,Argentina,-68.05999,-38.95004,242092
+Trinidad,,BOL,Bolivia,-64.89998,-14.83337,84259
+Santa Rosa,,ARG,Argentina,-64.29999,-36.62,111424
+Bariloche,San Carlos de Bariloche,ARG,Argentina,-71.3,-41.14996,95394
+Salta,,ARG,Argentina,-65.41664,-24.78336,512686
+Tucumán,Tucuman,ARG,Argentina,-65.21857,-26.81405,830000
+Formosa,,ARG,Argentina,-58.18282,-26.17283,221383
+Santa Fe,,ARG,Argentina,-60.69,-31.62387,489505
+Rosario,,ARG,Argentina,-60.66825,-32.94918,1203000
+Campinas,,BRA,Brazil,-47.10198,-22.89807,2791000
+Sorocaba,,BRA,Brazil,-47.46998,-23.49,563281
+Ribeirão Preto,Ribeirao Preto,BRA,Brazil,-47.82999,-21.17004,551267
+Petrolina,,BRA,Brazil,-40.50997,-9.38001,260985
+Bamenda,,CMR,Cameroon,10.15002,5.95998,445299
+Garoua,,CMR,Cameroon,13.39002,9.30001,436899
+Herat,,AFG,Afghanistan,62.16999,34.33001,481009
+Mazar-i-Sharif,Mazar-e Sharif,AFG,Afghanistan,67.10003,36.69999,458151
+Battambang,,KHM,Cambodia,103.20005,13.10001,154773
+Siem Reap,,KHM,Cambodia,103.85003,13.36664,109398
+Malanje,,AGO,Angola,16.34003,-9.54,125856
+Benguela,,AGO,Angola,13.40723,-12.57827,151226
+Lubango,,AGO,Angola,13.49002,-14.91001,125632
+Moçâmedes,Namibe,AGO,Angola,12.16002,-15.19004,132900
+Tarija,,BOL,Bolivia,-64.74999,-21.51668,159269
+Bridgetown,,BRB,Barbados,-59.61653,13.102,191152
+Annaba,,DZA,Algeria,7.75998,36.92001,503524
+Parakou,,BEN,Benin,2.62004,9.34001,188853
+Porto-Novo,,BEN,Benin,2.61663,6.48331,300000
+Constantine,,DZA,Algeria,6.59995,36.35999,605179
+Brest,,BLR,Belarus,23.69999,52.09998,300715
+Khulna,,BGD,Bangladesh,89.55805,22.84193,1553000
+Francistown,,BWA,Botswana,27.50002,-21.17004,89979
+Mahalapye,,BWA,Botswana,26.82001,-23.1,50744
+Serowe,,BWA,Botswana,26.71004,-22.39002,48573
+Katherine,,AUS,Australia,132.26659,-14.46663,10141
+Busselton,,AUS,Australia,115.34866,-33.65641,10214
+Mandurah,,AUS,Australia,115.74706,-32.52348,73356
+Broome,,AUS,Australia,122.23077,-17.96177,13218
+Kalgoorlie,,AUS,Australia,121.46002,-30.7354,36852
+Albany,,AUS,Australia,117.8916,-35.01695,26445
+Port Hedland,,AUS,Australia,118.60603,-20.3104,14288
+Karratha,,AUS,Australia,116.87001,-20.73038,16796
+Geraldton,,AUS,Australia,114.59997,-28.76663,27258
+Griffith,,AUS,Australia,146.04002,-34.29001,15455
+Orange,,AUS,Australia,149.09998,-33.28,39329
+Dubbo,,AUS,Australia,148.59733,-32.25996,31574
+Armidale,,AUS,Australia,151.66748,-30.51231,22673
+Broken Hill,,AUS,Australia,141.43311,-31.94995,17395
+Port Lincoln,,AUS,Australia,135.86658,-34.73324,13630
+Whyalla,,AUS,Australia,137.56141,-33.02503,22559
+Portland,,AUS,Australia,141.59,-38.34,11808
+Bendigo,,AUS,Australia,144.28002,-36.75999,81657
+Wangaratta,,AUS,Australia,146.3,-36.36002,14022
+Windorah,,AUS,Australia,142.6502,-25.43324,158
+Mount Isa,,AUS,Australia,139.49003,-20.72387,33200
+Rockhampton,,AUS,Australia,150.52,-23.36391,65850
+Cairns,,AUS,Australia,145.76333,-16.88784,154225
+Gold Coast,,AUS,Australia,153.44825,-28.0815,527660
+Devonport,,AUS,Australia,146.3311,-41.19267,19317
+Bobo Dioulasso,,BFA,Burkina Faso,-4.28998,11.17998,360106
+Rajshahi,,BGD,Bangladesh,88.60307,24.37693,810000
+Mandalay,,MMR,Myanmar,96.08308,21.97193,1300000
+Sittwe,,MMR,Myanmar,92.88,20.14,179032
+Bujumbura,,BDI,Burundi,29.36001,-3.37609,331700
+Pago Pago,,ASM,American Samoa,-170.70665,-14.27661,12576
+Kingstown,,VCT,Saint Vincent and the Grenadines,-61.21206,13.14828,49485
+Castries,,LCA,Saint Lucia,-61.00001,14.00197,37963
+Basseterre,,KNA,Saint Kitts and Nevis,-62.71701,17.30203,21887
+Las Palmas,,ESP,Spain,-15.43,28.09998,378495
+Berbera,,SOL,Somaliland,45.01642,10.43555,242344
+Port Louis,,MUS,Mauritius,57.49999,-20.16664,595491
+Gaza City,Gaza,PSX,Palestine,34.44502,31.53,505700
+Saint George's,,GRD,Grenada,-61.74164,12.05263,33734
+Papeete,,PYF,French Polynesia,-149.56667,-17.53336,131695
+Manama,,BHR,Bahrain,50.58305,26.23614,563920
+Freeport,,BHS,The Bahamas,-78.70001,26.53328,25383
+Saint John's,,ATG,Antigua and Barbuda,-61.85003,17.11804,35499
+Magong,,TWN,Taiwan,119.58333,23.56667,56435
+Taichung,,TWN,Taiwan,120.68167,24.15208,2629323
+Napier,,NZL,New Zealand,176.92645,-39.49,57800
+Manukau,,NZL,New Zealand,174.88497,-36.99997,375600
+Hamilton,,NZL,New Zealand,175.28958,-37.77827,148200
+Blenheim,,NZL,New Zealand,173.95496,-41.51352,30300
+Dunedin,,NZL,New Zealand,170.49102,-45.88542,117700
+Leh,,IND,India,77.57229,34.16156,30870
+Amaravati,,IND,India,80.52432,16.53366,5800000
+Kozhikode,,IND,India,75.76804,11.25238,953000
+Bhubaneswar,Bhubaneshwar,IND,India,85.82542,20.27237,844000
+Jamshedpur,,IND,India,86.19557,22.78948,1300000
+Montevideo,,URY,Uruguay,-56.173,-34.8561,1513000
+Helena,,USA,United States of America,-112.03529,46.59275,38725
+Bismarck,,USA,United States of America,-100.78332,46.80832,63871
+Boise,,USA,United States of America,-116.22749,43.60859,338071
+San Jose,,USA,United States of America,-121.85193,37.30193,1668000
+Sacramento,,USA,United States of America,-121.47198,38.57697,1604000
+Las Vegas,,USA,United States of America,-115.22195,36.21194,1823000
+Santa Fe,,USA,United States of America,-105.93724,35.68693,92681
+Portland,,USA,United States of America,-122.68194,45.52197,1875000
+Salt Lake City,,USA,United States of America,-111.932,40.77696,966000
+Cheyenne,,USA,United States of America,-104.81971,41.14001,72927
+Des Moines,,USA,United States of America,-93.61998,41.57998,380655
+Omaha,,USA,United States of America,-96.00999,41.24,877110
+Oklahoma City,,USA,United States of America,-97.52063,35.47199,788000
+Pierre,,USA,United States of America,-100.35055,44.36834,13879
+San Antonio,,USA,United States of America,-98.50925,29.48928,1473000
+San Cristóbal,San Cristobal,VEN,Venezuela,-72.24997,7.77,438798
+Valencia,,VEN,Venezuela,-67.98197,10.23193,1770000
+Jackson,,USA,United States of America,-90.185,32.29881,250902
+Raleigh,,USA,United States of America,-78.64469,35.81878,1163515
+Cleveland,,USA,United States of America,-81.69694,41.47193,1890000
+Cincinnati,,USA,United States of America,-84.45887,39.16383,1636000
+Nashville,,USA,United States of America,-86.78193,36.17192,877000
+Memphis,,USA,United States of America,-90.00194,35.12193,1081000
+Norfolk,,USA,United States of America,-76.28001,36.84996,1047869
+Milwaukee,,USA,United States of America,-87.92191,43.0546,1388000
+Buffalo,,USA,United States of America,-78.88195,42.88192,1016000
+Pittsburgh,,USA,United States of America,-80.00193,40.43194,1838000
+Ciudad Guayana,,VEN,Venezuela,-62.61999,8.37002,746535
+Lomé,Lome,TGO,Togo,1.22081,6.13388,1452000
+Tunis,,TUN,Tunisia,10.17968,36.80278,2412500
+Kodiak,,USA,United States of America,-152.40699,57.79,9461
+Cold Bay,,USA,United States of America,-162.71509,55.2,200
+Bethel,,USA,United States of America,-161.7558,60.7933,6228
+Point Hope,,USA,United States of America,-166.80802,68.34773,461
+Utqiaġvik,,USA,United States of America,-156.78858,71.29057,4336
+Nome,,USA,United States of America,-165.40637,64.5061,3485
+Valdez,,USA,United States of America,-146.34829,61.136,4036
+Juneau,,USA,United States of America,-134.42,58.31413,30711
+Fairbanks,,USA,United States of America,-147.71066,64.83698,56993
+Prudhoe Bay,,USA,United States of America,-148.66936,70.29218,2500
+Sevastopol,Sevastapol,RUS,Russia,33.46498,44.59998,379200
+Abu Dhabi,,ARE,United Arab Emirates,54.36659,24.46668,603492
+Ashgabat,,TKM,Turkmenistan,58.3833,37.95,727700
+Samarkand,Samarqand,UZB,Uzbekistan,66.945,39.67002,708000
+Lusaka,,ZMB,Zambia,28.28138,-15.4147,1328000
+Harare,,ZWE,Zimbabwe,31.04276,-17.81584,1572000
+Bulawayo,,ZWE,Zimbabwe,28.58,-20.17,699385
+Dili,,TLS,East Timor,125.57946,-8.55939,234331
+Port Vila,,VUT,Vanuatu,168.31664,-17.73335,44040
+Tegucigalpa,,HND,Honduras,-87.21948,14.10399,946000
+Georgetown,,GUY,Guyana,-58.16703,6.80197,264350
+Reykjavík,Reykjavik,ISL,Iceland,-21.95002,64.15002,166212
+Port-au-Prince,,HTI,Haiti,-72.33798,18.54297,1998000
+Glasgow,,GBR,United Kingdom,-4.25265,55.87635,1160000
+Kampala,,UGA,Uganda,32.58138,0.31861,1420000
+Aden,,YEM,Yemen,45.00949,12.77972,1000000
+Paramaribo,,SUR,Suriname,-55.16703,5.83503,254169
+Seville,,ESP,Spain,-5.98001,37.40501,1212045
+Zinder,,NER,Niger,8.98332,13.8,230358
+Niamey,,NER,Niger,2.11471,13.51865,915000
+Port Sudan,,SDN,Sudan,37.21643,19.61579,489725
+Dushanbe,,TJK,Tajikistan,68.77388,38.56003,1086244
+Cusco,,PER,Peru,-71.97216,-13.52503,361182
+Tacna,,PER,Peru,-70.25001,-18.0,280098
+Trujillo,,PER,Peru,-79.01997,-8.12003,765171
+Ica,,PER,Peru,-75.72549,-14.06799,279420
+Asunción,Asuncion,PRY,Paraguay,-57.64345,-25.29446,1870000
+Managua,,NIC,Nicaragua,-86.27044,12.15496,920000
+Freetown,,SLE,Sierra Leone,-13.23616,8.47196,827000
+Agadez,,NER,Niger,7.98281,16.99587,117770
+Nyala,Niyala,SDN,Sudan,24.88999,12.05997,392373
+Wau,,SSD,South Sudan,27.98996,7.69998,127384
+Dongola,,SDN,Sudan,30.4833,19.16659,26404
+Kassala,,SDN,Sudan,36.39002,15.45997,401477
+Tromsø,Tromso,NOR,Norway,18.99203,69.63508,52436
+Trondheim,,NOR,Norway,10.41667,63.41666,147139
+Bergen,,NOR,Norway,5.32452,60.391,213585
+Islamabad,,PAK,Pakistan,73.16469,33.70194,780000
+Multan,,PAK,Pakistan,71.45306,30.20192,1522000
+Hyderabad,,PAK,Pakistan,68.37304,25.38193,1459000
+Peshawar,,PAK,Pakistan,71.53306,34.00696,1303000
+Kathmandu,,NPL,Nepal,85.3147,27.71864,895000
+Nacala,,MOZ,Mozambique,40.71502,-14.51861,224795
+Bloemfontein,,ZAF,South Africa,26.22991,-29.11999,463064
+Pretoria,,ZAF,South Africa,28.22748,-25.70498,1338000
+Port Moresby,,PNG,Papua New Guinea,147.1925,-9.46471,283733
+Honiara,,SLB,Solomon Islands,159.94977,-9.43799,76328
+Panama City,,PAN,Panama,-79.53498,8.96996,1281000
+Fez,,MAR,Morocco,-5.00232,34.05655,1002000
+Rabat,,MAR,Morocco,-6.83641,34.02531,1705000
+Marrakesh,,MAR,Morocco,-8.00193,31.63194,872000
+Chișinău,Chisinau,MDA,Moldova,28.85771,47.00502,688134
+Beira,,MOZ,Mozambique,34.87001,-19.82005,530604
+Port Elizabeth,,ZAF,South Africa,25.59808,-33.96809,1021000
+Maputo,,MOZ,Mozambique,32.58722,-25.95333,1446000
+Tomsk,,RUS,Russia,84.97501,56.49499,535479
+Anadyr,,RUS,Russia,177.475,64.73699,10332
+Murmansk,,RUS,Russia,33.10004,68.96999,319263
+Archangel,,RUS,Russia,40.54501,64.57496,356051
+Nizhny Novgorod,,RUS,Russia,43.99815,56.33495,1278000
+Volgograd,,RUS,Russia,44.49802,48.71196,984000
+Ufa,,RUS,Russia,56.03809,54.79192,1018000
+Yekaterinburg,,RUS,Russia,60.59801,56.85198,1313000
+Samara,,RUS,Russia,50.14935,53.19695,1137000
+Kazan,,RUS,Russia,49.1244,55.75189,1115000
+Surgut,,RUS,Russia,73.42502,61.25994,400000
+Barnaul,,RUS,Russia,83.74501,53.355,599579
+Novosibirsk,,RUS,Russia,82.9581,55.03191,1389000
+Mogadishu,,SOM,Somalia,45.36473,2.06863,1100000
+Muscat,,OMN,Oman,58.59331,23.61332,734697
+Colombo,,LKA,Sri Lanka,79.85775,6.93197,217000
+Cebu,,PHL,Philippines,123.89813,10.32192,815000
+Iloilo,,PHL,Philippines,122.54502,10.70504,387681
+Davao,,PHL,Philippines,125.62805,7.11196,1402000
+Bratsk,,RUS,Russia,101.61503,56.157,246348
+Irkutsk,,RUS,Russia,104.24505,52.31997,586695
+Krasnoyarsk,,RUS,Russia,92.86405,56.01593,925000
+Dikson,,RUS,Russia,80.5451,73.50697,1113
+Chita,,RUS,Russia,113.465,52.05503,308500
+Vladivostok,,RUS,Russia,131.91003,43.13002,587022
+Nizhneyansk,,RUS,Russia,136.06662,71.43333,400
+Yakutsk,,RUS,Russia,129.73502,62.03496,235600
+Tiksi,,RUS,Russia,128.83497,71.62689,5700
+Magadan,,RUS,Russia,150.81001,59.57498,95282
+Tijuana,,MEX,Mexico,-117.08194,32.50196,1553000
+Chihuahua,,MEX,Mexico,-106.08693,28.64693,793000
+Mazatlán,Mazatlan,MEX,Mexico,-106.42,23.2211,368204
+Tampico,,MEX,Mexico,-97.87001,22.30002,859419
+Acapulco,,MEX,Mexico,-99.91598,16.84999,715584
+Veracruz,,MEX,Mexico,-96.15998,19.17734,578963
+Tuxtla Gutiérrez,Tuxtla Gutierrez,MEX,Mexico,-93.15001,16.75,481128
+Cancún,Cancun,MEX,Mexico,-86.83001,21.16996,542043
+Mérida,Merida,MEX,Mexico,-89.61858,20.96859,965000
+Enugu,,NGA,Nigeria,7.5,6.45003,688862
+Sokoto,,NGA,Nigeria,5.24003,13.06002,732178
+Perm,,RUS,Russia,56.24805,58.00191,997000
+Erdenet,,MNG,Mongolia,104.11834,49.0533,79647
+Ulaanbaatar,,MNG,Mongolia,106.91467,47.91862,885000
+Mbeya,,TZA,Tanzania,33.43004,-8.89001,291649
+Windhoek,,NAM,Namibia,17.08355,-22.57001,268132
+Grootfontein,,NAM,Namibia,18.11656,-19.56662,24099
+Zanzibar,,TZA,Tanzania,39.20003,-6.16,403658
+Valencia,,ESP,Spain,-0.40196,39.48696,808000
+Palana,,RUS,Russia,159.95002,59.084,3671
+Petropavlovsk-Kamchatsky,Petropavlovsk Kamchatskiy,RUS,Russia,158.62302,53.06199,187282
+Abuja,,NGA,Nigeria,7.53138,9.08528,1576000
+Padang,,IDN,Indonesia,100.35807,-0.95806,855000
+Bissau,,GNB,Guinea Bissau,-15.59836,11.86502,403339
+Palermo,,ITA,Italy,13.34808,38.12697,863000
+Amman,,JOR,Jordan,35.93135,31.95197,1060000
+Vilnius,,LTU,Lithuania,25.31664,54.68337,542366
+Riga,,LVA,Latvia,24.09997,56.95002,742572
+Bishkek,,KGZ,Kyrgyzstan,74.58326,42.87503,837000
+Jiayuguan,,CHN,China,98.29998,39.82001,148279
+Xining,,CHN,China,101.76806,36.62194,1048000
+Guilin,,CHN,China,110.27808,25.28194,987000
+Huainan,,CHN,China,116.97804,32.63193,1451000
+Shantou,,CHN,China,116.66808,23.37195,1601000
+Tarakan,,IDN,Indonesia,117.63302,3.30002,193069
+Mombasa,,KEN,Kenya,39.68797,-4.03808,882000
+Maseru,,LSO,Lesotho,27.48327,-29.31667,361324
+Antananarivo,,MDG,Madagascar,47.51468,-18.91469,1697000
+Semarang,,IDN,Indonesia,110.41807,-6.96467,1396000
+Palembang,,IDN,Indonesia,104.74808,-2.97809,1749000
+Bandjarmasin,,IDN,Indonesia,114.58008,-3.32999,603576
+Makassar,,IDN,Indonesia,119.43008,-5.13801,1262000
+Lyon,,FRA,France,4.82808,45.77195,1423000
+Quito,,ECU,Ecuador,-78.502,-0.21304,1701000
+San José,San Jose,CRI,Costa Rica,-84.086,9.93696,1284000
+San Salvador,,SLV,El Salvador,-89.20499,13.71195,1433000
+Kingston,,JAM,Jamaica,-76.76743,17.97708,937700
+Cartagena,,COL,Colombia,-75.51634,10.40168,887000
+Mitú,Mitu,COL,Colombia,-70.17361,1.19831,5917
+Bumba,,COD,Congo (Kinshasa),22.45996,2.18998,160539
+N'Djamena,Ndjamena,TCD,Chad,15.0472,12.11504,989000
+Abéché,Abeche,TCD,Chad,20.82998,13.83999,158317
+Malabo,,GNQ,Equatorial Guinea,8.78328,3.75001,155963
+Luxor,,EGY,Egypt,32.65004,25.70002,609248
+Asmara,,ERI,Eritrea,38.93332,15.33334,620802
+Zagreb,,HRV,Croatia,16.0,45.80001,722526
+Tallinn,,EST,Estonia,24.72804,59.43388,394024
+Lhasa,,CHN,China,91.10001,29.64502,219599
+Hami,,CHN,China,93.51501,42.82698,580000
+Hotan,,CHN,China,79.92695,37.09971,408894
+Kashgar,,CHN,China,75.96993,39.47634,506640
+Yinchuan,,CHN,China,106.27109,38.46992,991000
+Pingxiang,,CHN,China,113.8481,27.62195,961000
+Nagasaki,,JPN,Japan,129.88503,32.76499,435455
+Qiqihar,,CHN,China,123.98805,47.34692,1641000
+Kikwit,,COD,Congo (Kinshasa),18.85,-5.03004,637736
+Matadi,,COD,Congo (Kinshasa),13.45002,-5.81661,245862
+Kolwezi,,COD,Congo (Kinshasa),25.47244,-10.71672,418000
+Lubumbashi,,COD,Congo (Kinshasa),27.47807,-11.67808,1352000
+Lilongwe,,MWI,Malawi,33.7833,-13.9833,646750
+Guatemala City,Guatemala,GTM,Guatemala,-90.52891,14.62308,1024000
+Cayenne,,FRA,France,-52.33002,4.93299,61550
+Libreville,,GAB,Gabon,9.45796,0.38539,578156
+Vishakhapatnam,,IND,India,83.30304,17.73196,1529000
+Suva,,FJI,Fiji,178.44171,-18.13302,175399
+Port-Gentil,,GAB,Gabon,8.78002,-0.72002,116836
+Timbuktu,,MLI,Mali,-3.0166,16.76658,68872
+Punta Arenas,,CHL,Chile,-70.94,-53.16499,117430
+Iquique,,CHL,Chile,-70.12997,-20.24999,227499
+Antofagasta,,CHL,Chile,-70.4,-23.64999,309832
+Valparaíso,Valparaiso,CHL,Chile,-71.62296,-33.04582,854000
+Valdivia,,CHL,Chile,-73.24502,-39.795,159599
+Concepción,Concepcion,CHL,Chile,-73.05002,-36.83001,889725
+Puerto Montt,,CHL,Chile,-72.92998,-41.46999,174629
+Nuuk,,GRL,Greenland,-51.73266,64.19828,14798
+Nouakchott,,MRT,Mauritania,-15.97534,18.08643,742144
+Bamako,,MLI,Mali,-8.00198,12.65196,1494000
+Atar,,MRT,Mauritania,-13.04999,20.51664,44265
+Djenné,Djenne,MLI,Mali,-4.54999,13.89999,32944
+Sabha,,LBY,Libya,14.43332,27.03327,100249
+Banghazi,,LBY,Libya,20.06478,32.11868,1180000
+Thessaloniki,,GRC,Greece,22.88305,40.69805,828000
+Beirut,,LBN,Lebanon,35.50776,33.87392,1846000
+Tbilisi,,GEO,Georgia,44.78885,41.72696,1100000
+Gondar,Gonder,ETH,Ethiopia,37.46003,12.61004,156230
+Nur-Sultan,Astana,KAZ,Kazakhstan,71.42777,51.18113,345604
+Qaraghandy,,KAZ,Kazakhstan,73.11501,49.88498,451800
+Almaty,,KAZ,Kazakhstan,76.91309,43.32694,1209000
+Isfahan,,IRN,Iran,51.69809,32.70195,1628000
+Shiraz,,IRN,Iran,52.56806,29.63191,1240000
+Amritsar,,IND,India,74.86805,31.64194,1212000
+Varanasi,,IND,India,82.99809,25.33194,1352000
+Asansol,,IND,India,86.98139,23.68528,1328000
+Bhilai,,IND,India,81.43139,21.21861,1097000
+Bhopal,,IND,India,77.40805,23.25193,1727000
+Madurai,,IND,India,78.11808,9.92197,1294000
+Coimbatore,,IND,India,76.94808,11.00191,1696000
+Vientiane,,LAO,Laos,102.59998,17.96669,754000
+Brazzaville,,COG,Congo (Brazzaville),15.28274,-4.25724,1355000
+Conakry,,GIN,Guinea,-13.68218,9.53347,1494000
+Yamoussoukro,,CIV,Ivory Coast,-5.2755,6.81838,206499
+Cruzeiro do Sul,,BRA,Brazil,-72.66997,-7.62999,56862
+Leticia,,COL,Colombia,-69.95526,-4.20121,59575
+Manaus,,BRA,Brazil,-60.00196,-3.09809,1753000
+Caxias,,BRA,Brazil,-43.35003,-4.833,134640
+Santarém,Santarem,BRA,Brazil,-54.69998,-2.43325,230428
+Marabá,Maraba,BRA,Brazil,-49.11598,-5.34997,166182
+Vilhena,,BRA,Brazil,-60.1166,-12.7166,63231
+Ji-Paraná,Ji-Parana,BRA,Brazil,-61.967,-10.83331,65016
+Campo Grande,,BRA,Brazil,-54.61857,-20.44809,778000
+Florianópolis,Florianopolis,BRA,Brazil,-48.52197,-27.57804,1023000
+Feira de Santana,,BRA,Brazil,-38.97001,-12.25002,481911
+Winnipeg,,CAN,Canada,-97.16599,49.88299,632063
+Churchill,,CAN,Canada,-94.16599,58.76599,1000
+Regina,,CAN,Canada,-104.61701,50.45003,176183
+Saskatoon,,CAN,Canada,-106.66998,52.17003,198958
+Calgary,,CAN,Canada,-114.08194,51.08494,1110000
+Prince Rupert,,CAN,Canada,-130.32999,54.31667,14708
+Victoria,,CAN,Canada,-123.35,48.43328,289625
+Arctic Bay,,CAN,Canada,-85.16662,73.03331,604
+Resolute,,CAN,Canada,-94.90001,74.68333,250
+Naujaat,Repulse Bay,CAN,Canada,-86.28293,66.52947,1000
+Yellowknife,,CAN,Canada,-114.39698,62.44201,19234
+Fort Good Hope,,CAN,Canada,-128.63332,66.26661,597
+Whitehorse,,CAN,Canada,-135.04998,60.71672,23276
+Boa Vista,,BRA,Brazil,-60.666,2.81609,235150
+Macapá,Macapa,BRA,Brazil,-51.05002,0.03301,499166
+Ottawa,,CAN,Canada,-75.70196,45.41864,1145000
+Fort Severn,,CAN,Canada,-87.64998,55.98334,125
+Thunder Bay,,CAN,Canada,-89.27497,48.44615,99334
+Québec,Quebec,CAN,Canada,-71.24561,46.83997,624177
+Halifax,,CAN,Canada,-63.60001,44.65002,359111
+St. John's,,CAN,Canada,-52.68101,47.58499,131469
+Nain,,CAN,Canada,-61.68605,56.54735,1151
+Charlottetown,,CAN,Canada,-63.13132,46.24928,42402
+N'Délé,Ndele,CAF,Central African Republic,20.65304,8.40914,11764
+Belgrade,,SRB,Serbia,20.46605,44.82059,1099000
+Obo,,CAF,Central African Republic,26.50003,5.39999,12887
+Bandar Seri Begawan,,BRN,Brunei,114.93328,4.88333,296500
+Puerto Deseado,,ARG,Argentina,-65.89997,-47.75002,3305
+Río Gallegos,Rio Gallegos,ARG,Argentina,-69.21659,-51.6333,85700
+Comodoro Rivadavia,,ARG,Argentina,-67.5,-45.87003,140850
+Mendoza,,ARG,Argentina,-68.81856,-32.88138,893000
+Sucre,,BOL,Bolivia,-65.25952,-19.04097,224838
+Riberalta,,BOL,Bolivia,-66.10001,-10.98301,74014
+Bahía Blanca,Bahia Blanca,ARG,Argentina,-62.26502,-38.74003,281536
+Mar del Plata,,ARG,Argentina,-57.57998,-38.00002,555897
+Córdoba,Cordoba,ARG,Argentina,-64.18424,-31.39801,1452000
+Posadas,,ARG,Argentina,-55.88511,-27.35783,357119
+Belmopan,,BLZ,Belize,-88.76707,17.25203,15220
+Bangui,,CAF,Central African Republic,18.55829,4.36664,831925
+Maroua,,CMR,Cameroon,14.3247,10.59557,319941
+Yaoundé,Yaounde,CMR,Cameroon,11.5147,3.86865,1611000
+Tirana,,ALB,Albania,19.81888,41.32754,895350
+Yerevan,,ARM,Armenia,44.51161,40.1831,1102000
+Baku,,AZE,Azerbaijan,49.86027,40.39722,2122300
+Kandahar,,AFG,Afghanistan,65.69495,31.61002,715542
+Phnom Penh,,KHM,Cambodia,104.91469,11.55198,1466000
+Menongue,,AGO,Angola,17.69999,-14.66661,13030
+Huambo,,AGO,Angola,15.75806,-12.74804,1100000
+La Paz,,BOL,Bolivia,-68.15193,-16.49603,1590000
+Santa Cruz,,BOL,Bolivia,-63.22794,-17.75197,2102998
+Oran,,DZA,Algeria,-0.62192,35.71195,798000
+Cotonou,,BEN,Benin,2.51804,6.40195,762000
+Tamanrasset,,DZA,Algeria,5.5228,22.785,76000
+Ghardaia,,DZA,Algeria,3.67,32.48999,125480
+Sofia,,BGR,Bulgaria,23.31471,42.6853,1185000
+Minsk,,BLR,Belarus,27.56468,53.90192,1805000
+Thimphu,,BTN,Bhutan,89.63901,27.47299,98676
+Gaborone,,BWA,Botswana,25.91195,-24.64631,208411
+Darwin,,AUS,Australia,130.85004,-12.42535,93080
+Alice Springs,,AUS,Australia,133.88003,-23.701,27710
+Canberra,,AUS,Australia,149.12903,-35.28303,327700
+Newcastle,,AUS,Australia,151.81501,-32.84535,540796
+Adelaide,,AUS,Australia,138.59806,-34.93304,1145000
+Townsville,,AUS,Australia,146.77,-19.24995,138954
+Brisbane,,AUS,Australia,153.03315,-27.45309,1860000
+Hobart,,AUS,Australia,147.29503,-42.85001,80870
+Ouagadougou,,BFA,Burkina Faso,-1.52667,12.37226,1149000
+Sarajevo,,BIH,Bosnia and Herzegovina,18.383,43.85002,696731
+Naypyidaw,,MMR,Myanmar,96.11667,19.7685,930000
+San Juan,,PRI,Puerto Rico,-66.12998,18.44002,2478905
+Stanley,,FLK,Falkland Islands,-57.84997,-51.70001,2213
+Hamilton,,BMU,Bermuda,-64.78394,32.29419,52320
+Nuku'alofa,Nukualofa,TON,Tonga,-175.22056,-21.13851,42620
+Hargeisa,Hargeysa,SOL,Somaliland,44.06531,9.56002,477876
+Victoria,,SYC,Seychelles,55.44999,-4.61663,33576
+São Tomé,Sao Tome,STP,Sao Tome and Principe,6.73332,0.3334,88219
+Apia,,WSM,Samoa,-171.73864,-13.84154,61916
+Valletta,,MLT,Malta,14.51471,35.89973,368250
+Malé,Male,MDV,Maldives,73.49995,4.16671,112927
+Jerusalem,,ISR,Israel,35.20663,31.77841,1029300
+Praia,,CPV,Cape Verde,-23.51669,14.9167,113364
+Nassau,,BHS,The Bahamas,-77.35004,25.08339,227940
+Nicosia,,CYP,Cyprus,33.36664,35.16668,224300
+Kaohsiung,,TWN,Taiwan,120.2666,22.63331,2769072
+Wellington,,NZL,New Zealand,174.78327,-41.29999,393400
+Christchurch,,NZL,New Zealand,172.63002,-43.53502,363200
+Shenzhen,,CHN,China,114.12018,22.55432,7581000
+Zibo,,CHN,China,118.04805,36.80193,3061000
+Minneapolis,,USA,United States of America,-93.25373,44.98192,2616000
+Honolulu,,USA,United States of America,-157.85994,21.30882,786000
+Seattle,,USA,United States of America,-122.34193,47.57195,3074000
+Phoenix,,USA,United States of America,-112.07194,33.54193,3551000
+San Diego,,USA,United States of America,-117.18194,32.82197,2916000
+St. Louis,,USA,United States of America,-90.24193,38.63696,2199000
+New Orleans,,USA,United States of America,-90.04191,29.99695,785000
+Dallas,,USA,United States of America,-96.84196,32.82197,4798000
+Maracaibo,,VEN,Venezuela,-71.66192,10.73192,2072000
+Boston,,USA,United States of America,-71.07196,42.33191,4467000
+Tampa,,USA,United States of America,-82.46057,27.94893,2314000
+Philadelphia,,USA,United States of America,-75.17194,40.00192,5492000
+Detroit,,USA,United States of America,-83.082,42.33191,4101000
+Anchorage,,USA,United States of America,-149.90022,61.21997,260283
+Hanoi,,VNM,Vietnam,105.84807,21.03527,4378000
+Ho Chi Minh City,,VNM,Vietnam,106.69308,10.78197,5314000
+Ankara,,TUR,Turkey,32.86245,39.92918,3716000
+Budapest,,HUN,Hungary,19.08138,47.50195,1679000
+Sanaa,,YEM,Yemen,44.20465,15.35668,2008000
+Barcelona,,ESP,Spain,2.18142,41.38524,4920000
+Bucharest,,ROU,Romania,26.098,44.43532,1942000
+Aleppo,,SYR,Syria,37.16807,36.23192,2738000
+Damascus,,SYR,Syria,36.29805,33.50198,2466000
+Zürich,Zurich,CHE,Switzerland,8.54806,47.38193,1108000
+Lisbon,,PRT,Portugal,-9.14681,38.72467,2812000
+Khartoum,,SDN,Sudan,32.53223,15.59002,4754000
+Jeddah,,SAU,Saudi Arabia,39.21725,21.51883,3012000
+Makkah,,SAU,Saudi Arabia,39.81809,21.43197,1385000
+Oslo,,NOR,Norway,10.74803,59.91864,835000
+Lahore,,PAK,Pakistan,74.34808,31.56192,6577000
+Karachi,,PAK,Pakistan,66.98806,24.87194,12130000
+Durban,,ZAF,South Africa,30.97807,-29.86307,2729000
+St.  Petersburg,St. Petersburg,RUS,Russia,30.31407,59.94096,4553000
+Guadalajara,,MEX,Mexico,-103.33198,20.67196,4198000
+Puebla,,MEX,Mexico,-98.20198,19.05191,2195000
+Kano,,NGA,Nigeria,8.51809,12.00192,3140000
+Warsaw,,POL,Poland,20.99805,52.25195,1707000
+Pyongyang,,PRK,North Korea,125.75275,39.02139,3300000
+Dar es Salaam,,TZA,Tanzania,39.2664,-6.79807,2930000
+Medan,,IDN,Indonesia,98.64809,3.58192,2115000
+Dublin,,IRL,Ireland,-6.25085,53.33501,1059000
+Monrovia,,LBR,Liberia,-10.79966,6.31458,1041000
+Naples,,ITA,Italy,14.24307,40.84197,2250000
+Milan,,ITA,Italy,9.20306,45.47192,2945000
+Kuala Lumpur,,MYS,Malaysia,101.69804,3.16861,1448000
+Lanzhou,,CHN,China,103.79005,36.05797,2561000
+Nanning,,CHN,China,108.3181,22.82193,2167000
+Guiyang,,CHN,China,106.71809,26.58199,3662000
+Chongqing,,CHN,China,106.59304,29.56692,6461000
+Fuzhou,,CHN,China,119.2981,26.08194,2606000
+Guangzhou,,CHN,China,113.32306,23.14693,8829000
+Dongguan,,CHN,China,113.74278,23.05083,4528000
+Bandung,,IDN,Indonesia,107.56807,-6.94808,2394000
+Surabaya,,IDN,Indonesia,112.74889,-7.24729,2845000
+Guayaquil,,ECU,Ecuador,-79.92199,-2.21809,2514000
+Medellín,Medellin,COL,Colombia,-75.57696,6.27695,3297000
+Cali,,COL,Colombia,-76.50191,3.40191,2254000
+Havana,,CUB,Cuba,-82.36613,23.1339,2174000
+Alexandria,,EGY,Egypt,29.94805,31.20197,4165000
+Frankfurt,,DEU,Germany,8.67502,50.09998,2895000
+Hamburg,,DEU,Germany,9.99805,53.55197,1757000
+Munich,,DEU,Germany,11.57305,48.13189,1275000
+Prague,,CZE,Czechia,14.46403,50.08528,1162000
+Kuwait City,,KWT,Kuwait,47.97635,29.37166,2063000
+Xian,,CHN,China,108.89305,34.27697,4009000
+Taiyuan,,CHN,China,112.54311,37.87696,2913000
+Wuhan,,CHN,China,114.26807,30.58198,7243000
+Changsha,,CHN,China,112.96805,28.20192,2604000
+Kunming,,CHN,China,102.67803,25.07193,2931000
+Zhengzhou,,CHN,China,113.66315,34.75694,2636000
+Shenyeng,,CHN,China,123.44803,41.80692,4787000
+Jinan,,CHN,China,116.99307,36.67693,2798000
+Tianjin,,CHN,China,117.19807,39.13197,7180000
+Nanchang,,CHN,China,115.87805,28.68194,2350000
+Nanjing,,CHN,China,118.77803,32.05197,3679000
+Hangzhou,,CHN,China,120.16807,30.25192,3007000
+Hiroshima,,JPN,Japan,132.44097,34.38978,2045000
+Changchun,,CHN,China,125.33804,43.86695,3183000
+Baotou,,CHN,China,109.82007,40.65415,2036000
+Harbin,,CHN,China,126.64804,45.75193,3621000
+Sapporo,,JPN,Japan,141.3381,43.07693,2544000
+Santo Domingo,,DOM,Dominican Republic,-69.90203,18.47202,2154000
+Accra,,GHA,Ghana,-0.21866,5.55198,2121000
+Delhi,,IND,India,77.22806,28.67194,15926000
+Hyderabad,,IND,India,78.47801,17.40193,6376000
+Pune,,IND,India,73.84806,18.53196,4672000
+Nagpur,,IND,India,79.08805,21.17191,2454000
+Tripoli,,LBY,Libya,13.18001,32.8925,2189000
+Tel Aviv,Tel Aviv-Yafo,ISR,Israel,34.76807,32.08194,3112000
+Helsinki,,FIN,Finland,24.93218,60.17751,1115000
+Mashhad,,IRN,Iran,59.56805,36.27197,2469000
+Jaipur,,IND,India,75.80804,26.92308,2917000
+Kanpur,,IND,India,80.31805,26.46195,3162000
+Patna,,IND,India,85.12809,25.62691,2158000
+Chennai,,IND,India,80.27805,13.09193,7163000
+Ahmedabad,,IND,India,72.57806,23.032,5375000
+Surat,,IND,India,72.83809,21.20193,3842000
+København,Kobenhavn,DNK,Denmark,12.56154,55.68051,1085000
+Abidjan,,CIV,Ivory Coast,-4.04199,5.32194,3802000
+Belém,Belem,BRA,Brazil,-48.48197,-1.44806,2167000
+Brasília,Brasilia,BRA,Brazil,-47.918,-15.78139,3716996
+Porto Alegre,,BRA,Brazil,-51.20196,-30.04807,3917000
+Curitiba,,BRA,Brazil,-49.32194,-25.41807,3084000
+Fortaleza,,BRA,Brazil,-38.58193,-3.74807,3602319
+Salvador,,BRA,Brazil,-38.48193,-12.96803,3484000
+Edmonton,,CAN,Canada,-113.50193,53.55197,1058000
+Montréal,Montreal,CAN,Canada,-73.58524,45.50194,3678000
+Goiânia,Goiania,BRA,Brazil,-49.30197,-16.71808,2022000
+Recife,,BRA,Brazil,-34.91755,-8.0737,3651000
+Brussels,,BEL,Belgium,4.33137,50.83526,1743000
+Dhaka,,BGD,Bangladesh,90.40663,23.72501,12797394
+Luanda,,AGO,Angola,13.23248,-8.83634,5172900
+Algiers,,DZA,Algeria,3.04861,36.76501,3354000
+Chattogram,,BGD,Bangladesh,91.79802,22.33194,4529000
+Perth,,AUS,Australia,115.83805,-31.95307,1532000
+Yangon,Rangoon,MMR,Myanmar,96.16473,16.7853,4088000
+San Francisco,,USA,United States of America,-122.41717,37.7692,3450000
+Denver,,USA,United States of America,-104.98596,39.74113,2313000
+Houston,,USA,United States of America,-95.34193,29.82192,4459000
+Miami,,USA,United States of America,-80.22605,25.78956,5585000
+Atlanta,,USA,United States of America,-84.40189,33.83196,4506000
+Chicago,,USA,United States of America,-87.752,41.83194,8990000
+Caracas,,VEN,Venezuela,-66.91898,10.50294,2985000
+Kyiv,Kiev,UKR,Ukraine,30.51468,50.43531,2709000
+Dubai,,ARE,United Arab Emirates,55.27803,25.23194,1379000
+Tashkent,,UZB,Uzbekistan,69.29299,41.31365,2184000
+Madrid,,ESP,Spain,-3.6853,40.40197,5567000
+Geneva,,CHE,Switzerland,6.14003,46.21001,1240000
+Stockholm,,SWE,Sweden,18.09539,59.35271,1264000
+Bangkok,,THA,Thailand,100.5147,13.75194,6704000
+Lima,,PER,Peru,-77.05201,-12.04607,8012000
+Dakar,,SEN,Senegal,-17.47508,14.71778,2604000
+Johannesburg,,ZAF,South Africa,28.02806,-26.1681,3435000
+Amsterdam,,NLD,Netherlands,4.91469,52.35191,1031000
+Casablanca,,MAR,Morocco,-7.61831,33.60192,3181000
+Seoul,,KOR,South Korea,126.99778,37.56829,9796000
+Manila,,PHL,Philippines,120.98027,14.6061,11100000
+Monterrey,,MEX,Mexico,-100.33193,25.67194,3712000
+Berlin,,DEU,Germany,13.3996,52.52376,3406000
+Ürümqi,Urumqi,CHN,China,87.57306,43.80696,3575000
+Chengdu,,CHN,China,104.06807,30.67195,4123000
+Ōsaka,Osaka,JPN,Japan,135.4582,34.75198,11294000
+Kinshasa,,COD,Congo (Kinshasa),15.31303,-4.32778,7843000
+New Delhi,,IND,India,77.19998,28.60002,317797
+Bengaluru,,IND,India,77.55806,12.97194,6787000
+Athens,,GRC,Greece,23.73137,37.98527,3242000
+Baghdad,,IRQ,Iraq,44.39192,33.34059,5054000
+Addis Ababa,,ETH,Ethiopia,38.69806,9.03526,3100000
+Tehran,,IRN,Iran,51.4224,35.67389,7873000
+Vancouver,,CAN,Canada,-123.12359,49.27536,2313328
+Toronto,,CAN,Canada,-79.42197,43.70193,5213000
+Buenos Aires,,ARG,Argentina,-58.39948,-34.60056,12795000
+Kabul,,AFG,Afghanistan,69.18131,34.51864,3277000
+Vienna,,AUT,Austria,16.36469,48.20196,2400000
+Melbourne,,AUS,Australia,144.97307,-37.81809,4170000
+Taipei,,TWN,Taiwan,121.56833,25.03583,6900273
+Auckland,,NZL,New Zealand,174.76303,-36.84806,1377200
+Los Angeles,,USA,United States of America,-118.18193,33.99192,12500000
+"Washington,  D.C.","Washington, D.C.",USA,United States of America,-77.01136,38.90149,4338000
+New York,,USA,United States of America,-73.98196,40.75192,19040000
+London,,GBR,United Kingdom,-0.11867,51.50194,8567000
+Istanbul,,TUR,Turkey,29.00806,41.10694,10061000
+Riyadh,,SAU,Saudi Arabia,46.7708,24.64278,4465000
+Cape Town,,ZAF,South Africa,18.43304,-33.91806,3215000
+Moscow,,RUS,Russia,37.61358,55.75411,10452000
+Mexico City,,MEX,Mexico,-99.13293,19.44439,19028000
+Lagos,,NGA,Nigeria,3.38958,6.44521,9466000
+Rome,,ITA,Italy,12.48131,41.8979,3339000
+Beijing,,CHN,China,116.38634,39.93084,11106000
+Nairobi,,KEN,Kenya,36.81471,-1.2814,3010000
+Jakarta,,IDN,Indonesia,106.82749,-6.17247,9125000
+Bogota,,COL,Colombia,-74.08529,4.59837,7772000
+Cairo,,EGY,Egypt,31.24802,30.05191,11893000
+Shanghai,,CHN,China,121.43456,31.2184,14987000
+Tokyo,,JPN,Japan,139.74946,35.68696,35676000
+Mumbai,,IND,India,72.85504,19.01894,18978000
+Paris,,FRA,France,2.33139,48.86864,9904000
+Santiago,,CHL,Chile,-70.66899,-33.44807,5720000
+Kolkata,,IND,India,88.32273,22.49692,14787000
+Rio de Janeiro,,BRA,Brazil,-43.22697,-22.92308,11748000
+São Paulo,Sao Paulo,BRA,Brazil,-46.62697,-23.55673,18845000
+Sydney,,AUS,Australia,151.18323,-33.91806,4630000
+Singapore,,SGP,Singapore,103.85388,1.29498,5183700
+Hong Kong,,HKG,Hong Kong S.A.R.,114.18306,22.30693,7206000

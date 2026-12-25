@@ -12,8 +12,8 @@ import numpy as np
 from .gl import Mesh
 
 OUTSIDE = 1.02             # how far beyond the edge of the picture a point still counts as visible
-# file and precision of its outlines in Earth radii; a file is used when that is less than half a pixel
-FILES = (("world3d_wide", 13 / 6371), ("world3d_far", 3.9 / 6371), ("world3d", 0))
+# detail and precision of its outlines in Earth radii; a file is used when that is less than half a pixel
+FILES = (("coarse", 13 / 6371), ("medium", 3.9 / 6371), ("fine", 0))
 PIXEL = 0.5
 
 

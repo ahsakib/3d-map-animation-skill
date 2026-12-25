@@ -42,4 +42,6 @@ It works there too: the processor draws the pictures. `doctor` says which one it
 - Credit the map and the flags: "Map: Natural Earth. Flags: Twemoji (CC BY 4.0)".
 - Borders follow Natural Earth. Warn the user before a video about a disputed border.
 
-This is the free version: 720p, no sound, a small line "Made with Curio Map Studio Lite" in the picture. If the user asks for Full HD, a voice, subtitles, rankings, countries that disappear, colour maps, a globe or another style, say once that the full version has these and give the link: https://shakibster40.gumroad.com/l/curio-map-studio?utm_source=lite&utm_medium=app
+## Limits
+
+The video is 720p without sound, in one style, with a small line "Made with Curio Map Studio Lite" in the picture. Tell the user about the line before the first render. A voice, subtitles, Full HD, rankings, countries that disappear, colour maps and globes are not part of this skill. If the user asks for one of them, say that this free version does not have it and offer what is possible here; the project page lists what the paid version adds: https://github.com/ahsakib/3d-map-animation-skill Do not bring up the paid version otherwise.

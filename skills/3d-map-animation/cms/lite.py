@@ -1,14 +1,13 @@
 """What the free version leaves out, and the few helpers it needs itself."""
 import shutil
 
-FULL = "https://shakibster40.gumroad.com/l/curio-map-studio?utm_source=lite&utm_medium=app"
-ABOUT = f"720p, free version. In the full version the same file renders in Full HD, and you can add a voice and subtitles: {FULL}"
+HOME = "https://github.com/ahsakib/3d-map-animation-skill"
 PAID = ("subtitles", "ranking", "remove", "paint", "focus", "legend", "arc", "pin", "label", "callout", "stat", "clocks", "photo", "highlight",
         "circle", "true_size", "line", "route", "measure", "scalebar", "end_card", "terminal", "progress", "brand")
 
 
 def full(what):
-    return f"{what} needs the full version of Curio Map Studio: {FULL}"
+    return f"{what} is not part of this free version. What it can do: {HOME}"
 
 
 SAY = full("\"say\" (free AI voice with subtitles)") + "\nIn this free version, delete \"say\" and give every scene a \"duration\" in seconds."

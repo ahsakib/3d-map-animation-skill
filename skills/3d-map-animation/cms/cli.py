@@ -31,7 +31,7 @@ def cmd_check(a):
             warn.append(f"scenes[{sc.index}]: {sc.duration:.1f}s is very short")
     if spec.data.get("style") != "vivid" or (spec.data["scenes"][0].get("camera") or {}).get("projection") != "3d":
         warn.append('write "style": "vivid" at the top and "projection": "3d" in the first camera, so that the file looks '
-                    'the same in the full version')
+                    'the same in every version of the studio')
     for table in spec.tables.values():
         print("\n".join(table.report()))
     if spec.duration > 180 and spec.H > spec.W:
@@ -151,11 +151,8 @@ def main(argv=None):
     s.set_defaults(f=cmd_doctor)
     a = p.parse_args(argv)
     from .gl import GLError
-    from .lite import ABOUT
     try:
         a.f(a)
-        if a.cmd == "render":
-            print(ABOUT)
     except GLError as e:
         sys.exit(f"3D graphics: {e}\nRun \"mapstudio.py doctor\" for details.")
 

@@ -13,7 +13,7 @@ import unicodedata
 
 import numpy as np
 
-from . import geo
+from . import maps
 from .world3d import countries
 
 # names used by the World Bank, the UN, Our World in Data and Wikipedia that differ from the map's names
@@ -70,7 +70,7 @@ def _names():
         if code in by_code:
             for name in text.split("|"):
                 names[name] = by_code[code]
-    for m in sorted(geo.dataset("countries_10m").meta, key=lambda m: -(m.get("pop_est") or 0)):
+    for m in sorted(maps.names("countries_10m"), key=lambda m: -(m.get("pop_est") or 0)):
         i = by_code.get(m.get("iso2") or "")
         if i is not None:
             for f in ("id", "iso3", "name", "name_long", "admin"):
@@ -96,7 +96,7 @@ def continents():
     by_code = countries().index
     islands = {"MU": "africa", "SC": "africa", "SH": "africa", "MV": "asia", "IO": "asia"}  # "Seven seas" in the map data
     main = {}  # far-away territories share the code of their country: the part with the most people decides
-    for m in geo.dataset("countries_10m").meta:
+    for m in maps.names("countries_10m"):
         if m.get("iso2") and (m["pop_est"] or 0) >= (main.get(m["iso2"], m)["pop_est"] or 0):
             main[m["iso2"]] = m
     for m in main.values():

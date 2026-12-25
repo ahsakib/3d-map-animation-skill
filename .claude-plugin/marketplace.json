@@ -4,9 +4,12 @@
   "owner": {
     "name": "Anowar Hossen"
   },
+  "renames": {
+    "3d-map-animation": "curio-map-studio"
+  },
   "plugins": [
     {
-      "name": "3d-map-animation",
+      "name": "curio-map-studio",
       "source": "./",
       "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top.",
       "category": "media"

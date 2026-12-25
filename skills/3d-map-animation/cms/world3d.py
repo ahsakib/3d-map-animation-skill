@@ -5,16 +5,13 @@ moment comes from elements3d.py. Lengths are in Earth radii: 1.0 = 6,371 km. The
 areas are true; it is 5.41 wide.
 """
 import functools
-import io
-import json
-import lzma
 import math
 import re
 
 import numpy as np
 import skia
 
-from . import geo, lean
+from . import geo, lean, maps
 from .gl import (BACK, BLEND, CLAMP, COLOR_BIT, CULL, CW, DEPTH_BIT, DEPTH_TEST, DRAW_FB, FRAMEBUFFER, FRONT,
                  MULTISAMPLE, OFFSET_FILL, READ_FB, STRIP, TRIANGLES, Mesh, Program, Texture, framebuffer, gl, info,
                  init, look_at, multisampled, normalize, orthographic, perspective, read_pixels)
@@ -42,9 +39,9 @@ def equal_earth(lon, lat):
 class Countries:
     """240 countries and territories from Natural Earth, already cut into triangles, with their flags."""
 
-    def __init__(self, file="world3d"):
-        z = np.load(io.BytesIO(lzma.decompress((geo.DATA / (file + ".npz.xz")).read_bytes())))
-        self.meta = json.load(open(geo.DATA / "world3d.json", encoding="utf-8"))
+    def __init__(self, detail="fine"):
+        z = maps.outlines(detail)
+        self.meta = maps.names("world3d")
         self.n = n = len(self.meta)
         self.index = {m["code"]: i for i, m in enumerate(self.meta)}
         self.un = np.array([m["un"] for m in self.meta])
@@ -52,16 +49,15 @@ class Countries:
         self.main = np.array([m["main"] for m in self.meta])          # centre of the biggest part, unit vector
         lon, lat = geo.xyz2ll(self.main)
         self.main_flat = equal_earth(lon, lat)
-        vfirst, tfirst, rings = z["vfirst"], z["tfirst"], z["rings"]
-        self.ll = np.cumsum(z["llq"].astype(np.int64), 0) * 1e-5
+        vfirst, rings = z["vfirst"], z["rings"]
+        self.ll = z["points"] * 1e-5
         self.dir = geo.ll2xyz(self.ll[:, 0], self.ll[:, 1])
         self.flat = equal_earth(self.ll[:, 0], self.ll[:, 1])
         self.country = np.repeat(np.arange(n), np.diff(vfirst))
         self.vfirst = vfirst
-        tri = np.cumsum(z["triq"].astype(np.int64)).reshape(-1, 3)
-        self.tri = tri + np.repeat(vfirst[:-1], np.diff(tfirst))[:, None]
+        self.tri = z["triangles"]
         self.uv = self._flag_uv()
-        self._outline(rings, np.unpackbits(z["keep"])[: rings[:, 1].sum()].astype(bool))
+        self._outline(rings, z["keep"])
         # small islands far from the main land (Hawaii, the Andamans, Réunion) stay on the ground: no needles in the sea
         self.islet = np.isin(np.arange(len(rings)), [r for m in self.meta for r in m.get("islets", ())])
         outer = np.flatnonzero(rings[:, 3] == 0)
@@ -182,7 +178,7 @@ def _svg_path(text):
 
 @functools.lru_cache(maxsize=1)
 def _flag_shapes():
-    return json.loads(lzma.decompress((geo.DATA / "flags.json.xz").read_bytes()))
+    return maps.read("flags")
 
 
 def has_flag(code):

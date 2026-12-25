@@ -8,7 +8,7 @@ You write one sentence:
 
 > Make a 3D map Short from medals.csv: every country as tall as its number.
 
-Claude writes a small JSON file, checks your table, looks at proof pictures and renders the video. Every border comes from real map data and every number from your file, so nothing is an AI picture.
+Claude writes a small JSON file, checks your table, looks at proof pictures and renders the video. Every border comes from real map data and every number from your file. A program draws the pictures, no AI model does.
 
 [![test](https://github.com/ahsakib/3d-map-animation-skill/actions/workflows/test.yml/badge.svg)](https://github.com/ahsakib/3d-map-animation-skill/actions/workflows/test.yml)
 
@@ -18,7 +18,7 @@ Claude Code got a table from Our World in Data and this one sentence:
 
 > Make a vertical 3D map video from coffee.csv: who grows the world's coffee, from 1961 to today.
 
-<img src="media/coffee.webp" width="300" height="534" alt="The finished video: Brazil's coffee harvest from 1961, then Vietnam rises to second place">
+![The finished video: Brazil's coffee harvest from 1961, then Vietnam rises to second place](media/coffee.webp)
 
 It worked alone for 2 minutes and 12 seconds (Sonnet 5.6, one run on our laptop, with the Python packages already there):
 
@@ -48,7 +48,7 @@ npx skills add ahsakib/3d-map-animation-skill
 
 ```
 /plugin marketplace add ahsakib/3d-map-animation-skill
-/plugin install 3d-map-animation@curio-map-studio
+/plugin install curio-map-studio@curio-map-studio
 ```
 
 **As a ZIP, or without an agent**
@@ -66,13 +66,15 @@ You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most com
 
 ## Try these prompts
 
-- *Make a 3D map Short from examples/population.csv: the five largest countries, then the world in 2050.*
-- *Use this World Bank download. Show GDP per person in 16:9, start with Europe, then fly to Asia.*
-- *Every country as tall as its Olympic medals. Data is in medals.csv. Name cards for the top three.*
+They work right after the install, with the example data or the numbers in the prompt:
 
-World Bank and Our World in Data downloads work as they are. Your own table needs two columns: country and number.
+- *Make a vertical 3D map video from the population example of the map skill: first the five largest countries in 2026, then the whole world in 2050.*
+- *Make a 16:9 3D map video, 10 seconds, with every country as tall as its coffee harvest in 2024. Tonnes: Brazil 3,387,724; Vietnam 2,015,289; Colombia 839,847; Indonesia 807,578; Ethiopia 575,696. Source: FAO via Our World in Data.*
+- *Use the population example of the map skill and show only Africa, from 1960 to 2050, as a Short. Give the three countries with the most people in 2050 a name card.*
 
-## What you can make
+Then try your own table. It needs two columns: country and number. Downloads from the World Bank and Our World in Data work as they are.
+
+## Free and full version
 
 | | Free version (this repository) | [Full version, $19 once](https://shakibster40.gumroad.com/l/curio-map-studio?utm_source=github&utm_medium=readme) |
 |---|---|---|
@@ -87,6 +89,14 @@ World Bank and Our World in Data downloads work as they are. Your own table need
 | Finished examples | 2 | 9, and 20 prompts |
 
 You may publish and monetise the videos of both versions. A JSON file from the free version also opens in the full version.
+
+## What it does on your computer
+
+- **It runs** the Python files in this repository, and FFmpeg to write the MP4. Nothing here is compiled or packed, so you can read all of it.
+- **It downloads**, once and only if they are missing, four Python packages from PyPI: skia-python (drawing), NumPy (numbers), uharfbuzz (text) and imageio-ffmpeg (FFmpeg). A Linux machine without graphics libraries also needs `libegl1 libgl1 libgl1-mesa-dri` from its own package manager. After that it works without internet.
+- **It reads** the table and the JSON file that you name, and **writes** JSON, JPG, PNG and MP4 files into your project.
+- **It sends nothing.** The studio opens no network connection and collects no data.
+- **Map, flags and towns** are plain text files with a [description](skills/3d-map-animation/data/README.md).
 
 ## Where it is tested
 
@@ -108,11 +118,11 @@ Every change runs on all three systems, and the pictures are compared with a ref
 
 **Which borders does it show?** Natural Earth's de facto boundaries. Check sensitive borders for your audience.
 
-**Something does not work.** Open an [issue](https://github.com/ahsakib/3d-map-animation-skill/issues) and paste what `python mapstudio.py doctor` prints.
+**Something does not work, or something is missing?** Open an [issue](https://github.com/ahsakib/3d-map-animation-skill/issues) and paste what `python mapstudio.py doctor` prints. For a security problem, please read [SECURITY.md](SECURITY.md) first.
 
 ## Licence and credits
 
-Free to use, also for paid videos. Please do not sell the software or publish it under another name. See [LICENSE.txt](LICENSE.txt).
+Free to use, also for paid videos. Please do not sell the software or publish it under another name. See [LICENSE](LICENSE).
 
 Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Flags: [Twemoji](https://github.com/twitter/twemoji) (CC BY 4.0). Example data: World Bank (CC BY 4.0). Fonts: Lato and IBM Plex Mono (SIL Open Font License). Details are in [THIRD-PARTY-NOTICES.md](skills/3d-map-animation/THIRD-PARTY-NOTICES.md).
 

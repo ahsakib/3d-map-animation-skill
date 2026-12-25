@@ -1,12 +1,17 @@
 {
-  "name": "3d-map-animation",
-  "version": "2.0.5",
-  "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top. Renders an MP4 on your own computer.",
+  "name": "curio-map-studio",
+  "displayName": "Curio Map Studio",
+  "version": "2.0.6",
+  "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top, and the numbers can move through the years. A program on your own computer draws the video from your data: 720p MP4, no sound, with a small line \"Made with Curio Map Studio Lite\".",
   "author": {
     "name": "Anowar Hossen",
     "url": "https://github.com/ahsakib"
   },
   "homepage": "https://github.com/ahsakib/3d-map-animation-skill",
   "repository": "https://github.com/ahsakib/3d-map-animation-skill",
+  "documentationUrl": "https://github.com/ahsakib/3d-map-animation-skill#readme",
+  "supportUrl": "https://github.com/ahsakib/3d-map-animation-skill/issues",
+  "license": "LicenseRef-Curio-Map-Studio-Lite",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["map animation", "3d map", "map video", "data visualization", "csv", "youtube shorts", "geography"]
 }

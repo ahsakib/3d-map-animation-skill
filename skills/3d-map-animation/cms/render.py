@@ -8,7 +8,7 @@ import time
 import numpy as np
 import skia
 
-from . import geo, gfx
+from . import gfx
 from .scene import Spec
 from .lite import ffmpeg_exe, limit
 
@@ -22,7 +22,6 @@ class Ctx:
         self.st = spec.style
         self.t = t
         self.W, self.H = spec.W, spec.H
-        self.lod = spec.lod if spec.lod != "auto" else geo.lod_for(view)
 
 
 def _color(c, a=1.0):
@@ -115,8 +114,6 @@ class Renderer:
             self._overlay = self._raster(W, H, draw)
         return self._overlay
 
-    GLOBE_RES = 1024
-
     # ------------------------------------------------------------ frame
     def render(self, t, frame_index=0):
         spec = self.spec
@@ -167,7 +164,7 @@ class Renderer:
 
     def draw_map(self, c, view, t):
         spec = self.spec
-        self.world = self.draw_world(c, view, t) if view.kind == "3d" else None
+        self.world = self.draw_world(c, view, t)
         ctx = Ctx(c, view, spec, t, self.world)
         for layer in ("area", "line"):
             for el in spec.elements:

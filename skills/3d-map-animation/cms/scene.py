@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import geo
+from . import geo, maps
 from .gfx import ease_in_out, smooth
 from .styles import get_style
 from .lite import Narration, SAY, VoiceError, folder_of, full, limit
@@ -45,7 +45,7 @@ class Names:
     def country_index(self, lod, key):
         if lod not in self._cidx:
             idx = {}
-            meta = geo.dataset(f"countries_{lod}").meta
+            meta = maps.names(f"countries_{lod}")
             for i, m in enumerate(meta):
                 for f in ("name", "name_long", "admin", "id", "iso3", "iso2"):
                     v = m.get(f)
@@ -74,19 +74,19 @@ class Names:
     def countries_in(self, continent):
         """ISO ids of every country on a continent (from the 50m layer, which carries the continent field)."""
         want = str(continent).lower()
-        return [m["id"] for m in geo.dataset("countries_50m").meta if str(m.get("continent", "")).lower() == want]
+        return [m["id"] for m in maps.names("countries_50m") if str(m.get("continent", "")).lower() == want]
 
     def country_meta(self, key):
         hit = self.country(key)
         if not hit:
             return None
-        return geo.dataset(f"countries_{hit[0]}").meta[hit[1]]
+        return maps.names(f"countries_{hit[0]}")[hit[1]]
 
     # places ----------------------------------------------------------
     def _load_places(self):
         if self._places is None:
             self._places = {}
-            for p in json.load(open(geo.DATA / "places.json", encoding="utf-8")):
+            for p in maps.places():
                 for k in {p["name"].lower(), p["ascii"].lower(),
                           f"{p['name']}, {p['country_name']}".lower(), f"{p['ascii']}, {p['country']}".lower()}:
                     self._places.setdefault(k, []).append(p)
@@ -117,20 +117,11 @@ class Names:
             return tuple(m["label"])
         raise SpecError(f"unknown place '{ref}'. Add it under \"places\" as [lon, lat] or run: python mapstudio.py find \"{ref}\"")
 
-    def country_points(self, key):
-        hit = self.country(key, prefer=("110m", "50m", "10m"))
-        if not hit:
-            raise SpecError(f"unknown country '{key}'")
-        ds = geo.dataset(f"countries_{hit[0]}")
-        rings = ds.rings_of[hit[1]]
-        pts = np.vstack([ds.ring_ll(r) for r in rings])
-        return pts[:: max(1, len(pts) // 400)]
-
     def search(self, q, limit=25):
         q, code = q.lower(), self.country_code(q)
         out = []
         for lod in ("10m",):
-            for m in geo.dataset(f"countries_{lod}").meta:
+            for m in maps.names(f"countries_{lod}"):
                 if q in m["name"].lower() or q in (m.get("name_long") or "").lower() or q == m["id"].lower() \
                         or code and code == m.get("iso2") and m["id"] == m.get("iso3"):
                     out.append(("country", m["name"], m["id"], m["label"]))
@@ -245,21 +236,17 @@ class Spec:
             raise SpecError(f"camera.projection must be '3d', not {kind!r}")
         return self._cam_3d(cam, prev)
 
-    def _fit_points(self, cam, solid=False):
-        """Outline points of everything listed under "fit". solid: the main part of each country of the 3D world."""
+    def _fit_points(self, cam):
+        """Outline points of everything listed under "fit": the main part of each country."""
         pts = []
         for ref in as_list(cam["fit"]):
-            if isinstance(ref, str) and ref.lower() not in self.names.custom and not self.names.place(ref) \
-                    and (solid or self.names.country(ref)):
-                if solid:
-                    from .data3d import country_set
-                    from .world3d import countries
-                    try:
-                        pts += [countries().main_points(i) for i in country_set(ref)]
-                    except ValueError as e:
-                        raise SpecError(f"camera.fit: {e}")
-                else:
-                    pts.append(self.names.country_points(ref))
+            if isinstance(ref, str) and ref.lower() not in self.names.custom and not self.names.place(ref):
+                from .data3d import country_set
+                from .world3d import countries
+                try:
+                    pts += [countries().main_points(i) for i in country_set(ref)]
+                except ValueError as e:
+                    raise SpecError(f"camera.fit: {e}")
             else:
                 pts.append(np.array([self.names.point(ref)]))
         return np.vstack(pts)
@@ -282,16 +269,13 @@ class Spec:
         lon, lat = (same["lon"], same["lat"]) if same else (10.0, 15.0)
         xy, w = None, same["w"] if same else None
         if "fit" in cam:
-            pts, frame_h = self._fit_points(cam, solid=True), cam.get("frame_h", 0.5)
-            if surface == "globe":
-                lon, lat, w = geo.fit_view(pts, self.W, self.H, "globe", st["padding"], frame_h)
-            else:
-                flat = equal_earth(pts[:, 0], pts[:, 1])
-                low, high = flat.min(0), flat.max(0)
-                xy, size = (low + high) / 2, high - low
-                size[1] *= math.cos(st["tilt"] * geo.DEG)  # the ground looks shorter from the side
-                w = max(size[0], size[1] * self.W / (self.H * frame_h)) / (1 - st["padding"]) * EARTH_KM
-                lon, lat = pts.mean(0)
+            pts, frame_h = self._fit_points(cam), cam.get("frame_h", 0.5)
+            flat = equal_earth(pts[:, 0], pts[:, 1])
+            low, high = flat.min(0), flat.max(0)
+            xy, size = (low + high) / 2, high - low
+            size[1] *= math.cos(st["tilt"] * geo.DEG)  # the ground looks shorter from the side
+            w = max(size[0], size[1] * self.W / (self.H * frame_h)) / (1 - st["padding"]) * EARTH_KM
+            lon, lat = pts.mean(0)
             if len(pts) == 1:
                 w = 600.0
         elif "center" in cam:
@@ -301,7 +285,7 @@ class Spec:
         if "width_km" in cam:
             w = float(cam["width_km"])
         elif w is None:
-            w = geo.globe_width_km(self.W, 0.86) if surface == "globe" else MAP_WIDTH * EARTH_KM * 1.02
+            w = MAP_WIDTH * EARTH_KM * 1.02
         x, y = equal_earth(lon, lat) if xy is None else xy
         if "offset" in cam:  # nudge the centre in screen fractions [dx, dy] of the frame width
             dx, dy = (float(v) * w for v in cam["offset"])
@@ -375,17 +359,7 @@ class Spec:
             a, b = sc.from_cam, sc.cam
             if sc.transition == "fade":
                 return [(a, 1.0), (b, smooth(s))]
-            if b["kind"] == "3d":
-                return [(self._fly_3d(a, b, ease_in_out(s)), 1.0)]
-            f = geo.fly_path((a["lon"], a["lat"]), a["w"], (b["lon"], b["lat"]), b["w"],
-                             wmax=geo.globe_width_km(self.W, 0.45) if b["kind"] == "globe" else None)
-            e = ease_in_out(s)
-            lon, lat, w = f(e)
-            st = dict(b)
-            st.update(lon=lon, lat=lat, w=w,
-                      map_y=a["map_y"] + (b["map_y"] - a["map_y"]) * e,
-                      bearing=a["bearing"] + (b["bearing"] - a["bearing"]) * e)
-            return [(st, 1.0)]
+            return [(self._fly_3d(a, b, ease_in_out(s)), 1.0)]
         return [(self._hold_state(sc, (tau - sc.td) / sc.hold), 1.0)]
 
     def _fly_3d(self, a, b, e):
@@ -394,22 +368,14 @@ class Spec:
         for k in ("tilt", "map_y", "x", "y"):
             st[k] = a[k] + (b[k] - a[k]) * e
         st["turn"] = a["turn"] + ((b["turn"] - a["turn"] + 180) % 360 - 180) * e
-        if b["surface"] == "globe":
-            fly = geo.fly_path((a["lon"], a["lat"]), a["w"], (b["lon"], b["lat"]), b["w"],
-                               wmax=geo.globe_width_km(self.W, 0.45))
-            st["lon"], st["lat"], st["w"] = fly(e)
-        else:
-            far = math.hypot(b["x"] - a["x"], b["y"] - a["y"]) * geo.R_EARTH / min(a["w"], b["w"])
-            rise = 0.55 * math.log1p(max(0.0, far - 0.4)) * math.sin(math.pi * e)
-            st["w"] = math.exp(math.log(a["w"]) * (1 - e) + math.log(b["w"]) * e + rise)
+        far = math.hypot(b["x"] - a["x"], b["y"] - a["y"]) * geo.R_EARTH / min(a["w"], b["w"])
+        rise = 0.55 * math.log1p(max(0.0, far - 0.4)) * math.sin(math.pi * e)
+        st["w"] = math.exp(math.log(a["w"]) * (1 - e) + math.log(b["w"]) * e + rise)
         return st
 
     def make_view(self, st):
-        if st["kind"] == "3d":
-            from .world3d import View3D
-            return View3D(st, self.W, self.H)
-        R = geo.width_to_R(st["w"], self.W, st["lat"], st["kind"])
-        return geo.View(st["kind"], st["lon"], st["lat"], R, self.W, self.H, st["map_y"], st["bearing"])
+        from .world3d import View3D
+        return View3D(st, self.W, self.H)
 
     # checks ----------------------------------------------------------
     def report(self):

@@ -17,7 +17,7 @@
 }
 ```
 
-Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"`. The free version knows only these two, but the full version needs them to show the same picture.
+Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"`. This version knows only these two.
 
 **File:** `title`, `size` (`[1080, 1920]` or `[1920, 1080]`; positions use these numbers and the video is written in 720p), `fps` 30, `scenes`, `overlays` (elements for the whole video, their times count from the start of the video), `places` (`{"Name": [lon, lat]}`), `layers` (`flags`, `borders`, `territories`, `antarctica`: true or false).
 
