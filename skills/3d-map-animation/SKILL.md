@@ -17,7 +17,7 @@ python SKILL_DIR/mapstudio.py fit    "Japan"       # how many countries fit insi
 python SKILL_DIR/mapstudio.py doctor               # is everything installed, does 3D work?
 ```
 
-If `python` is missing, use `python3`. If an import fails, install once: `python -m pip install -r SKILL_DIR/requirements.txt`. If pip refuses with "externally-managed-environment", make a virtual environment in the project folder, `python3 -m venv .venv`, and use `.venv/bin/python` for every command (`.venv\Scripts\python` on Windows).
+If the project folder has a `.venv`, use its Python for every command. If `python` is missing, use `python3`. If an import fails, install once: `python -m pip install -r SKILL_DIR/requirements.txt`. If pip refuses with "externally-managed-environment", make a virtual environment in the project folder, `python3 -m venv .venv`, and use `.venv/bin/python` for every command (`.venv\Scripts\python` on Windows).
 
 ## In the cloud, or without a graphics card
 
@@ -38,7 +38,7 @@ It works there too: the processor draws the pictures. `doctor` says which one it
 ## "How many countries fit inside X?"
 
 1. **Facts.** Run `fit "Brazil"` before you write a word. It prints how many countries fit, the one that has no room, and how full the target is after 25, 50 and 100 countries. `--list` shows every country in order, `--data people.csv --year 2026` adds up their numbers. Say only what stands there.
-2. **JSON.** Copy `examples/how-many-fit.json` into the user's project. Change the title, the target, the headline and the caption. `fill` holds pairs of a second and the number of countries that are in by then; the last count is `"all"`.
+2. **JSON.** Copy `examples/how-many-fit.json` into the user's project. Change the title, the target, the headline and the caption. Leave the headline's `y` and `size` as they are: it stands between the line at the top and the counter. `fill` holds pairs of a second and the number of countries that are in by then; the last count is `"all"`.
 3. **Rhythm.** Start with a full first frame, fill the first 25 countries in about 2.5 seconds, hold the count for a second (they are tiny, that is the surprise; `pull` is the second when the camera shows the whole target), then go faster. `reject` throws the next country back about a second after the last one. `"clear": "end"` empties the target, so that a Short starts again without a cut. 11 to 14 seconds are enough.
 4. **Proof and render** as above. The first `check` of a new target takes some seconds longer, because the patches are worked out once.
 5. A patch has the area of the country, not its shape: keep the `note` on screen. Targets with disputed borders can upset viewers; tell the user before you use one.

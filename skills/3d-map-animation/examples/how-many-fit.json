@@ -11,7 +11,7 @@
   "overlays": [
     {"type": "fit", "target": "Japan", "cover": 0.5, "clear": "end", "note": "each patch = real area",
      "fill": [[0.9, 0], [3.4, 25], [4.6, 25], [6.2, 45], [8.2, "all"]], "pull": 3.6, "reject": 9.4},
-    {"type": "headline", "text": "How many countries\nfit in *Japan?*", "size": 88, "y": 128, "width": 1000, "max_lines": 2, "fade_in": 0, "stagger": 0},
+    {"type": "headline", "text": "How many countries\nfit in *Japan?*", "size": 84, "y": 126, "width": 1000, "max_lines": 2, "fade_in": 0, "stagger": 0},
     {"type": "credit", "text": "Areas: UN Statistics Division, Wikipedia · Map: Natural Earth · Flags: Twemoji (CC BY 4.0)"}
   ]
 }

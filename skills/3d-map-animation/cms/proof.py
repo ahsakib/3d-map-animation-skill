@@ -74,7 +74,7 @@ class Looker:
                         self.note("clash", other, who, t)
                     elif "marker" not in (who[0].layer, other[0].layer):
                         near = np.any([np.roll(mask, k, 0) for k in (-2, -1, 1, 2)], axis=0) & mask2  # 12 pixels above and below
-                        if np.count_nonzero(near.any(0)) > 0.08 * mask.shape[1]:
+                        if both > 3 or np.count_nonzero(near.any(0)) > 0.08 * mask.shape[1]:
                             self.note("close", other, who, t)
                 if who[1] is not None and mask.any():
                     hider = view.hider(who[1], world.height, world.alpha > 0.5)

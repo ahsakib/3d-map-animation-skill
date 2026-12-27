@@ -118,7 +118,7 @@ def cmd_fit(a):
               + (f". No number for {', '.join(gone)}" if gone else ""))
     if a.list:
         for k, i in enumerate(order[:n + 1], 1):
-            print(f"{k:4d}  {countries().meta[i]['name']:28s} {fit.area_of(i):12,.0f} km2  "
+            print(f"{k:4d}  {countries().meta[i]['name']:28s} {fit.area_of(i):12,.{0 if fit.area_of(i) >= 1 else 2}f} km2  "
                   + (f"{full[k] * 100:7.3f}% full" if k <= n else "   no room"))
 
 
