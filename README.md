@@ -78,7 +78,7 @@ You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most com
 
 ## Try these prompts
 
-They work right after the install, with the example data or the numbers in the prompt. In our tests on 25 and 27 December 2026 the first one took about a minute and a half from the sentence to the finished video, the others 2 to 5 minutes (Sonnet 5.6 on our laptop):
+They work right after the install, with the example data or the numbers in the prompt. In our tests on 25 and 27 December 2026 the first one took 1.5 to 2.2 minutes from the sentence to the finished video (three runs), the others 2 to 5 minutes (one run each, Sonnet 5.6 on our laptop):
 
 - *Make a YouTube Short: how many countries fit inside Mexico?*
 - *Make a vertical 3D map video from the population example of the map skill: first the five largest countries in 2026, then the whole world in 2050.*
