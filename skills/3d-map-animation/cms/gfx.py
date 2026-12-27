@@ -37,6 +37,11 @@ def col4(c, a=1.0):
     return skia.Color4f(r, g, b, max(0.0, min(1.0, a)))
 
 
+def mix(c1, c2, t):
+    a, b = rgb(c1), rgb(c2)
+    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
+
+
 def fill_paint(c, a=1.0, blur=0.0):
     p = skia.Paint(AntiAlias=True)
     p.setColor4f(col4(c, a))

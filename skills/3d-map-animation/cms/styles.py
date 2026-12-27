@@ -11,6 +11,7 @@ BASE_ACCENTS = {
 
 STYLES = {"vivid": {'bg': ['#040914', '#071026'],
      'ocean': ['#1b4d86', '#0a1f45'],
+     'plain': ['#2a5fd6', '#0c2266'],
      'land': '#3f76b5',
      'land_shadow': [0.0, 5.0, 10.0, 0.5],
      'lakes': '#164277',

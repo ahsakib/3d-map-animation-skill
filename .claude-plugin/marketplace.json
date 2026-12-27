@@ -11,7 +11,7 @@
     {
       "name": "curio-map-studio",
       "source": "./",
-      "description": "Turn a CSV file into a 3D map video. Every country rises as tall as its number, with its flag on top.",
+      "description": "Turn a CSV file into a 3D map video, or make a \"How many countries fit inside ...?\" Short.",
       "category": "media"
     }
   ]

@@ -54,6 +54,13 @@ def same_picture(path, reference, limit=3.0, parts=1.5):
           "different", mean < limit and other < parts)
 
 
+def fit_file(target):
+    path = OUT / f"fit-{target}.json"
+    path.write_text(json.dumps({"title": target, "style": "vivid", "scenes": [{"duration": 9, "camera": {"projection": "plain"}}],
+                                "overlays": [{"type": "fit", "target": target}]}), encoding="utf-8")
+    return path
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
@@ -67,6 +74,16 @@ def main():
         check(f"{spec}: all 194 countries read, no warnings", "194 countries" in text and text.strip().endswith("OK"))
         studio("sheet", examples / spec, "-o", OUT / f"{name}.jpg", "--scale", 0.25, *extra)
         same_picture(OUT / f"{name}.jpg", HERE / "reference" / f"{name}.jpg")
+
+    # "How many countries fit inside ...?": the facts, the picture, and every patch as large as its country
+    text = studio("check", examples / "how-many-fit.json")
+    check("52 countries fit inside Japan, no warnings", "52 of 194 countries fit" in text and "true share of the area" in text and text.strip().endswith("OK"))
+    studio("sheet", examples / "how-many-fit.json", "-o", OUT / "fit.jpg", "--scale", 0.25, "-n", 8, "--cols", 8)
+    same_picture(OUT / "fit.jpg", HERE / "reference" / "fit.jpg")
+    text = studio("fit", "Bangladesh", "--data", examples / "population.csv", "--year", 2026, "--list")
+    check("the facts for Bangladesh", all(x in text for x in ("41 of 194 countries fit", "90.5% full", "Timor-Leste", "178 million", "no room")))
+    check("Malaysia lies on both sides of a sea and still gets the right patches", "true share of the area" in studio("check", fit_file("Malaysia")))
+    studio("fit", "Atlantis", ok=False)
 
     # a user's own table: spaces and accents in the folder name, files saved by Notepad with a byte order mark
     mine = OUT / "My vidéo project"

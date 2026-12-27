@@ -10,6 +10,7 @@ Everything in this folder is plain text, so you can open and check every file.
 | `flags-*.json` | the flags: colour (red, green, blue, opacity) and SVG path of every shape |
 | `countries_*.json` | names, codes, label position, population and area from Natural Earth |
 | `places-*.csv` | 7,342 towns with position and population |
+| `areas.csv` | total area of 198 countries and territories in km², for "How many countries fit inside ...?" |
 
 One line holds one country. In `borders` and `triangles`, every number is the difference from the one before. That keeps the files small.
 
@@ -18,4 +19,4 @@ One line holds one country. In `borders` and `triangles`, every number is the di
 - `lines`: the points that the thin border line on top uses. It is missing when the line uses all of them.
 - `triangles`: three point numbers for every triangle.
 
-Sources: Natural Earth (public domain) and Twemoji (CC BY 4.0). See `THIRD-PARTY-NOTICES.md`.
+Sources: Natural Earth (public domain) and Twemoji (CC BY 4.0). Areas: United Nations Statistics Division, as listed by Wikipedia. See `THIRD-PARTY-NOTICES.md`.

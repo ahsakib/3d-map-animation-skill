@@ -17,7 +17,7 @@
 }
 ```
 
-Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"`. This version knows only these two.
+Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"` (or `"plain"`, a background without a map, for `fit`). This version knows only these two.
 
 **File:** `title`, `size` (`[1080, 1920]` or `[1920, 1080]`; positions use these numbers and the video is written in 720p), `fps` 30, `scenes`, `overlays` (elements for the whole video, their times count from the start of the video), `places` (`{"Name": [lon, lat]}`), `layers` (`flags`, `borders`, `territories`, `antarctica`: true or false).
 
@@ -44,6 +44,24 @@ Always write `"style": "vivid"` and, in the first camera, `"projection": "3d"`. 
 **counter:** big live text. `text`* (`"{year}"`, `"{total}"`), `sub`, `x`, `y` 420, `size` 200, `align` center|left, `color`; `change` (a year after which `change_color` and `change_sub` apply, for example to mark forecasts).
 
 **headline, caption:** `text`* with `*emphasis*` and `\n`, `y`, `size`, `width`, `align`. **credit:** small source line, `text`*, `y`, `size`; long texts wrap and `\n` starts a new line.
+
+**fit:** countries fly into a country, smallest first, until the next one has no room. Each becomes a patch with its flag and the true share of the area (the tiniest are enlarged until they can be seen). Use it in `overlays` with the camera `{"projection": "plain"}`; see `examples/how-many-fit.json`.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `target`* | | a country, `"continent:Africa"`, a list of countries, or `{"name": "Mars", "km2": 144371392}` (a disc) |
+| `countries` | `"all"` | who wants to go in: `"continent:Europe"` or a list also work |
+| `order` | `smallest` | `smallest`, `biggest` or `list` (as written) |
+| `fill` | by itself | pairs of a second and the number of countries that are in by then: `[[0.9, 0], [3.4, 25], [8.2, "all"]]` |
+| `reject` | 0.9 s after the last one | the second when the next country is thrown back, `false` for never |
+| `cover` | 0.7 | until then the target wears its own flag |
+| `pull` | by itself | the second from which the camera shows the whole target again |
+| `clear` | | the second when all flags leave; `"end"` lets a Short start again without a cut |
+| `from` | `south` | where the filling starts: `south`, `north`, `east`, `west` or two of them (`"south west"`) |
+| `note` | | small text under the waiting line: `"each patch = real area"` |
+| `zoom`, `count`, `of`, `line`, `labels` | 8, true | how close the camera goes to the first countries; the counter, "of 195", the waiting line, the names |
+
+With `"size": [1920, 1080]` the map stands on the right and the counter on the left. Put the headline above the counter: `"align": "left", "y": 80, "width": 640, "size": 76`, and the credit at `y` 1066. Areas are the total areas of the UN Statistics Division as listed by Wikipedia (`data/areas.csv`).
 
 Live fields: `{year}` and `{total}` everywhere, plus `{name}`, `{value}` and `{rank}` in tags. The numbers on screen are always those of the year on screen, so every one of them is in your table. Colours: `gold`, `coral`, `teal`, `lime`, `sky`, `rose`, `violet`, `white`, `red`, `blue`, `green`, `orange` or `"#rrggbb"`.
 

@@ -29,11 +29,14 @@ def cmd_check(a):
     for sc in spec.scenes:
         if sc.duration < 1.5:
             warn.append(f"scenes[{sc.index}]: {sc.duration:.1f}s is very short")
-    if spec.data.get("style") != "vivid" or (spec.data["scenes"][0].get("camera") or {}).get("projection") != "3d":
-        warn.append('write "style": "vivid" at the top and "projection": "3d" in the first camera, so that the file looks '
+    if spec.data.get("style") != "vivid" or (spec.data["scenes"][0].get("camera") or {}).get("projection") not in ("3d", "plain"):
+        warn.append('write "style": "vivid" at the top and "projection": "3d" (or "plain") in the first camera, so that the file looks '
                     'the same in every version of the studio')
     for table in spec.tables.values():
         print("\n".join(table.report()))
+    for el in spec.elements:
+        if hasattr(el, "report"):
+            print(f"{el.where}: " + "\n  ".join(el.report()))
     if spec.duration > 180 and spec.H > spec.W:
         warn.append(f"total {spec.duration:.1f}s is longer than 3 minutes, the limit for YouTube Shorts")
     from .proof import look
@@ -85,6 +88,37 @@ def cmd_find(a):
         print("no match. Add the place yourself under \"places\": {\"Name\": [lon, lat]}")
     for kind, name, key, ll in hits:
         print(f"{kind:8s} {name:40s} {key:28s} [{ll[0]:.4f}, {ll[1]:.4f}]")
+
+
+def cmd_fit(a):
+    """The facts for a "How many countries fit inside ..." video, before its script is written."""
+    from . import fit
+    from .data3d import Table, write_number
+    from .scene import SpecError
+    from .world3d import countries
+    try:
+        target = fit.Target(a.target)
+        order = fit.queue(target, a.countries, a.order)
+        print("\n".join(fit.facts(target, order)))
+        n, full = fit.count(target, order)
+    except SpecError as e:
+        sys.exit(f"fit: {e}")
+    if a.data:
+        try:
+            table = Table(a.data, a.column)
+            value = table.at(a.year)
+        except (OSError, ValueError) as e:
+            sys.exit(f"fit: {e}")
+        gone = [countries().meta[i]["name"] for i in order[:n] if not value[i] == value[i]]
+        inside = sum(float(value[i]) for i in order[:n] if value[i] == value[i])
+        own = sum(float(value[i]) for i in target.members if value[i] == value[i])
+        print(f"{Path(a.data).name}{f', {a.year:g}' if a.year else ''}: the {n} countries together {inside:,.0f} "
+              f"({write_number(inside, 'words')}), {target.name} {own:,.0f} ({write_number(own, 'words')})"
+              + (f". No number for {', '.join(gone)}" if gone else ""))
+    if a.list:
+        for k, i in enumerate(order[:n + 1], 1):
+            print(f"{k:4d}  {countries().meta[i]['name']:28s} {fit.area_of(i):12,.0f} km2  "
+                  + (f"{full[k] * 100:7.3f}% full" if k <= n else "   no room"))
 
 
 def cmd_doctor(a):
@@ -147,6 +181,15 @@ def main(argv=None):
     s.add_argument("query")
     s.add_argument("--limit", type=int, default=25)
     s.set_defaults(f=cmd_find)
+    s = sub.add_parser("fit", help="how many countries fit inside a country or continent? The facts for a \"fit\" video")
+    s.add_argument("target", help="Australia, \"continent:Africa\", ...")
+    s.add_argument("--countries", default="all", help="all (default), \"continent:Europe\" or a list such as \"France, Spain, Italy\"")
+    s.add_argument("--order", default="smallest", choices=["smallest", "biggest", "list"])
+    s.add_argument("--data", help="CSV file: add up a number (such as the people) of all countries that fit")
+    s.add_argument("--column", help="column of the CSV file")
+    s.add_argument("--year", type=float, help="year of the CSV file")
+    s.add_argument("--list", action="store_true", help="every country with its area and how full the target is after it")
+    s.set_defaults(f=cmd_fit)
     s = sub.add_parser("doctor", help="check this computer: Python packages, ffmpeg, 3D graphics")
     s.set_defaults(f=cmd_doctor)
     a = p.parse_args(argv)

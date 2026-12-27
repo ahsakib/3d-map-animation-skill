@@ -14,7 +14,7 @@ STEP = 0.5    # seconds between the moments that are looked at
 SMALL = 6     # texts are compared at a sixth of the size
 EDGE = 3      # of these small pixels: a text this close to the left or right edge looks cut off
 TEXT = {"tag": "name card", "headline": "headline", "caption": "caption", "counter": "counter",
-        "credit": "source line", "made_with": "line 'Made with Curio Map Studio Lite'"}
+        "credit": "source line", "fit": "counter", "made_with": "line 'Made with Curio Map Studio Lite'"}
 
 
 @functools.lru_cache(maxsize=None)
@@ -87,7 +87,7 @@ class Looker:
     def texts(self, view, t):
         """(element, country) of every text on screen; the country only for name cards."""
         for el in self.spec.elements:
-            if el.kind in TEXT and view.kind in el.kinds and el.t0 <= t <= el.t1 and el.alpha(t) > 0.6:
+            if el.kind in TEXT and el.works_in(view.kind) and el.t0 <= t <= el.t1 and el.alpha(t) > 0.6:
                 yield from ((el, i) for i in (el.countries if el.kind == "tag" else (None,)))
 
     def mask(self, who, ctx, t):
@@ -97,7 +97,7 @@ class Looker:
         ctx.c.save()
         ctx.c.scale(1 / SMALL, 1 / SMALL)
         if country is None:
-            el.draw(ctx, t, 1.0)
+            getattr(el, "texts", el.draw)(ctx, t, 1.0)
         elif ctx.world.alpha[country] > 0.5:
             el.card(ctx, t, 1.0, country)
         ctx.c.restore()
@@ -182,7 +182,7 @@ class Looker:
                 out.append((times[0], f"{when}: the tower of {self.country(other)} hides {there}, so {self.name(who)} points at the wrong country. "
                                       + self.camera(who[1], times)))
             elif what == "out" and len(times) == total:
-                out.append((times[0], f"{when}: {self.name(who)} is outside the picture"))
+                out.append((times[0], f"{when}: {self.name(who)}: outside the picture"))
             elif what == "edge":
                 out.append((times[0], f"{when}: {self.name(who)} reaches the edge of the picture. Make it smaller (\"size\") or break the line (\\n)"))
             elif what == "clash":

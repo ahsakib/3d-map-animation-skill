@@ -153,6 +153,18 @@ class Scene:
         self.elements = []
 
 
+class PlainView:
+    """The view of a scene without a map."""
+    kind = "plain"
+
+    def __init__(self, W, H):
+        self.W, self.H = W, H
+
+    @staticmethod
+    def km_per_px():
+        return 1e6
+
+
 CAM_DEFAULTS = {"drift": 0.045, "spin": 0.0, "bearing": 0.0, "map_y": 0.52, "padding": 0.16}
 CAM_3D = {"map": {"tilt": 48.0, "turn": 0.0}, "globe": {"tilt": 22.0, "turn": 0.0}}
 
@@ -160,7 +172,7 @@ CAM_3D = {"map": {"tilt": 48.0, "turn": 0.0}, "globe": {"tilt": 22.0, "turn": 0.
 class Spec:
     def __init__(self, data, base_dir=".", voice_dir=None):
         from .elements import make_element  # late import (elements imports scene helpers)
-        from . import elements3d  # noqa: F401  (registers the 3D elements)
+        from . import elements3d, fit  # noqa: F401  (register "towers" and "fit")
         if any(s.get("say") or s.get("audio") for s in data.get("scenes") or []):
             raise SpecError(SAY)
         self.data = data
@@ -202,7 +214,7 @@ class Spec:
             self.elements.append(make_element(ed, None, self, f"overlays[{j}]"))
         self.elements.append(make_element({"type": "made_with"}, None, self, "made_with"))
         order = {"world": -1, "area": 0, "line": 1, "marker": 2, "ui": 3, "top": 4}
-        self.elements.sort(key=lambda e: order[e.layer])
+        self.elements.sort(key=lambda e: (order[e.layer], e.kind != "fit"))  # the board goes under the texts
 
     @classmethod
     def load(cls, path):
@@ -229,12 +241,14 @@ class Spec:
 
     # camera ----------------------------------------------------------
     def _cam_state(self, cam, prev):
-        kind = cam.get("projection", "3d")
+        kind = cam.get("projection", prev["kind"] if prev else "3d")
         if kind in ("globe", "flat"):
             raise SpecError(full("A 2D map or satellite globe"))
-        if kind != "3d":
-            raise SpecError(f"camera.projection must be '3d', not {kind!r}")
-        return self._cam_3d(cam, prev)
+        if kind not in ("3d", "plain"):
+            raise SpecError(f"camera.projection must be '3d' or 'plain' (no map), not {kind!r}")
+        if kind == "plain":
+            return {**CAM_DEFAULTS, "kind": "plain", "lon": 0.0, "lat": 0.0, "w": 1000.0, "drift": 0.0}
+        return self._cam_3d(cam, prev if prev and prev["kind"] == "3d" else None)
 
     def _fit_points(self, cam):
         """Outline points of everything listed under "fit": the main part of each country."""
@@ -315,6 +329,8 @@ class Spec:
                 td = 0.0
             elif "transition_duration" in cam:
                 td = float(cam["transition_duration"])
+            elif sc.cam["kind"] == "plain" and sc.from_cam["kind"] == "plain":
+                td = 0.0
             elif sc.transition == "fade":
                 td = 1.0
             else:
@@ -374,6 +390,8 @@ class Spec:
         return st
 
     def make_view(self, st):
+        if st["kind"] == "plain":
+            return PlainView(self.W, self.H)
         from .world3d import View3D
         return View3D(st, self.W, self.H)
 

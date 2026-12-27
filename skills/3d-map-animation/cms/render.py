@@ -64,7 +64,7 @@ class Renderer:
         self.h = int(round(spec.H * scale)) // 2 * 2
         info = skia.ImageInfo.Make(self.w, self.h, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
         self.surface = skia.Surface.MakeRaster(info)
-        self._bg = None
+        self._bg = self._plain = None
         self._overlay = None
         self._gl = None     # OpenGL renderer, created by the first 3D scene
         self.world = None   # state of the countries in the current frame of a 3D scene
@@ -91,6 +91,19 @@ class Renderer:
             self._bg = self._raster(W, H, lambda cv: cv.drawPaint(
                 shader_paint(lin_shader(0, 0, 0, H, [(bg[0], 1, 0), (bg[1], 1, 1)]))))
         return self._bg
+
+    def plain_image(self):
+        """The background of a scene without a map: the colours of the sea, lighter in the middle."""
+        if self._plain is None:
+            st, W, H = self.spec.style, self.spec.W, self.spec.H
+            top, low = st.get("plain", st["ocean"])
+
+            def draw(cv):
+                cv.drawPaint(shader_paint(lin_shader(0, 0, 0, H, [(top, 1, 0), (low, 1, 1)])))
+                cv.drawPaint(shader_paint(rad_shader(W / 2, H * 0.44, 0.62 * max(W, H), [
+                    ("#ffffff", 0.16, 0.0), ("#ffffff", 0.05, 0.5), ("#ffffff", 0.0, 1.0)])))
+            self._plain = self._raster(W, H, draw)
+        return self._plain
 
     def overlay_image(self):
         """Top/bottom scrims and the vignette, merged into one layer."""
@@ -131,9 +144,10 @@ class Renderer:
             if a < 0.999:
                 c.restore()
         ctx = Ctx(c, view, spec, t, self.world)
-        c.drawImage(self.overlay_image(), 0, 0)
+        if view.kind != "plain":  # there the texts have the background for themselves
+            c.drawImage(self.overlay_image(), 0, 0)
         for el in spec.elements:
-            if el.layer == "ui" and view.kind in el.kinds and el.t0 <= t <= el.t1:
+            if el.layer == "ui" and el.works_in(view.kind) and el.t0 <= t <= el.t1:
                 a = el.alpha(t)
                 if a > 0.002:
                     el.draw(ctx, t, a)
@@ -164,16 +178,19 @@ class Renderer:
 
     def draw_map(self, c, view, t):
         spec = self.spec
-        self.world = self.draw_world(c, view, t)
+        self.world = self.draw_world(c, view, t) if view.kind == "3d" else None
         ctx = Ctx(c, view, spec, t, self.world)
+        if view.kind == "plain":
+            c.drawImage(self.plain_image(), 0, 0)
+            return
         for layer in ("area", "line"):
             for el in spec.elements:
-                if el.layer == layer and view.kind in el.kinds and el.t0 <= t <= el.t1:
+                if el.layer == layer and el.works_in(view.kind) and el.t0 <= t <= el.t1:
                     a = el.alpha(t)
                     if a > 0.002:
                         el.draw(ctx, t, a)
         for el in spec.elements:
-            if el.layer == "marker" and view.kind in el.kinds and el.t0 <= t <= el.t1:
+            if el.layer == "marker" and el.works_in(view.kind) and el.t0 <= t <= el.t1:
                 a = el.alpha(t)
                 if a > 0.002:
                     el.draw(ctx, t, a)

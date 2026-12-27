@@ -1,9 +1,12 @@
 """What the free version leaves out, and the few helpers it needs itself."""
+import os
 import shutil
+import tempfile
+from pathlib import Path
 
 HOME = "https://github.com/ahsakib/3d-map-animation-skill"
 PAID = ("subtitles", "ranking", "remove", "paint", "focus", "legend", "arc", "pin", "label", "callout", "stat", "clocks", "photo", "highlight",
-        "circle", "true_size", "line", "route", "measure", "scalebar", "end_card", "terminal", "progress", "brand")
+        "circle", "true_size", "line", "route", "measure", "scalebar", "end_card", "terminal", "progress", "brand", "bars")
 
 
 def full(what):
@@ -35,6 +38,13 @@ class Narration:
 
 def folder_of(spec_path):
     return None
+
+
+def cache_dir():
+    """The patches of a "fit" video are worked out once and wait here for the other processes."""
+    d = Path(os.environ.get("CMS_CACHE") or Path(tempfile.gettempdir()) / "curio-map-studio")
+    d.mkdir(parents=True, exist_ok=True)
+    return d
 
 
 def ffmpeg_exe():

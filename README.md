@@ -1,6 +1,6 @@
 # 3D Map Animation Skill for Claude Code and Codex
 
-**Turn a CSV file into a 3D map video, free.** Every country rises as tall as its number, with its flag on top, and the numbers can move through the years. Your own computer renders the MP4. No After Effects, no account, no API key, no upload.
+**Turn a CSV file into a 3D map video, free.** Every country rises as tall as its number, with its flag on top, and the numbers can move through the years. Or ask **how many countries fit inside another one**, and watch them fly in until the next one has no room. Your own computer renders the MP4. No After Effects, no account, no API key, no upload.
 
 ![World population from 1960 to 2050 as a 3D map: every country is as tall as its number](media/demo.webp)
 
@@ -29,6 +29,16 @@ It worked alone for 2 minutes and 12 seconds (Sonnet 5.6, one run on our laptop,
 What it did not do is check the numbers. It said so in its answer: they come from your table, so look at the source before you publish.
 
 **The same sentence with Claude Opus 5.5** took 3 minutes and 30 seconds and gave a video of 24.5 seconds (one run, 25 December 2026). It noticed that the table lets the Central African Republic jump from 9,990 to 324,923 tonnes within seven years, left that country out and said so.
+
+## How many countries fit inside ...?
+
+New in version 2.1.0. One sentence, no data file:
+
+> Make a Short with the map skill: how many countries fit inside Japan?
+
+<img src="media/fit.webp" width="300" alt="Countries fly into Japan, smallest first: 52 of them fit, and Haiti finds no room">
+
+The smallest country goes in first. Every patch has the real area of its country, and the program counts until the next one has no room: 52 fit inside Japan, 120 inside Australia, 41 inside Bangladesh. It works for every country, for continents and for other planets. `python mapstudio.py fit "Your Country"` prints the facts in a second.
 
 ## Try it in the browser, without installing anything
 
@@ -72,6 +82,7 @@ They work right after the install, with the example data or the numbers in the p
 
 - *Make a vertical 3D map video from the population example of the map skill: first the five largest countries in 2026, then the whole world in 2050.*
 - *Make a 16:9 3D map video, 10 seconds, with every country as tall as its coffee harvest in 2024. Tonnes: Brazil 3,387,724; Vietnam 2,015,289; Colombia 839,847; Indonesia 807,578; Ethiopia 575,696. Source: FAO via Our World in Data.*
+- *Make a Short with the map skill: how many countries fit inside Brazil?*
 - *Use the population example of the map skill and show only Africa, from 1960 to 2050, as a Short. Give the three countries with the most people in 2050 a name card.*
 
 Then try your own table. It needs two columns: country and number. Downloads from the World Bank and Our World in Data work as they are.
@@ -81,6 +92,7 @@ Then try your own table. It needs two columns: country and number. Downloads fro
 | | Free version (this repository) | [Full version, $19 once](https://shakibster40.gumroad.com/l/curio-map-studio?utm_source=github&utm_medium=readme) |
 |---|---|---|
 | 3D towers from a CSV, also through the years | yes | yes |
+| "How many countries fit inside ...?" | yes | yes, with sounds and comparison bars |
 | Name cards with flags, live counters, titles | yes | yes |
 | 9:16 and 16:9 | yes | yes |
 | Size | 720p | Full HD |
@@ -88,7 +100,7 @@ Then try your own table. It needs two columns: country and number. Downloads fro
 | Free AI voice on your computer, word-by-word subtitles | | yes |
 | Bar chart race, countries that disappear one by one, colour maps | | yes |
 | 3D globe with flight arcs, true-size maps, NASA satellite styles | | yes |
-| Finished examples | 2 | 9, and 20 prompts |
+| Finished examples | 3 | 10, and 25 prompts |
 
 You may publish and monetise the videos of both versions. A JSON file from the free version also opens in the full version.
 
@@ -96,7 +108,7 @@ You may publish and monetise the videos of both versions. A JSON file from the f
 
 - **It runs** the Python files in this repository, which draw with your graphics driver (OpenGL), and FFmpeg to write the MP4. No file here is a compiled program, so you can read all of the code.
 - **It downloads**, once and only if they are missing, four Python packages from PyPI: skia-python (drawing), NumPy (numbers), uharfbuzz (text) and imageio-ffmpeg (FFmpeg). A Linux machine without graphics libraries also needs `libegl1 libgl1 libgl1-mesa-dri` from its own package manager. After that it works without internet.
-- **It reads** the table and the JSON file that you name, and **writes** JSON, JPG, PNG and MP4 files into your project.
+- **It reads** the table and the JSON file that you name, and **writes** JSON, JPG, PNG and MP4 files into your project. For "How many countries fit" it also keeps the patches in the temporary folder of your computer (`curio-map-studio`).
 - **It sends nothing.** The studio opens no network connection and collects no data.
 - **Map, flags and towns** are plain text files with a [description](skills/3d-map-animation/data/README.md).
 
@@ -127,6 +139,6 @@ Every change runs on Linux, Windows and macOS, and the pictures are compared wit
 
 Free to use, also for paid videos. Please do not sell the software or publish it under another name. See [LICENSE](LICENSE).
 
-Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Flags: [Twemoji](https://github.com/twitter/twemoji) (CC BY 4.0). Example data: World Bank (CC BY 4.0). Fonts: Lato and IBM Plex Mono (SIL Open Font License). Details are in [THIRD-PARTY-NOTICES.md](skills/3d-map-animation/THIRD-PARTY-NOTICES.md).
+Map: [Natural Earth](https://www.naturalearthdata.com/) (public domain). Flags: [Twemoji](https://github.com/twitter/twemoji) (CC BY 4.0). Areas: UN Statistics Division, as listed by Wikipedia. Example data: World Bank (CC BY 4.0). Fonts: Lato and IBM Plex Mono (SIL Open Font License). Details are in [THIRD-PARTY-NOTICES.md](skills/3d-map-animation/THIRD-PARTY-NOTICES.md).
 
 Made by Anowar Hossen. Claude Code and Codex are products of Anthropic and OpenAI. This project is not affiliated with either company.

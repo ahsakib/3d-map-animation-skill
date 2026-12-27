@@ -59,6 +59,11 @@ class Element:
             raise SpecError("end must be after start")
         self.setup()
 
+    @classmethod
+    def works_in(cls, camera):
+        """Texts, numbers and pictures also work in scenes without a map."""
+        return camera in cls.kinds or camera == "plain" and cls.layer in ("ui", "top") and cls.kinds == Element.kinds
+
     def moment(self, value):
         """A time in the spec -> seconds in the video. Numbers count from the start of the scene, "@word" is the moment
         the word is spoken."""
