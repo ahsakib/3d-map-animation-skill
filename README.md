@@ -38,7 +38,7 @@ New in version 2.1.0. One sentence, no data file:
 
 <img src="media/fit.webp" width="300" alt="Countries fly into Japan, smallest first: 52 of them fit, and Haiti finds no room">
 
-The smallest country goes in first. Every patch has the real area of its country, and the program counts until the next one has no room: 52 fit inside Japan, 120 inside Australia, 41 inside Bangladesh. It works for every country, for continents and for other planets. `python mapstudio.py fit "Your Country"` prints the facts in a second.
+The smallest country goes in first. Every patch has the real area of its country, and the program counts until the next one has no room: 52 fit inside Japan, 120 inside Australia, 41 inside Bangladesh. It works for countries, continents and other planets. `python mapstudio.py fit "Your Country"` prints the facts in a few seconds.
 
 ## Try it in the browser, without installing anything
 
@@ -78,11 +78,11 @@ You need Python 3.10 or newer and normal built-in graphics (OpenGL 4.1, most com
 
 ## Try these prompts
 
-They work right after the install, with the example data or the numbers in the prompt. In our test on 25 December 2026 each took 2 to 5 minutes from the sentence to the finished video (Sonnet 5.6 on our laptop, one run each):
+They work right after the install, with the example data or the numbers in the prompt. In our tests on 25 and 27 December 2026 the first one took about a minute and a half from the sentence to the finished video, the others 2 to 5 minutes (Sonnet 5.6 on our laptop):
 
+- *Make a YouTube Short: how many countries fit inside Mexico?*
 - *Make a vertical 3D map video from the population example of the map skill: first the five largest countries in 2026, then the whole world in 2050.*
 - *Make a 16:9 3D map video, 10 seconds, with every country as tall as its coffee harvest in 2024. Tonnes: Brazil 3,387,724; Vietnam 2,015,289; Colombia 839,847; Indonesia 807,578; Ethiopia 575,696. Source: FAO via Our World in Data.*
-- *Make a Short with the map skill: how many countries fit inside Brazil?*
 - *Use the population example of the map skill and show only Africa, from 1960 to 2050, as a Short. Give the three countries with the most people in 2050 a name card.*
 
 Then try your own table. It needs two columns: country and number. Downloads from the World Bank and Our World in Data work as they are.

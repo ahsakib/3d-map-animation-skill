@@ -27,7 +27,8 @@ def cmd_check(a):
             if n and shown > 0 and n / shown > 3.0:
                 warn.append(f"{el.where}: {n} words on screen for {shown:.1f}s (over 3 words/s, hard to read)")
     for sc in spec.scenes:
-        if sc.duration < 1.5:
+        same = sc.index and sc.cam["kind"] == spec.scenes[sc.index - 1].cam["kind"] == "plain"  # nothing changes on screen
+        if sc.duration < 1.5 and not same:
             warn.append(f"scenes[{sc.index}]: {sc.duration:.1f}s is very short")
     if spec.data.get("style") != "vivid" or (spec.data["scenes"][0].get("camera") or {}).get("projection") not in ("3d", "plain"):
         warn.append('write "style": "vivid" at the top and "projection": "3d" (or "plain") in the first camera, so that the file looks '

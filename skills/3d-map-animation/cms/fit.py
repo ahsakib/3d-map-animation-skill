@@ -24,7 +24,7 @@ from .scene import SpecError
 from .styles import accent
 from .world3d import countries, flag_image, has_flag
 
-VERSION = 3        # goes up when boards must be worked out again
+VERSION = 4        # goes up when boards must be worked out again
 POINTS = 8000      # sample points per board, for the first guess
 SMALLEST = 2e-4    # smallest patch as a share of the target, or Vatican City would be invisible
 FLIGHT = 0.5       # seconds from the waiting line to the board
@@ -282,6 +282,42 @@ def _clip(line, poly):
     return line if len(line) > 2 else None
 
 
+def _pieces(lines, poly):
+    """What _clip finds for these lines together, with every part as a closed line of its own, or None. _clip joins the
+    parts on both sides of a bay by a line along the border of the polygon. It has no area, but its stroke is seen."""
+    lines = [q for q in lines if (q.max(0) >= poly.min(0)).all() and (q.min(0) <= poly.max(0)).all()]
+    near = 1e-6 * float(np.ptp(poly, 0).max())
+    for a, b in zip(poly, np.roll(poly, -1, 0)):
+        way = (b - a) / max(np.hypot(*(b - a)), 1e-12)
+        closed, runs = [], []
+        for q in lines:
+            side = way[0] * (q[:, 1] - a[1]) - way[1] * (q[:, 0] - a[0])
+            inside = side >= 0
+            if inside.all():
+                closed.append(q)
+            if inside.all() or not inside.any():
+                continue
+            first = int(np.argmin(inside))  # begin outside, then every run inside is in one piece
+            q, side, inside = (np.r_[x[first:], x[:first], x[first:first + 1]] for x in (q, side, inside))
+            change = np.flatnonzero(inside[1:] != inside[:-1])
+            cross = q[change] + (q[change + 1] - q[change]) * (side[change] / (side[change] - side[change + 1]))[:, None]
+            runs += [np.vstack([cross[k], q[change[k] + 1:change[k + 1] + 1], cross[k + 1]]) for k in range(0, len(change), 2)]
+        # along the border, the first run that leaves the polygon goes on with the first one that enters it, and so on
+        enter, leave = (np.array([(r[k] - a) @ way for r in runs]) for k in (0, -1))
+        first, last = np.argsort(enter, kind="stable"), np.argsort(leave, kind="stable")
+        if (enter[first] < leave[last] - near).any() or (leave[last][1:] < enter[first][:-1] - near).any():
+            return None
+        after = dict(zip(last.tolist(), first.tolist()))
+        while after:
+            k, ring = next(iter(after)), []
+            while k in after:
+                ring.append(runs[k])
+                k = after.pop(k)
+            closed.append(np.vstack(ring))
+        lines = closed
+    return [q for q in lines if len(q) > 2 and abs(_ring_area(q)) > near * near]
+
+
 def _cut(outline, sites, weights):
     """Cut the outline into the cells -> lines per cell, area per cell, how the areas react to the weights, and the
     sum over the area of (distance to the site)^2 - weight."""
@@ -370,7 +406,12 @@ def _balance(outline, sites, w, want):
             break
         most = 3 * most if low == 1.0 else max(1.5 * low * np.abs(step).max(), 1e-3 * want.min())
         w, now = w + low * step, best
-    return now[0], np.abs(now[1] - want) / want
+    cells = []
+    for i, (own, size) in enumerate(zip(now[0], now[1])):
+        parts = _pieces(outline, _polygon(i, sites, w, reach)[0]) if own else None
+        good = parts and abs(sum(_ring_area(q) for q in parts) - size) < 1e-5 * size
+        cells.append(parts if good else own)
+    return cells, np.abs(now[1] - want) / want
 
 
 def _cells(outline, shares, start):
@@ -629,9 +670,12 @@ class Fit(Element):
         out.look = {**LOOK, **st.get("fit", {})}
         speck = 90 * (self.unit / self.cam[3].min()) ** 2  # islands of a few pixels would only be black dots
         out.whole = geo.pack_path([q for q in b.target.outline if abs(_ring_area(q)) > speck], True, 1)
-        out.cells = []
+        out.cells, out.loose = [], []
         for i, lines in zip(b.order, b.lines):
+            size = [abs(_ring_area(q)) for q in lines]
+            big = [q for q, a in zip(lines, size) if a > min(speck, 0.2 * max(size))]
             out.cells.append((geo.pack_path(lines, True), self.flag_paint(i, np.vstack(lines) if lines else np.zeros((1, 2)))))
+            out.loose.append(geo.pack_path(big, True) if big else out.cells[-1][0])
         out.cover = [(geo.pack_path(lines, True), self.flag_paint(i, max(lines, key=len))) for i, lines in b.target.pieces]
         return out
 
@@ -765,7 +809,7 @@ class Fit(Element):
                 s = 1 - ease_in_out(clamp01(gone * 1.5 - 0.5 * i / max(self.shown, 1)))
             if s <= 0.01:
                 continue
-            path, paint = out.cells[i]
+            path, paint = out.loose[i], out.cells[i][1]
             c.save()
             c.translate(float(x), float(y))
             c.scale(s, s)
